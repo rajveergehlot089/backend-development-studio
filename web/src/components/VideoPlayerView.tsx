@@ -47,15 +47,19 @@ export function VideoPlayerView({
   const activeVideoSrc =
     videoSource === 'masterclass'
       ? '/video/backend-masterclass-1080p.mp4'
-      : activeLmsClass
-        ? `/video/lms-classes/${activeLmsClass.id}.mp4`
-        : `/video/chapters/${videoSource}.mp4`;
+      : videoSource === 'masterclass-hinglish'
+        ? '/video/backend-masterclass-hinglish-1080p.mp4'
+        : activeLmsClass
+          ? `/video/lms-classes/${activeLmsClass.id}.mp4`
+          : `/video/chapters/${videoSource}.mp4`;
   const activeVttSrc =
     videoSource === 'masterclass'
       ? '/video/backend-masterclass.vtt'
-      : activeLmsClass
-        ? `/video/lms-classes/${activeLmsClass.id}.vtt`
-        : `/video/chapters/${videoSource}.vtt`;
+      : videoSource === 'masterclass-hinglish'
+        ? '/video/backend-masterclass-hinglish.vtt'
+        : activeLmsClass
+          ? `/video/lms-classes/${activeLmsClass.id}.vtt`
+          : `/video/chapters/${videoSource}.vtt`;
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -257,7 +261,8 @@ export function VideoPlayerView({
                   fontWeight: 600,
                 }}
               >
-                <option value="masterclass">Full Masterclass (All 17 Chapters)</option>
+                <option value="masterclass">Full Masterclass (English)</option>
+                <option value="masterclass-hinglish">Full Masterclass (Hinglish — Playful)</option>
                 <optgroup label="15 LMS Class Recordings (29-Sep – 22-Oct 2026)">
                   {lmsClasses.map((c) => (
                     <option key={c.id} value={c.id}>

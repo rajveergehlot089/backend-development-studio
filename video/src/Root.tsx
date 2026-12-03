@@ -4,6 +4,8 @@ import timingManifestJson from "./timing-manifest.json";
 import scenesJson from "./scenes.json";
 import lmsManifestJson from "./lms-manifest.json";
 import lmsClassesJson from "./lms-classes.json";
+import hinglishManifestJson from "./timing-manifest-hinglish.json";
+import hinglishScenesJson from "./scenes-hinglish.json";
 import { SceneData, TimingManifest } from "./types";
 import { SceneTemplate } from "./scenes/SceneTemplate";
 
@@ -11,6 +13,23 @@ const manifest = timingManifestJson as TimingManifest;
 const scenesData = scenesJson as SceneData[];
 const lmsManifest = lmsManifestJson as TimingManifest;
 const lmsClassesData = lmsClassesJson as SceneData[];
+const hManifest = hinglishManifestJson as TimingManifest;
+const hScenesData = hinglishScenesJson as SceneData[];
+
+const MasterclassHinglishComposition: React.FC = () => {
+  return (
+    <Series>
+      {hManifest.scenes.map((timing) => {
+        const scene = hScenesData.find((s) => s.id === timing.id) ?? hScenesData[0];
+        return (
+          <Series.Sequence key={timing.id} durationInFrames={timing.durationFrames}>
+            <SceneTemplate scene={scene} timing={timing} totalScenes={hManifest.scenes.length} />
+          </Series.Sequence>
+        );
+      })}
+    </Series>
+  );
+};
 
 const MasterclassComposition: React.FC = () => {
   return (
@@ -85,6 +104,15 @@ export const RemotionRoot: React.FC = () => {
         component={MasterclassComposition}
         durationInFrames={manifest.totalFrames}
         fps={manifest.fps}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="MasterclassHinglish"
+        component={MasterclassHinglishComposition}
+        durationInFrames={hManifest.totalFrames}
+        fps={hManifest.fps}
         width={1920}
         height={1080}
       />

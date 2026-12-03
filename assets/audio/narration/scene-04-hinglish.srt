@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:07,868
+Raw Node http module में हर route के लिए बड़े-बड़े if-else लिखना बहुत थकाऊ होता है।
+
+2
+00:00:07,818 --> 00:00:15,688
+यहीं entry होती है Express.js की — जो आपके server का स्मार्ट manager है!
+
+3
+00:00:15,688 --> 00:00:23,431
+बस const app = express() लिखो और app.get या app.post से साफ-सुथरे routes बना लो।
+
+4
+00:00:23,431 --> 00:00:36,147
+अगर user कोई dynamic ID भेजे जैसे /toys/5, तो req.params.id से वो ID मिल जाती है, और URL के पीछे ?search=car हो तो req.query से।
+
+5
+00:00:36,147 --> 00:00:43,775
+और हाँ, JSON data पढ़ने के लिए app.use(express.json()) लगाना कभी मत भूलना!
+

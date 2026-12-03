@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "paddingSec": 1.2,
+  "totalDurationSec": 60,
+  "totalFrames": 1800,
+  "scenes": [
+    { "id": "scene-01", "number": 1, "title": "Node.js & V8 Engine (Hinglish)", "moduleRef": "mod-01", "durationSec": 60, "durationFrames": 1800, "startSec": 0, "startFrame": 0, "audioFile": "audio/hinglish/scene-01.mp3" }
+  ]
+}
