@@ -1,0 +1,708 @@
+{
+  "courseTitle": "Backend Development Studio",
+  "subtitle": "Learn Node.js, Express, MongoDB, Mongoose and MySQL from the Ground Up.",
+  "modules": [
+    {
+      "id": "mod-01",
+      "number": 1,
+      "title": "Node.js & V8 Engine",
+      "simpleIntro": "Node.js lets you run JavaScript outside the web browser, directly on your computer or a server. Under the hood, it uses Google Chrome's fast V8 engine to turn your JavaScript into machine code.",
+      "analogy": "Think of JavaScript as a talented chef who used to only cook inside a food truck (the browser). Node.js builds a full restaurant kitchen (the server) so that same chef can now cook for thousands of customers, read files, and talk to databases.",
+      "codeExample": "// index.js\nconst shopName = \"Playful Toy Shop\";\nconsole.log(`Welcome to ${shopName}!`);\nconsole.log(\"Node version:\", process.version);",
+      "expectedOutput": "Welcome to Playful Toy Shop!\nNode version: v20.x.x",
+      "lineByLine": [
+        { "line": "const shopName = \"Playful Toy Shop\";", "explain": "Stores a string in a constant variable." },
+        { "line": "console.log(`Welcome to ${shopName}!`);", "explain": "Prints a greeting to the terminal." },
+        { "line": "console.log(\"Node version:\", process.version);", "explain": "`process` is a global Node.js object that does not exist in browsers." }
+      ],
+      "practiceTask": {
+        "prompt": "You want to print 'Server starting...' and the current operating system platform using Node's `process` object. Complete the code: `console.log('Server starting on:', process._____);`",
+        "hint": "The property on `process` that tells you 'win32', 'linux', or 'darwin' is `platform`.",
+        "solution": "console.log('Server starting on:', process.platform);",
+        "explanation": "`process.platform` is a built-in Node.js property that returns the OS platform, proving your JavaScript is running on the server, not in a browser."
+      },
+      "revisionPoints": [
+        "Node.js is a JavaScript runtime built on Chrome's V8 engine.",
+        "It lets you run JS files from the terminal using `node filename.js`.",
+        "Node has server-only globals like `process`, unlike the browser's `window` or `document`."
+      ],
+      "quiz": [
+        {
+          "question": "What engine powers Node.js to execute JavaScript?",
+          "options": [
+            { "text": "V8 Engine", "isCorrect": true, "explanation": "Correct! Node.js embeds Google Chrome's V8 engine to compile JS to machine code." },
+            { "text": "SpiderMonkey", "isCorrect": false, "explanation": "SpiderMonkey is Firefox's JS engine, not Node.js's." },
+            { "text": "MySQL Engine", "isCorrect": false, "explanation": "MySQL is a relational database, not a JavaScript engine." }
+          ]
+        },
+        {
+          "question": "Which command runs a file named `app.js` in Node.js?",
+          "options": [
+            { "text": "node app.js", "isCorrect": true, "explanation": "Correct! `node <filename>` executes the JavaScript file." },
+            { "text": "npm app.js", "isCorrect": false, "explanation": "`npm` is the package manager, not the file runner." },
+            { "text": "browser app.js", "isCorrect": false, "explanation": "There is no `browser` CLI command for running Node scripts." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-02",
+      "number": 2,
+      "title": "Modules, NPM & Nodemon",
+      "simpleIntro": "Instead of putting all your code in one giant file, Node lets you split code into modules using `module.exports` and `require()`. NPM (Node Package Manager) lets you install helpful community tools like `nodemon`, which auto-restarts your server when you save a file.",
+      "analogy": "If your backend is a toy factory, modules are separate stations (one for painting, one for packing), and NPM is the hardware store where you buy ready-made tools instead of building a screwdriver from scratch.",
+      "codeExample": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// app.js\nconst { add } = require('./math');\nconsole.log(\"Total:\", add(5, 3));",
+      "expectedOutput": "Total: 8",
+      "lineByLine": [
+        { "line": "module.exports = { add };", "explain": "Makes the `add` function available to other files." },
+        { "line": "const { add } = require('./math');", "explain": "Imports `add` from the local `math.js` file." },
+        { "line": "// Terminal: npm init -y", "explain": "Creates `package.json` (Note: it is `npm init -y`, NOT `npm i init -y`)." }
+      ],
+      "practiceTask": {
+        "prompt": "Fix the typo in this terminal command to initialize a new `package.json` file: `npm i init -y`",
+        "hint": "`i` stands for `install`. You don't want to install a package named `init`!",
+        "solution": "npm init -y",
+        "explanation": "`npm init -y` creates a default `package.json` file. Adding `i` tells npm to install a package called `init`, which is a common beginner typo."
+      },
+      "revisionPoints": [
+        "Use `module.exports` to share code and `require('./file')` to import it.",
+        "Run `npm init -y` (not `npm i init -y`) to create `package.json`.",
+        "Install `nodemon` (`npm i -D nodemon`) so your server restarts automatically on file changes."
+      ],
+      "quiz": [
+        {
+          "question": "Which command correctly creates a `package.json` file with default settings?",
+          "options": [
+            { "text": "npm init -y", "isCorrect": true, "explanation": "Correct! `npm init -y` initializes `package.json` without prompting." },
+            { "text": "npm i init -y", "isCorrect": false, "explanation": "Incorrect! `npm i` means `npm install`, which tries to download a package named `init`." },
+            { "text": "node init -y", "isCorrect": false, "explanation": "Incorrect! `node` runs JS files; `npm` manages packages and `package.json`." }
+          ]
+        },
+        {
+          "question": "Why do developers use `nodemon`?",
+          "options": [
+            { "text": "It automatically restarts the Node server when files change", "isCorrect": true, "explanation": "Correct! It saves you from pressing Ctrl+C and re-running `node app.js` after every edit." },
+            { "text": "It compiles CSS into HTML", "isCorrect": false, "explanation": "Nodemon is a process watcher, not a CSS compiler." },
+            { "text": "It replaces MongoDB", "isCorrect": false, "explanation": "Nodemon has nothing to do with databases." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-03",
+      "number": 3,
+      "title": "HTTP Methods & REST Basics",
+      "simpleIntro": "HTTP methods tell the server what action the client wants to perform: `GET` (read), `POST` (create), `PUT` (replace), `PATCH` (update part), and `DELETE` (remove). Important truth: HTTP methods do NOT make a request secure—HTTPS, authentication, and validation do!",
+      "analogy": "Imagine a library counter. `GET` is asking to read a book, `POST` is donating a new book, `PATCH` is fixing a torn page, and `DELETE` is removing an outdated book. Locking the library door (HTTPS + Auth) is what keeps it secure, not which slip of paper you hand the librarian.",
+      "codeExample": "// Express-style REST routes\napp.get('/toys', (req, res) => res.send('List all toys'));\napp.post('/toys', (req, res) => res.send('Add a new toy'));\napp.patch('/toys/:id', (req, res) => res.send('Update toy price'));\napp.delete('/toys/:id', (req, res) => res.send('Remove a toy'));",
+      "expectedOutput": "GET /toys -> 'List all toys'\nPOST /toys -> 'Add a new toy'",
+      "lineByLine": [
+        { "line": "app.get('/toys', ...)", "explain": "Handles reading/fetching data." },
+        { "line": "app.post('/toys', ...)", "explain": "Handles creating new data." },
+        { "line": "app.patch('/toys/:id', ...)", "explain": "Handles partial updates to an existing item." },
+        { "line": "app.delete('/toys/:id', ...)", "explain": "Handles deleting an item by ID." }
+      ],
+      "practiceTask": {
+        "prompt": "A user clicks 'Add to Cart' to create a new order on the server. Which HTTP method should the frontend use?",
+        "hint": "We are creating a brand-new resource on the server.",
+        "solution": "POST",
+        "explanation": "`POST` is the standard HTTP method for creating a new resource. Remember, we still use HTTPS and authentication to keep the order secure."
+      },
+      "revisionPoints": [
+        "GET = Read, POST = Create, PUT = Replace, PATCH = Partial Update, DELETE = Remove.",
+        "HTTP methods describe intent, NOT security.",
+        "Real security comes from HTTPS (encryption), authentication (JWT/sessions), and input validation."
+      ],
+      "quiz": [
+        {
+          "question": "What actually makes an API request secure?",
+          "options": [
+            { "text": "HTTPS, authentication, and server-side validation", "isCorrect": true, "explanation": "Correct! Encryption (HTTPS), auth checks, and validation protect data." },
+            { "text": "Using POST instead of GET", "isCorrect": false, "explanation": "Incorrect! While POST hides data from the URL bar, it is still plain text without HTTPS." },
+            { "text": "Using DELETE for sensitive routes", "isCorrect": false, "explanation": "Incorrect! Method names do not encrypt or authenticate requests." }
+          ]
+        },
+        {
+          "question": "Which HTTP method is best for updating ONLY the price of a toy?",
+          "options": [
+            { "text": "PATCH", "isCorrect": true, "explanation": "Correct! PATCH is designed for partial updates." },
+            { "text": "GET", "isCorrect": false, "explanation": "GET is for reading data, not modifying it." },
+            { "text": "DELETE", "isCorrect": false, "explanation": "DELETE removes a resource." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-04",
+      "number": 4,
+      "title": "Express.js Fundamentals",
+      "simpleIntro": "Express.js is a minimal, fast web framework for Node.js. Instead of writing complex raw `http` server code, Express gives you clean methods like `app.get()` and `res.json()` to build APIs in minutes.",
+      "analogy": "Raw Node `http` is like building a car from loose metal parts. Express.js is a pre-built chassis with steering and brakes already installed—you just decide where to drive.",
+      "codeExample": "const express = require('express');\nconst app = express();\n\napp.get('/api/toys', (req, res) => {\n  res.json([{ id: 1, name: 'Robo Dog', price: 25 }]);\n});\n\napp.listen(3000, () => console.log('Server running on port 3000'));",
+      "expectedOutput": "Server running on port 3000\n(Visiting /api/toys returns JSON: [{\"id\":1,\"name\":\"Robo Dog\",\"price\":25}])",
+      "lineByLine": [
+        { "line": "const app = express();", "explain": "Creates your Express application instance." },
+        { "line": "app.get('/api/toys', (req, res) => { ... });", "explain": "Listens for GET requests to `/api/toys`." },
+        { "line": "res.json([...]);", "explain": "Sends a JSON response with the proper `Content-Type` header." },
+        { "line": "app.listen(3000, ...);", "explain": "Starts the server on port 3000." }
+      ],
+      "practiceTask": {
+        "prompt": "Write an Express GET route for `/health` that responds with `{ status: 'ok' }` as JSON.",
+        "hint": "Use `app.get('/health', (req, res) => res.json(...))`.",
+        "solution": "app.get('/health', (req, res) => {\n  res.json({ status: 'ok' });\n});",
+        "explanation": "`res.json()` automatically converts the JavaScript object to JSON and sends it to the client."
+      },
+      "revisionPoints": [
+        "Express simplifies routing and request/response handling in Node.js.",
+        "`req` holds incoming request data; `res` sends data back.",
+        "Use `res.json()` for APIs and `app.listen(port)` to start the server."
+      ],
+      "quiz": [
+        {
+          "question": "Which method sends a JSON response in Express?",
+          "options": [
+            { "text": "res.json()", "isCorrect": true, "explanation": "Correct! `res.json()` stringifies the object and sets `application/json`." },
+            { "text": "req.json()", "isCorrect": false, "explanation": "Incorrect! `req` is the incoming request, not the outgoing response." },
+            { "text": "app.json()", "isCorrect": false, "explanation": "Incorrect! `app` configures the server; `res` sends responses." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-05",
+      "number": 5,
+      "title": "EJS Templating Engine",
+      "simpleIntro": "EJS (Embedded JavaScript) lets you generate dynamic HTML pages on the server by mixing regular HTML with JavaScript variables and loops.",
+      "analogy": "EJS is like a birthday card template with blank lines: 'Happy Birthday, _____!'. Express fills in the blank with the user's name before handing over the card.",
+      "codeExample": "// server.js\napp.set('view engine', 'ejs');\napp.get('/toy', (req, res) => {\n  res.render('toy', { name: 'Lego Train', price: 40 });\n});\n\n// views/toy.ejs\n// <h1><%= name %> - $<%= price %></h1>",
+      "expectedOutput": "<h1>Lego Train - $40</h1>",
+      "lineByLine": [
+        { "line": "app.set('view engine', 'ejs');", "explain": "Tells Express to use EJS for `.ejs` files inside the `views/` folder." },
+        { "line": "res.render('toy', { name: 'Lego Train', price: 40 });", "explain": "Renders `views/toy.ejs` and passes data to it." },
+        { "line": "<%= name %>", "explain": "Outputs the value of `name` safely into HTML." }
+      ],
+      "practiceTask": {
+        "prompt": "In `views/welcome.ejs`, you are passed `{ username: 'Aarav' }`. Write the EJS tag to display `Aarav` inside a `<p>` tag.",
+        "hint": "Use `<%= ... %>` to output a variable.",
+        "solution": "<p>Welcome, <%= username %>!</p>",
+        "explanation": "`<%= %>` evaluates the variable and safely escapes HTML."
+      },
+      "revisionPoints": [
+        "Set EJS with `app.set('view engine', 'ejs')`.",
+        "Store templates in a `views/` folder and render them with `res.render()`.",
+        "Use `<%= value %>` to print variables and `<% code %>` for JS logic like `if` or `for`."
+      ],
+      "quiz": [
+        {
+          "question": "Which EJS tag outputs a variable's value into HTML?",
+          "options": [
+            { "text": "<%= variable %>", "isCorrect": true, "explanation": "Correct! The `=` tells EJS to print the escaped value." },
+            { "text": "<% variable %>", "isCorrect": false, "explanation": "Incorrect! `<% %>` runs JS logic without printing anything." },
+            { "text": "{{ variable }}", "isCorrect": false, "explanation": "Incorrect! Double curly braces are used in Handlebars/Mustache, not EJS." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-06",
+      "number": 6,
+      "title": "Middleware & Static Files",
+      "simpleIntro": "Middleware functions sit between the incoming request and your final route handler. They can parse JSON bodies (`express.json()`), serve static images/CSS (`express.static()`), or log requests before calling `next()`.",
+      "analogy": "Middleware is like airport security checkpoints. Every passenger (`req`) passes through luggage scan (`express.json()`) and ticket check (auth) before reaching the boarding gate (your route). If security forgets to wave you through (`next()`), you're stuck forever!",
+      "codeExample": "app.use(express.json());\napp.use(express.static('public'));\n\napp.use((req, res, next) => {\n  console.log(req.method, req.url);\n  next();\n});",
+      "expectedOutput": "GET /api/toys\n(Request proceeds to the matching route)",
+      "lineByLine": [
+        { "line": "app.use(express.json());", "explain": "Parses incoming JSON request bodies into `req.body`." },
+        { "line": "app.use(express.static('public'));", "explain": "Serves files in the `public/` folder directly." },
+        { "line": "next();", "explain": "Passes control to the next middleware or route." }
+      ],
+      "practiceTask": {
+        "prompt": "Why does this middleware hang forever? Fix it: `app.use((req, res, next) => { console.log('Request received'); });`",
+        "hint": "How does Express know to move on to the next handler?",
+        "solution": "app.use((req, res, next) => {\n  console.log('Request received');\n  next();\n});",
+        "explanation": "Without calling `next()` (or sending a response), Express waits indefinitely."
+      },
+      "revisionPoints": [
+        "Middleware runs in order using `app.use()`.",
+        "Always call `next()` unless you are ending the request with `res.send()`/`res.json()`.",
+        "Use `express.json()` to read `req.body` and `express.static('public')` for static assets."
+      ],
+      "quiz": [
+        {
+          "question": "What happens if a custom middleware neither sends a response nor calls `next()`?",
+          "options": [
+            { "text": "The request hangs and eventually times out", "isCorrect": true, "explanation": "Correct! Express never knows the middleware finished." },
+            { "text": "Express automatically calls `next()`", "isCorrect": false, "explanation": "Incorrect! You must explicitly call `next()`." },
+            { "text": "The server crashes immediately", "isCorrect": false, "explanation": "Incorrect! It doesn't crash; it just leaves the client waiting." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-07",
+      "number": 7,
+      "title": "MongoDB CLI Basics",
+      "simpleIntro": "MongoDB is a NoSQL document database. Instead of rigid tables and rows, it stores flexible JSON-like documents inside collections. You can explore it directly from the terminal using `mongosh`.",
+      "analogy": "If SQL is a strict Excel spreadsheet, MongoDB is a filing cabinet. Each drawer is a **database**, each folder is a **collection**, and each sheet of paper inside is a **document**.",
+      "codeExample": "// Inside mongosh terminal:\nshow dbs\nuse toyshop\ndb.createCollection('toys')\nshow collections",
+      "expectedOutput": "switched to db toyshop\n{ ok: 1 }\ntoys",
+      "lineByLine": [
+        { "line": "show dbs", "explain": "Lists all databases that have at least one document." },
+        { "line": "use toyshop", "explain": "Switches to (or prepares) the `toyshop` database." },
+        { "line": "db.createCollection('toys')", "explain": "Creates a `toys` collection inside `toyshop`." }
+      ],
+      "practiceTask": {
+        "prompt": "Write the two `mongosh` commands to switch to a database named `school` and list all its collections.",
+        "hint": "Use `use` and `show collections`.",
+        "solution": "use school\nshow collections",
+        "explanation": "`use school` selects the database, and `show collections` lists its collections."
+      },
+      "revisionPoints": [
+        "MongoDB stores **documents** (JSON-like objects) inside **collections**.",
+        "`mongosh` is the interactive MongoDB shell.",
+        "`use <db>` switches databases; `show collections` lists collections."
+      ],
+      "quiz": [
+        {
+          "question": "In MongoDB, what is the equivalent of a SQL table?",
+          "options": [
+            { "text": "Collection", "isCorrect": true, "explanation": "Correct! A collection groups related documents." },
+            { "text": "Document", "isCorrect": false, "explanation": "Incorrect! A document is like a single row/record." },
+            { "text": "Field", "isCorrect": false, "explanation": "Incorrect! A field is like a column." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-08",
+      "number": 8,
+      "title": "MongoDB CRUD Operations",
+      "simpleIntro": "CRUD stands for Create, Read, Update, Delete. In MongoDB, you use `insertOne()`, `find()`, `updateOne()`, and `deleteOne()`. Remember: every document's `_id` is immutable—it can never be changed after creation.",
+      "analogy": "Think of `_id` like a passport number. You can update your address or phone number (`$set`), but you cannot overwrite your passport number.",
+      "codeExample": "db.toys.insertOne({ name: 'Teddy', price: 15 });\ndb.toys.find({ name: 'Teddy' });\ndb.toys.updateOne({ name: 'Teddy' }, { $set: { price: 18 } });\ndb.toys.deleteOne({ name: 'Teddy' });",
+      "expectedOutput": "{ acknowledged: true, modifiedCount: 1 }",
+      "lineByLine": [
+        { "line": "insertOne({...})", "explain": "Adds a new document and auto-generates `_id`." },
+        { "line": "find({ name: 'Teddy' })", "explain": "Finds all matching documents." },
+        { "line": "updateOne(..., { $set: { price: 18 } })", "explain": "Updates only the `price` field." },
+        { "line": "deleteOne({ name: 'Teddy' })", "explain": "Deletes the first matching document." }
+      ],
+      "practiceTask": {
+        "prompt": "Why will this query fail? `db.toys.updateOne({ name: 'Teddy' }, { $set: { _id: '123', price: 20 } })`",
+        "hint": "Look at the fields inside `$set`.",
+        "solution": "Remove `_id: '123'` from `$set`: `db.toys.updateOne({ name: 'Teddy' }, { $set: { price: 20 } })`",
+        "explanation": "MongoDB's `_id` field is immutable and cannot be modified by `$set`."
+      },
+      "revisionPoints": [
+        "Use `insertOne`, `find`, `updateOne`, and `deleteOne` for CRUD.",
+        "Always use `$set` in `updateOne` so you don't overwrite the whole document.",
+        "`_id` is immutable in MongoDB."
+      ],
+      "quiz": [
+        {
+          "question": "Can you change a document's `_id` using `$set` in `updateOne`?",
+          "options": [
+            { "text": "No, `_id` is immutable", "isCorrect": true, "explanation": "Correct! MongoDB forbids modifying `_id` after insertion." },
+            { "text": "Yes, if you pass a string", "isCorrect": false, "explanation": "Incorrect! `_id` cannot be changed regardless of type." },
+            { "text": "Yes, using `$rename`", "isCorrect": false, "explanation": "Incorrect! `_id` is immutable in all update operators." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-09",
+      "number": 9,
+      "title": "Node + MongoDB + CORS",
+      "simpleIntro": "To connect Express to MongoDB, we use the official `mongodb` driver (`MongoClient`). And to allow a frontend (like React on port 5173) to call our backend (on port 3000), we enable `cors()`.",
+      "analogy": "CORS is like a guest list at a gated community. By default, the browser blocks a website on port 5173 from talking to port 3000 unless the backend puts it on the `cors()` guest list.",
+      "codeExample": "const cors = require('cors');\nconst { MongoClient } = require('mongodb');\napp.use(cors());\n\nconst client = new MongoClient('mongodb://127.0.0.1:27017');\nasync function run() {\n  await client.connect();\n  const db = client.db('toyshop');\n  console.log('Connected to MongoDB');\n}",
+      "expectedOutput": "Connected to MongoDB",
+      "lineByLine": [
+        { "line": "app.use(cors());", "explain": "Allows cross-origin requests from your frontend." },
+        { "line": "await client.connect();", "explain": "Opens an async connection to MongoDB." },
+        { "line": "client.db('toyshop')", "explain": "Selects the `toyshop` database." }
+      ],
+      "practiceTask": {
+        "prompt": "Your React app at `localhost:5173` gets a CORS error when calling `localhost:3000/api/toys`. What one line of Express middleware fixes this?",
+        "hint": "Use the `cors` package.",
+        "solution": "app.use(cors());",
+        "explanation": "`app.use(cors())` adds the `Access-Control-Allow-Origin` header so browsers allow the request."
+      },
+      "revisionPoints": [
+        "Use `MongoClient` from `mongodb` to connect Node.js to MongoDB.",
+        "Database operations are asynchronous—use `async/await`.",
+        "Enable `app.use(cors())` when your frontend and backend run on different origins/ports."
+      ],
+      "quiz": [
+        {
+          "question": "Why do we need `cors()` in an Express API?",
+          "options": [
+            { "text": "To allow browsers on a different port/domain to call the API", "isCorrect": true, "explanation": "Correct! Browsers block cross-origin requests by default without CORS headers." },
+            { "text": "To encrypt MongoDB passwords", "isCorrect": false, "explanation": "Incorrect! CORS is a browser security header, not encryption." },
+            { "text": "To restart the server automatically", "isCorrect": false, "explanation": "Incorrect! That's `nodemon`." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-10",
+      "number": 10,
+      "title": "Mongoose & Schemas",
+      "simpleIntro": "MongoDB is schemaless, which can get messy. Mongoose is an ODM (Object Data Modeling) library that lets you define a clear blueprint (Schema) and a Model to interact with your collection.",
+      "analogy": "A Mongoose Schema is like a cookie cutter, and the Model is the baker who uses that cutter to make sure every cookie (document) has the exact same shape.",
+      "codeExample": "const mongoose = require('mongoose');\n\nconst toySchema = new mongoose.Schema({\n  name: String,\n  price: Number\n});\n\nconst Toy = mongoose.model('Toy', toySchema);",
+      "expectedOutput": "Toy model ready for CRUD operations",
+      "lineByLine": [
+        { "line": "new mongoose.Schema({ ... })", "explain": "Defines the structure and data types of documents." },
+        { "line": "mongoose.model('Toy', toySchema)", "explain": "Creates a `Toy` class mapped to the `toys` collection." }
+      ],
+      "practiceTask": {
+        "prompt": "Create a Mongoose model named `User` from `userSchema`.",
+        "hint": "Use `mongoose.model(name, schema)`.",
+        "solution": "const User = mongoose.model('User', userSchema);",
+        "explanation": "`mongoose.model('User', userSchema)` automatically maps to the `users` collection in MongoDB."
+      },
+      "revisionPoints": [
+        "Mongoose adds structure (Schemas) on top of MongoDB.",
+        "A Schema defines fields and types; a Model lets you query and save documents.",
+        "`mongoose.model('Toy', toySchema)` creates a `toys` collection."
+      ],
+      "quiz": [
+        {
+          "question": "What does `mongoose.model('Product', productSchema)` do?",
+          "options": [
+            { "text": "Creates a Model linked to the `products` collection", "isCorrect": true, "explanation": "Correct! Mongoose pluralizes and lowercases the model name for the collection." },
+            { "text": "Deletes the database", "isCorrect": false, "explanation": "Incorrect! It only registers a model." },
+            { "text": "Starts an Express server", "isCorrect": false, "explanation": "Incorrect! Express handles HTTP servers; Mongoose handles MongoDB." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-11",
+      "number": 11,
+      "title": "Mongoose Validation",
+      "simpleIntro": "Mongoose validation ensures bad data never enters your database. You can mark fields as `required`, set `min`/`max` numbers, or restrict values with `enum`.",
+      "analogy": "Validation is like a bouncer checking IDs at the door: if a toy has no name or a negative price, it is politely turned away with a `ValidationError`.",
+      "codeExample": "const toySchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  price: { type: Number, required: true, min: 1 },\n  category: { type: String, enum: ['puzzle', 'plush', 'rc'] }\n});",
+      "expectedOutput": "ValidationError: price: Path `price` (-5) is less than minimum allowed value (1).",
+      "lineByLine": [
+        { "line": "required: true", "explain": "Rejects the document if this field is missing." },
+        { "line": "min: 1", "explain": "Ensures `price` is at least 1." },
+        { "line": "enum: ['puzzle', 'plush', 'rc']", "explain": "Only allows these three exact strings." }
+      ],
+      "practiceTask": {
+        "prompt": "Update `stock: Number` so it is required and cannot be negative (`min: 0`).",
+        "hint": "Wrap `type: Number` in an object with `required` and `min`.",
+        "solution": "stock: { type: Number, required: true, min: 0 }",
+        "explanation": "Mongoose checks both `required` and `min` before saving to MongoDB."
+      },
+      "revisionPoints": [
+        "Use `required: true` for mandatory fields.",
+        "Use `min` and `max` for numbers, and `enum` for allowed string choices.",
+        "Always wrap `.save()` or `.create()` in `try/catch` to handle `ValidationError`."
+      ],
+      "quiz": [
+        {
+          "question": "Which Mongoose option restricts a string field to a fixed list of allowed values?",
+          "options": [
+            { "text": "enum", "isCorrect": true, "explanation": "Correct! `enum: ['a', 'b']` only allows those values." },
+            { "text": "min", "isCorrect": false, "explanation": "Incorrect! `min` is for minimum numeric values or dates." },
+            { "text": "unique", "isCorrect": false, "explanation": "Incorrect! `unique` creates a unique index, not a list of choices." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-12",
+      "number": 12,
+      "title": "Mongoose Select & Queries",
+      "simpleIntro": "You don't always want every field or every document. Mongoose lets you chain `.select()` to pick fields, `.sort()` to order results, `.limit()` to cap them, and `.skip()` for pagination.",
+      "analogy": "Instead of dumping the entire toy catalog on a customer's desk, `.select('name price')` shows only the name and price, and `.limit(5)` shows just the top 5.",
+      "codeExample": "const topToys = await Toy.find({ price: { $gte: 10 } })\n  .select('name price -_id')\n  .sort({ price: -1 })\n  .limit(3);",
+      "expectedOutput": "[ { name: 'Drone', price: 99 }, { name: 'Lego', price: 45 }, { name: 'Chess', price: 20 } ]",
+      "lineByLine": [
+        { "line": ".select('name price -_id')", "explain": "Includes `name` and `price`, and excludes `_id`." },
+        { "line": ".sort({ price: -1 })", "explain": "Sorts by `price` descending (`1` is ascending)." },
+        { "line": ".limit(3)", "explain": "Returns at most 3 documents." }
+      ],
+      "practiceTask": {
+        "prompt": "Write a Mongoose query to find all `Toy` documents, returning ONLY `name` (without `_id`), limited to 5 results.",
+        "hint": "Chain `.select('name -_id')` and `.limit(5)`.",
+        "solution": "await Toy.find().select('name -_id').limit(5);",
+        "explanation": "Prefixing a field with `-` in `.select()` excludes it."
+      },
+      "revisionPoints": [
+        "`.select('a b -_id')` picks specific fields and hides `_id`.",
+        "`.sort({ field: 1 })` sorts ascending; `-1` sorts descending.",
+        "Combine `.skip()` and `.limit()` for pagination."
+      ],
+      "quiz": [
+        {
+          "question": "In `.select('name -_id')`, what does `-_id` mean?",
+          "options": [
+            { "text": "Exclude the `_id` field from the result", "isCorrect": true, "explanation": "Correct! A minus sign excludes the field." },
+            { "text": "Delete the `_id` from the database", "isCorrect": false, "explanation": "Incorrect! `.select()` only shapes the query output." },
+            { "text": "Sort by `_id` descending", "isCorrect": false, "explanation": "Incorrect! Sorting is done with `.sort()`." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-13",
+      "number": 13,
+      "title": "MongoDB Aggregation",
+      "simpleIntro": "The Aggregation Pipeline processes documents through a sequence of stages—like filtering (`$match`), grouping (`$group`), and sorting (`$sort`)—to compute totals, averages, and reports.",
+      "analogy": "Think of an assembly line: Stage 1 (`$match`) picks only red toys, Stage 2 (`$group`) counts them by category, and Stage 3 (`$sort`) puts the biggest category first.",
+      "codeExample": "const stats = await Toy.aggregate([\n  { $match: { price: { $gte: 10 } } },\n  { $group: { _id: '$category', totalToys: { $sum: 1 } } },\n  { $sort: { totalToys: -1 } }\n]);",
+      "expectedOutput": "[ { _id: 'puzzle', totalToys: 4 }, { _id: 'plush', totalToys: 2 } ]",
+      "lineByLine": [
+        { "line": "$match", "explain": "Filters documents (like `find()`)." },
+        { "line": "$group", "explain": "Groups documents by `$category` and counts them with `$sum: 1`." },
+        { "line": "$sort", "explain": "Orders the grouped results." }
+      ],
+      "practiceTask": {
+        "prompt": "In a `$group` stage, how do you count the number of documents in each group? `{ $group: { _id: '$category', count: { _____: 1 } } }`",
+        "hint": "Use the accumulator that adds 1 for each document.",
+        "solution": "$sum",
+        "explanation": "`{ $sum: 1 }` adds 1 for every document that enters that group."
+      },
+      "revisionPoints": [
+        "Aggregation runs documents through an array of pipeline stages.",
+        "`$match` filters, `$group` summarizes, and `$sort` orders.",
+        "Use `$sum: 1` inside `$group` to count items."
+      ],
+      "quiz": [
+        {
+          "question": "Which aggregation stage filters documents before grouping?",
+          "options": [
+            { "text": "$match", "isCorrect": true, "explanation": "Correct! `$match` acts like a `WHERE` clause or `find()` filter." },
+            { "text": "$group", "isCorrect": false, "explanation": "Incorrect! `$group` combines documents together." },
+            { "text": "$limit", "isCorrect": false, "explanation": "Incorrect! `$limit` caps the number of output documents." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-14",
+      "number": 14,
+      "title": "Image Upload with Multer",
+      "simpleIntro": "*Supplementary Example:* Express's `express.json()` cannot read uploaded files. To handle `multipart/form-data` (like profile photos or product images), we use the `multer` middleware.",
+      "analogy": "Multer is like a mailroom clerk who opens packages (`multipart/form-data`), saves the enclosed photo to a folder (`uploads/`), and hands you a neat receipt (`req.file`).",
+      "codeExample": "const multer = require('multer');\nconst upload = multer({ dest: 'uploads/' });\n\napp.post('/upload', upload.single('image'), (req, res) => {\n  res.json({ filename: req.file.filename });\n});",
+      "expectedOutput": "{ \"filename\": \"a1b2c3d4e5f6\" }",
+      "lineByLine": [
+        { "line": "multer({ dest: 'uploads/' })", "explain": "Tells Multer where to save uploaded files." },
+        { "line": "upload.single('image')", "explain": "Expects one file in the form field named `image`." },
+        { "line": "req.file", "explain": "Contains metadata about the uploaded file." }
+      ],
+      "practiceTask": {
+        "prompt": "Your HTML form has `<input type='file' name='avatar' />`. What should you pass to `upload.single(...)`?",
+        "hint": "Match the input's `name` attribute.",
+        "solution": "upload.single('avatar')",
+        "explanation": "The string inside `upload.single()` must match the form field's `name` attribute."
+      },
+      "revisionPoints": [
+        "Multer handles `multipart/form-data` file uploads in Express.",
+        "Use `upload.single('fieldName')` for single-file uploads.",
+        "Uploaded file details are available on `req.file`."
+      ],
+      "quiz": [
+        {
+          "question": "Where does Multer attach information about a single uploaded file?",
+          "options": [
+            { "text": "req.file", "isCorrect": true, "explanation": "Correct! `req.file` holds filename, path, size, and mimetype." },
+            { "text": "req.body", "isCorrect": false, "explanation": "Incorrect! `req.body` holds text fields, not the file object." },
+            { "text": "res.file", "isCorrect": false, "explanation": "Incorrect! `res` is the outgoing response." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-15",
+      "number": 15,
+      "title": "MySQL & Sequelize ORM",
+      "simpleIntro": "*Supplementary Example:* MySQL is a relational (SQL) database that stores data in structured tables with rows and columns. Sequelize is an ORM that lets you work with MySQL using JavaScript objects instead of raw SQL. (Note: the package is spelled `sequelize`, and installed with `npm i sequelize mysql2`, not `npi`!)",
+      "analogy": "If MongoDB is a flexible filing cabinet, MySQL is a strict, well-organized spreadsheet. Sequelize is your translator that turns JS calls into SQL queries.",
+      "codeExample": "const { Sequelize, DataTypes } = require('sequelize');\nconst sequelize = new Sequelize('toyshop', 'root', 'password', {\n  host: 'localhost',\n  dialect: 'mysql'\n});\n\nconst Customer = sequelize.define('Customer', {\n  name: { type: DataTypes.STRING, allowNull: false }\n});",
+      "expectedOutput": "Customer model mapped to MySQL `Customers` table",
+      "lineByLine": [
+        { "line": "new Sequelize('toyshop', 'root', ...)", "explain": "Connects to the MySQL `toyshop` database." },
+        { "line": "dialect: 'mysql'", "explain": "Tells Sequelize to generate MySQL-flavored SQL." },
+        { "line": "sequelize.define('Customer', ...)", "explain": "Defines a table model with typed columns." }
+      ],
+      "practiceTask": {
+        "prompt": "Fix both typos in this install command: `npi i sequalize mysql2`",
+        "hint": "Check the package manager name and the spelling of `sequelize`.",
+        "solution": "npm i sequelize mysql2",
+        "explanation": "It is `npm` (not `npi`) and `sequelize` with an `e` (not `sequalize`)."
+      },
+      "revisionPoints": [
+        "MySQL is a relational SQL database using tables, rows, and columns.",
+        "Install Sequelize with `npm i sequelize mysql2`.",
+        "Use `sequelize.define()` to map JS models to SQL tables."
+      ],
+      "quiz": [
+        {
+          "question": "Which command correctly installs Sequelize and the MySQL driver?",
+          "options": [
+            { "text": "npm i sequelize mysql2", "isCorrect": true, "explanation": "Correct! Both `npm` and `sequelize` are spelled properly." },
+            { "text": "npi i sequalize mysql2", "isCorrect": false, "explanation": "Incorrect! Contains typos in `npi` and `sequalize`." },
+            { "text": "npm i mongoose mysql2", "isCorrect": false, "explanation": "Incorrect! Mongoose is for MongoDB, not MySQL." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-16",
+      "number": 16,
+      "title": "JWT Authentication",
+      "simpleIntro": "*Supplementary Example:* JSON Web Tokens (JWT) let your server prove who a user is without storing session data in memory. On login, the server signs a token (`jwt.sign`). On protected routes, middleware verifies it (`jwt.verify`).",
+      "analogy": "A JWT is like a tamper-proof wristband at an amusement park. You show your ticket once at the gate (`POST /login`), get the wristband (`token`), and show it to ride any roller coaster (`Authorization: Bearer <token>`).",
+      "codeExample": "const jwt = require('jsonwebtoken');\nconst token = jwt.sign({ userId: 42 }, 'secret_key', { expiresIn: '1h' });\n\n// In auth middleware:\nconst decoded = jwt.verify(token, 'secret_key');\nconsole.log(decoded.userId); // 42",
+      "expectedOutput": "42",
+      "lineByLine": [
+        { "line": "jwt.sign({ userId: 42 }, 'secret_key', ...)", "explain": "Creates a signed token containing `userId`." },
+        { "line": "jwt.verify(token, 'secret_key')", "explain": "Checks the signature and throws an error if tampered or expired." }
+      ],
+      "practiceTask": {
+        "prompt": "A client sends `Authorization: Bearer abc.def.ghi`. Write the JS line to extract just `abc.def.ghi` from `req.headers.authorization`.",
+        "hint": "Split the string by a space `' '` and take index `1`.",
+        "solution": "const token = req.headers.authorization.split(' ')[1];",
+        "explanation": "`Bearer <token>` has `'Bearer'` at index 0 and the actual JWT at index 1."
+      },
+      "revisionPoints": [
+        "`jwt.sign(payload, secret)` creates a token on login.",
+        "`jwt.verify(token, secret)` validates the token on protected routes.",
+        "Clients send tokens in the `Authorization: Bearer <token>` header."
+      ],
+      "quiz": [
+        {
+          "question": "Which `jsonwebtoken` method checks if a token is valid and not tampered with?",
+          "options": [
+            { "text": "jwt.verify()", "isCorrect": true, "explanation": "Correct! `jwt.verify()` validates the signature and expiration." },
+            { "text": "jwt.sign()", "isCorrect": false, "explanation": "Incorrect! `jwt.sign()` creates a new token." },
+            { "text": "jwt.encrypt()", "isCorrect": false, "explanation": "Incorrect! `jwt.encrypt()` is not a `jsonwebtoken` method." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-17",
+      "number": 17,
+      "title": "Playful Shop Project",
+      "simpleIntro": "Now we bring everything together into a mini **Playful Shop** backend: Express routing, `express.json()` middleware, Mongoose validation, and JWT protection on admin routes.",
+      "analogy": "You've learned how every station in the toy factory works. Now you're connecting the conveyor belts so orders flow smoothly from the storefront to the database.",
+      "codeExample": "app.post('/api/toys', verifyToken, async (req, res) => {\n  try {\n    const toy = await Toy.create(req.body);\n    res.status(201).json(toy);\n  } catch (err) {\n    res.status(400).json({ error: err.message });\n  }\n});",
+      "expectedOutput": "201 Created: { \"_id\": \"...\", \"name\": \"Space Rocket\", \"price\": 35 }",
+      "lineByLine": [
+        { "line": "verifyToken", "explain": "Auth middleware runs first to ensure only logged-in admins can add toys." },
+        { "line": "await Toy.create(req.body)", "explain": "Validates and saves the new toy to MongoDB." },
+        { "line": "res.status(201).json(toy)", "explain": "Returns `201 Created` with the saved document." }
+      ],
+      "practiceTask": {
+        "prompt": "Why does `POST /api/toys` return `400` inside the `catch` block?",
+        "hint": "What happens if `req.body` is missing a `required` field?",
+        "solution": "Because Mongoose throws a `ValidationError` when required fields or rules fail, and `400 Bad Request` tells the client their input was invalid.",
+        "explanation": "Returning `400` with `err.message` gives the frontend clear feedback on what to fix."
+      },
+      "revisionPoints": [
+        "Combine Express + Middleware + Mongoose + JWT for a production-style API.",
+        "Use `201` for successful creation and `400` for validation errors.",
+        "Protect write routes (`POST`, `PATCH`, `DELETE`) with auth middleware."
+      ],
+      "quiz": [
+        {
+          "question": "In `app.post('/api/toys', verifyToken, handler)`, what runs first when a request arrives?",
+          "options": [
+            { "text": "verifyToken middleware", "isCorrect": true, "explanation": "Correct! Express runs middleware in left-to-right order." },
+            { "text": "handler", "isCorrect": false, "explanation": "Incorrect! `handler` only runs if `verifyToken` calls `next()`." },
+            { "text": "Toy.create()", "isCorrect": false, "explanation": "Incorrect! `Toy.create()` is inside `handler`, which runs after `verifyToken`." }
+          ]
+        }
+      ]
+    }
+  ],
+  "finalAssessment": [
+    {
+      "question": "1. What engine powers Node.js?",
+      "options": [
+        { "text": "V8 Engine", "isCorrect": true, "explanation": "Correct! Chrome's V8 engine executes JS in Node.js." },
+        { "text": "Sequelize", "isCorrect": false, "explanation": "Sequelize is a SQL ORM, not a JS engine." },
+        { "text": "Multer", "isCorrect": false, "explanation": "Multer is file-upload middleware." }
+      ]
+    },
+    {
+      "question": "2. Which command initializes a `package.json` file?",
+      "options": [
+        { "text": "npm init -y", "isCorrect": true, "explanation": "Correct! `npm init -y` creates `package.json`." },
+        { "text": "npm i init -y", "isCorrect": false, "explanation": "Incorrect! `npm i` tries to install a package named `init`." },
+        { "text": "node init", "isCorrect": false, "explanation": "Incorrect! `node` runs JS files." }
+      ]
+    },
+    {
+      "question": "3. What actually secures an HTTP API?",
+      "options": [
+        { "text": "HTTPS, authentication, and input validation", "isCorrect": true, "explanation": "Correct! Method names like POST do not encrypt data." },
+        { "text": "Using POST instead of GET", "isCorrect": false, "explanation": "Incorrect! POST without HTTPS is still unencrypted." },
+        { "text": "Hiding the port number", "isCorrect": false, "explanation": "Incorrect! Security by obscurity is not real security." }
+      ]
+    },
+    {
+      "question": "4. Which Express middleware parses incoming JSON request bodies?",
+      "options": [
+        { "text": "express.json()", "isCorrect": true, "explanation": "Correct! It populates `req.body`." },
+        { "text": "express.static()", "isCorrect": false, "explanation": "Incorrect! `express.static()` serves files." },
+        { "text": "cors()", "isCorrect": false, "explanation": "Incorrect! `cors()` sets cross-origin headers." }
+      ]
+    },
+    {
+      "question": "5. In MongoDB, can you update a document's `_id` using `$set`?",
+      "options": [
+        { "text": "No, `_id` is immutable", "isCorrect": true, "explanation": "Correct! `_id` cannot be changed after insertion." },
+        { "text": "Yes, with `updateOne`", "isCorrect": false, "explanation": "Incorrect! MongoDB rejects `_id` modifications." },
+        { "text": "Yes, if you use Mongoose", "isCorrect": false, "explanation": "Incorrect! Mongoose also respects MongoDB's immutable `_id`." }
+      ]
+    },
+    {
+      "question": "6. Which Mongoose method selects specific fields and hides `_id`?",
+      "options": [
+        { "text": ".select('name -_id')", "isCorrect": true, "explanation": "Correct! `-_id` excludes `_id`." },
+        { "text": ".limit('name -_id')", "isCorrect": false, "explanation": "Incorrect! `.limit()` takes a number." },
+        { "text": ".sort('name -_id')", "isCorrect": false, "explanation": "Incorrect! `.sort()` orders results." }
+      ]
+    },
+    {
+      "question": "7. In MongoDB Aggregation, which stage groups documents and computes totals?",
+      "options": [
+        { "text": "$group", "isCorrect": true, "explanation": "Correct! `$group` aggregates documents by a key." },
+        { "text": "$match", "isCorrect": false, "explanation": "Incorrect! `$match` filters documents." },
+        { "text": "$skip", "isCorrect": false, "explanation": "Incorrect! `$skip` skips documents." }
+      ]
+    },
+    {
+      "question": "8. Which package handles `multipart/form-data` image uploads in Express?",
+      "options": [
+        { "text": "multer", "isCorrect": true, "explanation": "Correct! Multer parses file uploads into `req.file`." },
+        { "text": "ejs", "isCorrect": false, "explanation": "Incorrect! EJS renders HTML templates." },
+        { "text": "nodemon", "isCorrect": false, "explanation": "Incorrect! Nodemon restarts the server." }
+      ]
+    },
+    {
+      "question": "9. What is the correct npm command to install Sequelize and MySQL2?",
+      "options": [
+        { "text": "npm i sequelize mysql2", "isCorrect": true, "explanation": "Correct!" },
+        { "text": "npi i sequalize mysql2", "isCorrect": false, "explanation": "Incorrect! Contains `npi` and `sequalize` typos." },
+        { "text": "npm init sequelize", "isCorrect": false, "explanation": "Incorrect! `init` creates `package.json`." }
+      ]
+    },
+    {
+      "question": "10. Which JWT method verifies a token on a protected route?",
+      "options": [
+        { "text": "jwt.verify()", "isCorrect": true, "explanation": "Correct! It validates the signature and expiration." },
+        { "text": "jwt.sign()", "isCorrect": false, "explanation": "Incorrect! `jwt.sign()` creates tokens." },
+        { "text": "jwt.decode()", "isCorrect": false, "explanation": "Incorrect! `jwt.decode()` does NOT verify the signature." }
+      ]
+    }
+  ]
+}

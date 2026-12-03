@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.625
+Welcome to Class 6, recorded on 7th October 2026!
+
+2
+00:00:06.575 --> 00:00:17.239
+Today we introduce MVC architecture — separating Routes, Controllers, and Models — and compare SQL with NoSQL MongoDB.
+
+3
+00:00:17.239 --> 00:00:33.945
+While SQL requires pre-defined schemas and typed tables, MongoDB stores flexible BSON documents and auto-creates databases and collections on the first insert, assigning a unique _id automatically.
+
+4
+00:00:33.945 --> 00:00:52.239
+We install MongoDB Community Server and MongoDB Compass, connect to mongodb://localhost:27017, and run shell commands like show dbs, use wsb_offline, and db.categories.insertOne().
+
+5
+00:00:52.239 --> 00:01:04.687
+Your task: install MongoDB and Compass locally, create a wsb_offline database, and insert test documents via Compass and mongosh!

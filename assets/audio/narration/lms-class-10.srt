@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:06,703
+Welcome to Class 10, recorded on 13th October 2026!
+
+2
+00:00:06,653 --> 00:00:21,041
+Today we complete all five CRUD operations using the MongoDB driver: create with insertOne, view with find().toArray(), details with findOne(), update with $set, and delete.
+
+3
+00:00:21,041 --> 00:00:33,619
+Because 'delete' is a reserved JS keyword in strict mode, we name our controller export exports.destroy and check result.deletedCount > 0.
+
+4
+00:00:33,619 --> 00:00:44,296
+We also contrast permanent deletion with Soft Delete — setting a deleted_at timestamp via updateOne so records can be restored.
+
+5
+00:00:44,296 --> 00:00:56,562
+Your task: build all 5 CRUD APIs (create, view, details, update, destroy) for another module such as category, brand, or product!
+

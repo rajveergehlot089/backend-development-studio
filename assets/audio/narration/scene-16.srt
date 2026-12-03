@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:09,125
+In this *Supplementary Example*, let's secure our routes with JWT (JSON Web Tokens).
+
+2
+00:00:09,075 --> 00:00:15,169
+Think of a JWT like a tamper-proof wristband at an amusement park.
+
+3
+00:00:15,169 --> 00:00:22,968
+When a user logs in, the server creates a token with jwt.sign(payload, secret).
+
+4
+00:00:22,968 --> 00:00:32,669
+On protected routes, middleware checks the Authorization: Bearer <token> header using jwt.verify(token, secret).
+
+5
+00:00:32,669 --> 00:00:41,145
+Pause the video for a moment: how do you extract just the token from 'Bearer abc.def.ghi'?
+
+6
+00:00:41,145 --> 00:00:45,742
+req.headers.authorization.split(' ')[1]!
+

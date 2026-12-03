@@ -1,0 +1,257 @@
+[
+  {
+    "id": "scene-01",
+    "number": 1,
+    "title": "Node.js & V8 Engine",
+    "moduleRef": "mod-01",
+    "narration": "Namaste and welcome to Backend Development Studio! Let's start with a simple question: earlier, JavaScript could only run inside a web browser like Chrome. So how do we run JavaScript on a server? That's where Node.js comes in. Node.js takes Google Chrome's super-fast V8 engine and lets it run directly on your computer or server. Think of JavaScript as a chef who used to cook only inside a small food truck—the browser. Node.js builds a full restaurant kitchen so that same chef can now read files, talk to databases, and serve thousands of users. In our code snippet, we print a welcome message and `process.version`. Notice `process`—this is a global object that exists only in Node.js, never in the browser. Pause the video for a moment and try this: how would you print your computer's operating system platform using `process`? ... Ready? You simply write `console.log(process.platform)`. That will print `win32`, `linux`, or `darwin`. In the next scene, we'll organize our code into clean modules!",
+    "codeSnippet": "const shopName = \"Playful Toy Shop\";\nconsole.log(`Welcome to ${shopName}!`);\nconsole.log(\"Node version:\", process.version);",
+    "expectedOutput": "Welcome to Playful Toy Shop!\nNode version: v20.x.x",
+    "keyTakeaways": [
+      "Node.js runs JavaScript outside the browser using Chrome's V8 engine.",
+      "Run any JS file from the terminal with `node filename.js`.",
+      "Server-only globals like `process` give you system info."
+    ],
+    "commonMistake": "Trying to use browser-only globals like `window` or `document` inside Node.js."
+  },
+  {
+    "id": "scene-02",
+    "number": 2,
+    "title": "Modules, NPM & Nodemon",
+    "moduleRef": "mod-02",
+    "narration": "Welcome back! As your backend grows, putting everything in one giant file becomes messy. Node.js solves this with modules. You export functions from one file using `module.exports`, and import them in another file using `require()`. Also, we use NPM—Node Package Manager—to install helpful tools like `nodemon`, which automatically restarts your server whenever you save a file. Now, here is a very important correction from class notes: to create a `package.json` file, the command is `npm init -y`, NOT `npm i init -y`. Why? Because `i` stands for `install`! Pause the video for a moment: if you want to export a function named `add` from `math.js`, what line do you write at the bottom? ... Got it? You write `module.exports = { add };`, and then in `app.js` you import it with `const { add } = require('./math');`. Clean and modular!",
+    "codeSnippet": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// app.js\nconst { add } = require('./math');\nconsole.log(\"Total:\", add(5, 3));",
+    "expectedOutput": "Total: 8",
+    "keyTakeaways": [
+      "Use `module.exports` and `require()` to split code across files.",
+      "Initialize `package.json` with `npm init -y` (never `npm i init -y`).",
+      "Use `nodemon` in development so your server auto-restarts on save."
+    ],
+    "commonMistake": "Typing `npm i init -y` instead of `npm init -y`."
+  },
+  {
+    "id": "scene-03",
+    "number": 3,
+    "title": "HTTP Methods & REST Basics",
+    "moduleRef": "mod-03",
+    "narration": "Let's talk about how your frontend talks to your backend: HTTP Methods. Every request has a method that describes its intent: `GET` to read data, `POST` to create new data, `PUT` to replace an item, `PATCH` to update part of an item, and `DELETE` to remove it. Now, let's clear up a super common myth: some people say `POST` is secure and `GET` is insecure. That is not the full truth! HTTP method names do NOT provide security. Real security comes from HTTPS encryption, authentication, and server-side validation. `GET` puts data in the URL, which is visible in browser history, while `POST` puts it in the body—but without HTTPS, both are plain text! Pause the video for a moment: if a user wants to update ONLY the price of a toy, which HTTP method should you use? ... Yes, `PATCH`! Because `PATCH` is made for partial updates.",
+    "codeSnippet": "app.get('/toys', (req, res) => res.send('List all toys'));\napp.post('/toys', (req, res) => res.send('Add a new toy'));\napp.patch('/toys/:id', (req, res) => res.send('Update toy price'));\napp.delete('/toys/:id', (req, res) => res.send('Remove a toy'));",
+    "expectedOutput": "GET /toys -> 'List all toys'",
+    "keyTakeaways": [
+      "GET = Read, POST = Create, PATCH = Partial Update, DELETE = Remove.",
+      "HTTP methods describe intent, not security.",
+      "Real security comes from HTTPS, authentication, and validation."
+    ],
+    "commonMistake": "Assuming `POST` requests are automatically encrypted or secure without HTTPS."
+  },
+  {
+    "id": "scene-04",
+    "number": 4,
+    "title": "Express.js Fundamentals",
+    "moduleRef": "mod-04",
+    "narration": "Writing a web server with Node's raw `http` module takes a lot of boilerplate. Express.js is a minimal, fast framework that makes building APIs a breeze. You create an app with `const app = express()`, define routes like `app.get('/api/toys', ...)`, and start listening on a port with `app.listen(3000)`. Inside every route handler, Express gives you two objects: `req` for the incoming request, and `res` for the outgoing response. When building APIs, we usually send data back using `res.json()`, which automatically converts our JavaScript array or object into JSON. Pause the video for a moment: how would you write a `/health` GET route that returns `{ status: 'ok' }`? ... Simple! `app.get('/health', (req, res) => res.json({ status: 'ok' }));`. That's Express in action!",
+    "codeSnippet": "const express = require('express');\nconst app = express();\n\napp.get('/api/toys', (req, res) => {\n  res.json([{ id: 1, name: 'Robo Dog', price: 25 }]);\n});\n\napp.listen(3000, () => console.log('Server running on port 3000'));",
+    "expectedOutput": "Server running on port 3000",
+    "keyTakeaways": [
+      "Express simplifies routing and request/response handling.",
+      "`req` holds incoming data; `res` sends data back.",
+      "Use `res.json()` for APIs and `app.listen(port)` to start."
+    ],
+    "commonMistake": "Forgetting to call `res.send()` or `res.json()`, leaving the browser spinning."
+  },
+  {
+    "id": "scene-05",
+    "number": 5,
+    "title": "EJS Templating Engine",
+    "moduleRef": "mod-05",
+    "narration": "Sometimes you want your backend to send a full HTML page with dynamic data—like a user's name or a toy's price. That's what EJS (Embedded JavaScript) does. Think of EJS like a birthday card template with blank spaces that Express fills in before sending it to the browser. First, tell Express to use EJS with `app.set('view engine', 'ejs')`. Then, put your `.ejs` files inside a `views/` folder and call `res.render('toy', { name: 'Lego Train', price: 40 })`. Inside the template, `<%= name %>` prints the value safely into HTML. Pause the video for a moment: what is the difference between `<%= ... %>` and `<% ... %>`? ... `<%= %>` prints a value into HTML, while `<% %>` runs JavaScript logic like `if` or `for` without printing!",
+    "codeSnippet": "app.set('view engine', 'ejs');\napp.get('/toy', (req, res) => {\n  res.render('toy', { name: 'Lego Train', price: 40 });\n});\n// views/toy.ejs: <h1><%= name %> - $<%= price %></h1>",
+    "expectedOutput": "<h1>Lego Train - $40</h1>",
+    "keyTakeaways": [
+      "Enable EJS with `app.set('view engine', 'ejs')`.",
+      "Use `res.render('template', data)` to render files from `views/`.",
+      "`<%= value %>` prints data; `<% code %>` runs JS logic."
+    ],
+    "commonMistake": "Using `<% name %>` without the `=` sign and wondering why nothing appears."
+  },
+  {
+    "id": "scene-06",
+    "number": 6,
+    "title": "Middleware & Static Files",
+    "moduleRef": "mod-06",
+    "narration": "Middleware is one of Express's superpowers. Think of it like airport security checkpoints: every request passes through middleware functions before reaching your final route. Built-in middleware like `app.use(express.json())` parses incoming JSON into `req.body`, and `app.use(express.static('public'))` serves images and CSS files. You can also write your own custom middleware, like a logger. Just remember one golden rule: always call `next()` at the end of your middleware, otherwise the request gets stuck at the checkpoint forever! Pause the video for a moment: if `req.body` is `undefined` in your `POST` route, which middleware did you forget to add? ... Yes! `app.use(express.json())`.",
+    "codeSnippet": "app.use(express.json());\napp.use(express.static('public'));\n\napp.use((req, res, next) => {\n  console.log(req.method, req.url);\n  next();\n});",
+    "expectedOutput": "GET /api/toys",
+    "keyTakeaways": [
+      "Middleware runs in order via `app.use()`.",
+      "Always call `next()` unless you end the response.",
+      "Use `express.json()` to read `req.body`."
+    ],
+    "commonMistake": "Forgetting `next()` in custom middleware, causing requests to hang."
+  },
+  {
+    "id": "scene-07",
+    "number": 7,
+    "title": "MongoDB CLI Basics",
+    "moduleRef": "mod-07",
+    "narration": "Now let's step into databases with MongoDB! Unlike SQL spreadsheets with rigid rows and columns, MongoDB is a NoSQL database that stores flexible JSON-like **documents** inside **collections**. You can explore it right from your terminal using `mongosh`. Type `show dbs` to see your databases, `use toyshop` to switch to a database, and `db.createCollection('toys')` to create a collection. Pause the video for a moment: how do you list all collections inside your current database in `mongosh`? ... You type `show collections`. Easy and fast!",
+    "codeSnippet": "show dbs\nuse toyshop\ndb.createCollection('toys')\nshow collections",
+    "expectedOutput": "switched to db toyshop\ntoys",
+    "keyTakeaways": [
+      "MongoDB stores JSON-like documents inside collections.",
+      "`mongosh` is the interactive MongoDB terminal.",
+      "`use <db>` switches databases; `show collections` lists collections."
+    ],
+    "commonMistake": "Expecting an empty database to appear in `show dbs` before inserting at least one document."
+  },
+  {
+    "id": "scene-08",
+    "number": 8,
+    "title": "MongoDB CRUD Operations",
+    "moduleRef": "mod-08",
+    "narration": "CRUD stands for Create, Read, Update, Delete. In MongoDB, you use `insertOne()`, `find()`, `updateOne()`, and `deleteOne()`. When updating, always use `$set` so you only change the fields you want—like updating a toy's price. And here is a crucial rule: every document's `_id` is **immutable**. You can never change `_id` using `$set`. Pause the video for a moment: if you run `db.toys.updateOne({ name: 'Teddy' }, { $set: { _id: '123', price: 20 } })`, why does it fail? ... Because `_id` cannot be modified after a document is created! Remove `_id` from `$set` and it works.",
+    "codeSnippet": "db.toys.insertOne({ name: 'Teddy', price: 15 });\ndb.toys.find({ name: 'Teddy' });\ndb.toys.updateOne({ name: 'Teddy' }, { $set: { price: 18 } });\ndb.toys.deleteOne({ name: 'Teddy' });",
+    "expectedOutput": "{ acknowledged: true, modifiedCount: 1 }",
+    "keyTakeaways": [
+      "Use `insertOne`, `find`, `updateOne`, and `deleteOne` for CRUD.",
+      "Always wrap update fields in `$set`.",
+      "`_id` is immutable and cannot be changed."
+    ],
+    "commonMistake": "Trying to overwrite `_id` inside `$set`."
+  },
+  {
+    "id": "scene-09",
+    "number": 9,
+    "title": "Node + MongoDB + CORS",
+    "moduleRef": "mod-09",
+    "narration": "Let's connect our Express server to MongoDB using `MongoClient` from the `mongodb` package. Because database calls take time, we use `async/await` with `await client.connect()`. Now, what happens when your React frontend on port 5173 tries to call your Express backend on port 3000? The browser blocks it with a CORS error! CORS—Cross-Origin Resource Sharing—is like a guest list. By adding `app.use(cors())`, your backend tells the browser, 'It's okay, let this frontend in.' Pause the video for a moment: where should `app.use(cors())` be placed? ... Near the top of your Express setup, before your routes!",
+    "codeSnippet": "const cors = require('cors');\nconst { MongoClient } = require('mongodb');\napp.use(cors());\n\nconst client = new MongoClient('mongodb://127.0.0.1:27017');\nawait client.connect();",
+    "expectedOutput": "Connected to MongoDB",
+    "keyTakeaways": [
+      "Use `MongoClient` with `async/await` to connect Node to MongoDB.",
+      "Enable `app.use(cors())` so frontends on other ports can call your API.",
+      "Place `cors()` middleware before your route definitions."
+    ],
+    "commonMistake": "Forgetting `cors()` and seeing blocked requests in the browser console."
+  },
+  {
+    "id": "scene-10",
+    "number": 10,
+    "title": "Mongoose & Schemas",
+    "moduleRef": "mod-10",
+    "narration": "Raw MongoDB is very flexible, but sometimes too flexible—one document might have `price` as a number, and another as a string! Mongoose solves this by giving you **Schemas** and **Models**. Think of a Schema as a cookie cutter, and the Model as the baker who ensures every document has the exact same shape. You define `new mongoose.Schema({ name: String, price: Number })` and create a model with `mongoose.model('Toy', toySchema)`. Pause the video for a moment: if your model is named `'Toy'`, what collection name does Mongoose use in MongoDB? ... `'toys'`! It automatically lowercases and pluralizes it.",
+    "codeSnippet": "const mongoose = require('mongoose');\nconst toySchema = new mongoose.Schema({\n  name: String,\n  price: Number\n});\nconst Toy = mongoose.model('Toy', toySchema);",
+    "expectedOutput": "Toy model ready for CRUD operations",
+    "keyTakeaways": [
+      "Mongoose adds structure to MongoDB with Schemas and Models.",
+      "A Schema defines field names and types.",
+      "`mongoose.model('Toy', toySchema)` maps to the `toys` collection."
+    ],
+    "commonMistake": "Forgetting `new` before `mongoose.Schema(...)`."
+  },
+  {
+    "id": "scene-11",
+    "number": 11,
+    "title": "Mongoose Validation",
+    "moduleRef": "mod-11",
+    "narration": "With Mongoose validation, bad data never even reaches your database. You can mark fields as `required: true`, set `min` or `max` for numbers, and use `enum` to allow only specific string choices. If someone tries to save a toy with a negative price, Mongoose throws a `ValidationError`. Pause the video for a moment: how would you make `stock` required and at least `0`? ... You write `stock: { type: Number, required: true, min: 0 }`. Always wrap your `.save()` or `.create()` calls in `try/catch` so you can send a clean `400` error back to the user!",
+    "codeSnippet": "const toySchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  price: { type: Number, required: true, min: 1 },\n  category: { type: String, enum: ['puzzle', 'plush', 'rc'] }\n});",
+    "expectedOutput": "ValidationError: price: Path `price` (-5) is less than minimum allowed value (1).",
+    "keyTakeaways": [
+      "Use `required`, `min`, `max`, and `enum` to validate data.",
+      "Mongoose validates automatically before saving.",
+      "Handle `ValidationError` in `try/catch` and return HTTP `400`."
+    ],
+    "commonMistake": "Not wrapping `.create()` in `try/catch`, causing unhandled promise rejections."
+  },
+  {
+    "id": "scene-12",
+    "number": 12,
+    "title": "Mongoose Select & Queries",
+    "moduleRef": "mod-12",
+    "narration": "When querying MongoDB, you often don't need every single field or every document. Mongoose lets you chain `.select()`, `.sort()`, `.limit()`, and `.skip()` right onto `find()`. For example, `.select('name price -_id')` returns only `name` and `price`, while the minus sign in `-_id` hides `_id`. `.sort({ price: -1 })` sorts from highest price to lowest. Pause the video for a moment: how do you get the top 3 most expensive toys? ... Chain `.sort({ price: -1 }).limit(3)`!",
+    "codeSnippet": "const topToys = await Toy.find({ price: { $gte: 10 } })\n  .select('name price -_id')\n  .sort({ price: -1 })\n  .limit(3);",
+    "expectedOutput": "[ { name: 'Drone', price: 99 }, { name: 'Lego', price: 45 }, { name: 'Chess', price: 20 } ]",
+    "keyTakeaways": [
+      "`.select('a b -_id')` picks fields and excludes `_id`.",
+      "`.sort({ field: -1 })` sorts descending (`1` is ascending).",
+      "`.limit()` and `.skip()` power pagination."
+    ],
+    "commonMistake": "Forgetting `-_id` when you want to exclude `_id` from `.select()`."
+  },
+  {
+    "id": "scene-13",
+    "number": 13,
+    "title": "MongoDB Aggregation",
+    "moduleRef": "mod-13",
+    "narration": "When you need reports—like counting how many toys are in each category—you use the MongoDB Aggregation Pipeline. Think of it as a factory assembly line: Stage 1 (`$match`) filters documents, Stage 2 (`$group`) groups them by `$category` and counts them with `{ $sum: 1 }`, and Stage 3 (`$sort`) orders the results. Pause the video for a moment: what does `{ $sum: 1 }` do inside `$group`? ... It adds `1` for every document in that group, giving you the total count!",
+    "codeSnippet": "const stats = await Toy.aggregate([\n  { $match: { price: { $gte: 10 } } },\n  { $group: { _id: '$category', totalToys: { $sum: 1 } } },\n  { $sort: { totalToys: -1 } }\n]);",
+    "expectedOutput": "[ { _id: 'puzzle', totalToys: 4 }, { _id: 'plush', totalToys: 2 } ]",
+    "keyTakeaways": [
+      "Aggregation processes documents through an array of stages.",
+      "`$match` filters, `$group` summarizes, `$sort` orders.",
+      "`$sum: 1` counts documents per group."
+    ],
+    "commonMistake": "Forgetting the `$` prefix on field names like `'$category'` inside `$group`."
+  },
+  {
+    "id": "scene-14",
+    "number": 14,
+    "title": "Image Upload with Multer",
+    "moduleRef": "mod-14",
+    "narration": "Here is a *Supplementary Example* for handling image uploads. Express's `express.json()` only reads JSON—it cannot read uploaded files. For `multipart/form-data`, we use `multer`. You configure `const upload = multer({ dest: 'uploads/' })` and add `upload.single('image')` to your route. Multer saves the file and puts its details in `req.file`. Pause the video for a moment: if your HTML input is `<input type='file' name='avatar' />`, what do you pass to `upload.single()`? ... `'avatar'`! It must match the input's `name` attribute.",
+    "codeSnippet": "const multer = require('multer');\nconst upload = multer({ dest: 'uploads/' });\n\napp.post('/upload', upload.single('image'), (req, res) => {\n  res.json({ filename: req.file.filename });\n});",
+    "expectedOutput": "{ \"filename\": \"a1b2c3d4e5f6\" }",
+    "keyTakeaways": [
+      "Multer parses `multipart/form-data` file uploads.",
+      "`upload.single('field')` handles one file and sets `req.file`.",
+      "Always match the field name in your HTML form."
+    ],
+    "commonMistake": "Looking for the uploaded file in `req.body` instead of `req.file`."
+  },
+  {
+    "id": "scene-15",
+    "number": 15,
+    "title": "MySQL & Sequelize ORM",
+    "moduleRef": "mod-15",
+    "narration": "In this *Supplementary Example*, let's look at MySQL and Sequelize. MySQL is a relational database with strict tables, rows, and columns. Sequelize is an ORM that lets you talk to MySQL using JavaScript instead of raw SQL. Quick note on two common typos in class notes: the package is spelled `sequelize` (with an `e`, not `sequalize`), and you install it with `npm i sequelize mysql2` (not `npi`). Pause the video for a moment: what dialect do we pass to `new Sequelize(...)` for MySQL? ... `dialect: 'mysql'`!",
+    "codeSnippet": "const { Sequelize, DataTypes } = require('sequelize');\nconst sequelize = new Sequelize('toyshop', 'root', 'password', {\n  host: 'localhost',\n  dialect: 'mysql'\n});",
+    "expectedOutput": "Customer model mapped to MySQL `Customers` table",
+    "keyTakeaways": [
+      "MySQL stores structured data in relational tables.",
+      "Install with `npm i sequelize mysql2` (watch the spelling!).",
+      "Sequelize maps JS models to SQL tables."
+    ],
+    "commonMistake": "Typo-ing `npm` as `npi` or `sequelize` as `sequalize`."
+  },
+  {
+    "id": "scene-16",
+    "number": 16,
+    "title": "JWT Authentication",
+    "moduleRef": "mod-16",
+    "narration": "In this *Supplementary Example*, let's secure our routes with JWT (JSON Web Tokens). Think of a JWT like a tamper-proof wristband at an amusement park. When a user logs in, the server creates a token with `jwt.sign(payload, secret)`. On protected routes, middleware checks the `Authorization: Bearer <token>` header using `jwt.verify(token, secret)`. Pause the video for a moment: how do you extract just the token from `'Bearer abc.def.ghi'`? ... `req.headers.authorization.split(' ')[1]`!",
+    "codeSnippet": "const jwt = require('jsonwebtoken');\nconst token = jwt.sign({ userId: 42 }, 'secret_key', { expiresIn: '1h' });\nconst decoded = jwt.verify(token, 'secret_key');\nconsole.log(decoded.userId); // 42",
+    "expectedOutput": "42",
+    "keyTakeaways": [
+      "`jwt.sign()` creates a signed token on login.",
+      "`jwt.verify()` validates the token on protected routes.",
+      "Tokens are sent in `Authorization: Bearer <token>`."
+    ],
+    "commonMistake": "Using `jwt.decode()` instead of `jwt.verify()`—`decode` does not check the signature!"
+  },
+  {
+    "id": "scene-17",
+    "number": 17,
+    "title": "Playful Shop Project",
+    "moduleRef": "mod-17",
+    "narration": "Congratulations on reaching Module 17! Now we connect everything into our **Playful Shop** backend: Express routes, `express.json()` middleware, `verifyToken` JWT auth, and Mongoose validation. When an admin sends `POST /api/toys`, `verifyToken` runs first. If valid, `Toy.create(req.body)` validates and saves the toy, returning `201 Created`. If validation fails, the `catch` block returns `400 Bad Request`. Pause the video for a moment: why does `verifyToken` come before `async (req, res)`? ... Because Express runs middleware left-to-right, blocking unauthorized users before they touch the database! You're now ready to build real backends!",
+    "codeSnippet": "app.post('/api/toys', verifyToken, async (req, res) => {\n  try {\n    const toy = await Toy.create(req.body);\n    res.status(201).json(toy);\n  } catch (err) {\n    res.status(400).json({ error: err.message });\n  }\n});",
+    "expectedOutput": "201 Created: { \"_id\": \"...\", \"name\": \"Space Rocket\", \"price\": 35 }",
+    "keyTakeaways": [
+      "Combine Express + Middleware + Mongoose + JWT.",
+      "Return `201` on creation and `400` on validation errors.",
+      "Protect write routes with auth middleware."
+    ],
+    "commonMistake": "Placing auth middleware *after* the route handler instead of before it."
+  }
+]

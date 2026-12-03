@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.086
+Middleware is one of Express's superpowers.
+
+2
+00:00:04.036 --> 00:00:13.606
+Think of it like airport security checkpoints: every request passes through middleware functions before reaching your final route.
+
+3
+00:00:13.606 --> 00:00:28.984
+Built-in middleware like app.use(express.json()) parses incoming JSON into req.body, and app.use(express.static('public')) serves images and CSS files.
+
+4
+00:00:28.984 --> 00:00:34.049
+You can also write your own custom middleware, like a logger.
+
+5
+00:00:34.049 --> 00:00:44.726
+Just remember one golden rule: always call next() at the end of your middleware, otherwise the request gets stuck at the checkpoint forever!
+
+6
+00:00:44.726 --> 00:00:53.750
+Pause the video for a moment: if req.body is undefined in your POST route, which middleware did you forget to add?
+
+7
+00:00:53.750 --> 00:00:55.078
+Yes!
+
+8
+00:00:55.078 --> 00:00:58.515
+app.use(express.json()).

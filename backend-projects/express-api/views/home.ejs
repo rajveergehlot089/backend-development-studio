@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+</head>
+<body style="max-width: 720px; margin: 32px auto; font-family: system-ui, sans-serif; padding: 0 16px;">
+  <%- include('partials/header', { title }) %>
+
+  <main>
+    <p>Welcome to the <strong>Express + EJS</strong> backend demo.</p>
+    <h2>Synthetic Catalog</h2>
+    <ul>
+      <% products.forEach(function(item) { %>
+        <li>
+          <strong><%= item.name %></strong> — $<%= item.price.toFixed(2) %>
+          (<em><%= item.category %></em>)
+        </li>
+      <% }); %>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:09.724
+Sometimes you want your backend to send a full HTML page with dynamic data—like a user's name or a toy's price.
+
+2
+00:00:09.674 --> 00:00:14.205
+That's what EJS (Embedded JavaScript) does.
+
+3
+00:00:14.205 --> 00:00:23.528
+Think of EJS like a birthday card template with blank spaces that Express fills in before sending it to the browser.
+
+4
+00:00:23.528 --> 00:00:30.143
+First, tell Express to use EJS with app.set('view engine', 'ejs').
+
+5
+00:00:30.143 --> 00:00:40.976
+Then, put your .ejs files inside a views/ folder and call res.render('toy', { name: 'Lego Train', price: 40 }).
+
+6
+00:00:40.976 --> 00:00:48.398
+Inside the template, <%= name %> prints the value safely into HTML.
+
+7
+00:00:48.398 --> 00:00:56.419
+Pause the video for a moment: what is the difference between <%= ... %> and <% ... %>?
+
+8
+00:00:56.419 --> 00:01:07.083
+%= %> prints a value into HTML, while <% %> runs JavaScript logic like if or for without printing!

@@ -1,0 +1,195 @@
+{
+  "fps": 30,
+  "paddingSec": 1.2,
+  "totalDurationSec": 966.576,
+  "totalFrames": 29005,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "number": 1,
+      "title": "Node.js & V8 Engine",
+      "moduleRef": "mod-01",
+      "durationSec": 88.44,
+      "durationFrames": 2690,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/scene-01.mp3"
+    },
+    {
+      "id": "scene-02",
+      "number": 2,
+      "title": "Modules, NPM & Nodemon",
+      "moduleRef": "mod-02",
+      "durationSec": 75.384,
+      "durationFrames": 2298,
+      "startSec": 89.64,
+      "startFrame": 2690,
+      "audioFile": "audio/scene-02.mp3"
+    },
+    {
+      "id": "scene-03",
+      "number": 3,
+      "title": "HTTP Methods & REST Basics",
+      "moduleRef": "mod-03",
+      "durationSec": 69.672,
+      "durationFrames": 2127,
+      "startSec": 166.224,
+      "startFrame": 4988,
+      "audioFile": "audio/scene-03.mp3"
+    },
+    {
+      "id": "scene-04",
+      "number": 4,
+      "title": "Express.js Fundamentals",
+      "moduleRef": "mod-04",
+      "durationSec": 66.792,
+      "durationFrames": 2040,
+      "startSec": 237.096,
+      "startFrame": 7115,
+      "audioFile": "audio/scene-04.mp3"
+    },
+    {
+      "id": "scene-05",
+      "number": 5,
+      "title": "EJS Templating Engine",
+      "moduleRef": "mod-05",
+      "durationSec": 67.152,
+      "durationFrames": 2051,
+      "startSec": 305.088,
+      "startFrame": 9155,
+      "audioFile": "audio/scene-05.mp3"
+    },
+    {
+      "id": "scene-06",
+      "number": 6,
+      "title": "Middleware & Static Files",
+      "moduleRef": "mod-06",
+      "durationSec": 58.584,
+      "durationFrames": 1794,
+      "startSec": 373.44,
+      "startFrame": 11206,
+      "audioFile": "audio/scene-06.mp3"
+    },
+    {
+      "id": "scene-07",
+      "number": 7,
+      "title": "MongoDB CLI Basics",
+      "moduleRef": "mod-07",
+      "durationSec": 43.416,
+      "durationFrames": 1339,
+      "startSec": 433.224,
+      "startFrame": 13000,
+      "audioFile": "audio/scene-07.mp3"
+    },
+    {
+      "id": "scene-08",
+      "number": 8,
+      "title": "MongoDB CRUD Operations",
+      "moduleRef": "mod-08",
+      "durationSec": 53.352,
+      "durationFrames": 1637,
+      "startSec": 477.84,
+      "startFrame": 14339,
+      "audioFile": "audio/scene-08.mp3"
+    },
+    {
+      "id": "scene-09",
+      "number": 9,
+      "title": "Node + MongoDB + CORS",
+      "moduleRef": "mod-09",
+      "durationSec": 51.192,
+      "durationFrames": 1572,
+      "startSec": 532.392,
+      "startFrame": 15976,
+      "audioFile": "audio/scene-09.mp3"
+    },
+    {
+      "id": "scene-10",
+      "number": 10,
+      "title": "Mongoose & Schemas",
+      "moduleRef": "mod-10",
+      "durationSec": 48.72,
+      "durationFrames": 1498,
+      "startSec": 584.784,
+      "startFrame": 17548,
+      "audioFile": "audio/scene-10.mp3"
+    },
+    {
+      "id": "scene-11",
+      "number": 11,
+      "title": "Mongoose Validation",
+      "moduleRef": "mod-11",
+      "durationSec": 44.28,
+      "durationFrames": 1365,
+      "startSec": 634.704,
+      "startFrame": 19046,
+      "audioFile": "audio/scene-11.mp3"
+    },
+    {
+      "id": "scene-12",
+      "number": 12,
+      "title": "Mongoose Select & Queries",
+      "moduleRef": "mod-12",
+      "durationSec": 44.664,
+      "durationFrames": 1376,
+      "startSec": 680.184,
+      "startFrame": 20411,
+      "audioFile": "audio/scene-12.mp3"
+    },
+    {
+      "id": "scene-13",
+      "number": 13,
+      "title": "MongoDB Aggregation",
+      "moduleRef": "mod-13",
+      "durationSec": 39.0,
+      "durationFrames": 1206,
+      "startSec": 726.048,
+      "startFrame": 21787,
+      "audioFile": "audio/scene-13.mp3"
+    },
+    {
+      "id": "scene-14",
+      "number": 14,
+      "title": "Image Upload with Multer",
+      "moduleRef": "mod-14",
+      "durationSec": 48.912,
+      "durationFrames": 1504,
+      "startSec": 766.248,
+      "startFrame": 22993,
+      "audioFile": "audio/scene-14.mp3"
+    },
+    {
+      "id": "scene-15",
+      "number": 15,
+      "title": "MySQL & Sequelize ORM",
+      "moduleRef": "mod-15",
+      "durationSec": 44.448,
+      "durationFrames": 1370,
+      "startSec": 816.36,
+      "startFrame": 24497,
+      "audioFile": "audio/scene-15.mp3"
+    },
+    {
+      "id": "scene-16",
+      "number": 16,
+      "title": "JWT Authentication",
+      "moduleRef": "mod-16",
+      "durationSec": 45.816,
+      "durationFrames": 1411,
+      "startSec": 862.008,
+      "startFrame": 25867,
+      "audioFile": "audio/scene-16.mp3"
+    },
+    {
+      "id": "scene-17",
+      "number": 17,
+      "title": "Playful Shop Project",
+      "moduleRef": "mod-17",
+      "durationSec": 56.352,
+      "durationFrames": 1727,
+      "startSec": 909.024,
+      "startFrame": 27278,
+      "audioFile": "audio/scene-17.mp3"
+    }
+  ]
+}

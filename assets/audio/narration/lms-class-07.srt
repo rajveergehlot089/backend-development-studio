@@ -1,0 +1,28 @@
+1
+00:00:00,100 --> 00:00:06,573
+Welcome to Class 7, recorded on 8th October 2026!
+
+2
+00:00:06,523 --> 00:00:10,091
+Today we master MongoDB Shell queries.
+
+3
+00:00:10,091 --> 00:00:15,976
+We manage collections with createCollection, renameCollection, and drop().
+
+4
+00:00:15,976 --> 00:00:26,393
+For Create and Read, we use insertOne, insertMany, find() for an array of docs, and findOne() for a single object.
+
+5
+00:00:26,393 --> 00:00:38,554
+We also optimize payloads using projection: find({}, { name: 1 }) includes only _id and name, while { name: 0 } excludes name.
+
+6
+00:00:38,554 --> 00:00:49,049
+For Update and Delete, we pass filter first and { $set: ... } second to updateOne/updateMany, and use deleteOne/deleteMany.
+
+7
+00:00:49,049 --> 00:00:55,546
+Your task: practice all collection, CRUD, and projection queries in mongosh!
+

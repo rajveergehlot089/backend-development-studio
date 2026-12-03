@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.365
+Welcome to Class 4, recorded on 5th October 2026!
+
+2
+00:00:06.315 --> 00:00:30.638
+Today we build a single-record Product Details API and learn the three ways to read inputs in Express: req.query for URL query strings, req.params for dynamic route IDs like /product-details/:id, and req.body for POST/PUT/PATCH payloads so sensitive data stays out of browser history.
+
+3
+00:00:30.638 --> 00:00:40.091
+To read req.body, we must enable express.json() and express.urlencoded({ extended: true }).
+
+4
+00:00:40.091 --> 00:00:48.320
+We also wrap handlers in try/catch so runtime bugs return clean JSON instead of crashing the frontend.
+
+5
+00:00:48.320 --> 00:01:00.247
+Your task: build the Product Details API supporting req.query, req.params, and req.body parsers wrapped in try/catch!

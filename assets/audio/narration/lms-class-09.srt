@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:06,495
+Welcome to Class 9, recorded on 9th October 2026!
+
+2
+00:00:06,445 --> 00:00:20,429
+Today we connect our Express server on port 8000 to MongoDB using the official mongodb driver and enable cors() so our React frontend can call it without cross-origin blocks.
+
+3
+00:00:20,429 --> 00:00:37,747
+In dbConfig/database.js, we instantiate MongoClient('mongodb://localhost:27017') and export an async main() function returning client.db('wsb_offline_new').
+
+4
+00:00:37,747 --> 00:00:47,643
+Inside controllers/material.controller.js, we await dbConnection() and call insertOne() on the materials collection.
+
+5
+00:00:47,643 --> 00:00:59,934
+Your task: recreate dbConfig/database.js and material.controller.js manually and implement both create and view APIs!
+

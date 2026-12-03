@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.573
+Welcome to Class 2, recorded on 30th September 2026!
+
+2
+00:00:06.523 --> 00:00:14.791
+Today we move from terminal logs to a real HTTP server using Node's built-in http module.
+
+3
+00:00:14.791 --> 00:00:34.036
+We return JSON using JSON.stringify inside response.end(), wrapped in _status, _message, and _data — using a leading underscore so frontend Axios calls like result.data._data stay crystal clear.
+
+4
+00:00:34.036 --> 00:00:43.424
+Multi-item endpoints return an empty array [] when no records exist, while single-record endpoints return null.
+
+5
+00:00:43.424 --> 00:00:51.041
+We also test routes in Postman and restrict HTTP methods using request.method.
+
+6
+00:00:51.041 --> 00:01:06.510
+Your task: build two APIs using Node's http module — Categories and Brands — using an else if branch and returning the standard _status, _message, _data format!

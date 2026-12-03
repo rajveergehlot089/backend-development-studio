@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:07.536
+In this *Supplementary Example*, let's look at MySQL and Sequelize.
+
+2
+00:00:07.486 --> 00:00:13.815
+MySQL is a relational database with strict tables, rows, and columns.
+
+3
+00:00:13.815 --> 00:00:21.158
+Sequelize is an ORM that lets you talk to MySQL using JavaScript instead of raw SQL.
+
+4
+00:00:21.158 --> 00:00:35.625
+Quick note on two common typos in class notes: the package is spelled sequelize (with an e, not sequalize), and you install it with npm i sequelize mysql2 (not npi).
+
+5
+00:00:35.625 --> 00:00:42.083
+Pause the video for a moment: what dialect do we pass to new Sequelize(...) for MySQL?
+
+6
+00:00:42.083 --> 00:00:44.388
+dialect: 'mysql'!

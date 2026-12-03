@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:07.445
+When querying MongoDB, you often don't need every single field or every document.
+
+2
+00:00:07.395 --> 00:00:15.286
+Mongoose lets you chain .select(), .sort(), .limit(), and .skip() right onto find().
+
+3
+00:00:15.286 --> 00:00:27.447
+For example, .select('name price -_id') returns only name and price, while the minus sign in -_id hides _id.
+
+4
+00:00:27.447 --> 00:00:33.346
+.sort({ price: -1 }) sorts from highest price to lowest.
+
+5
+00:00:33.346 --> 00:00:39.257
+Pause the video for a moment: how do you get the top 3 most expensive toys?
+
+6
+00:00:39.257 --> 00:00:44.596
+Chain .sort({ price: -1 }).limit(3)!

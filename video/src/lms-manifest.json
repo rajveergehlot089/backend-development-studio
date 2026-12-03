@@ -1,0 +1,173 @@
+{
+  "fps": 30,
+  "paddingSec": 1.2,
+  "totalDurationSec": 865.752,
+  "totalFrames": 26512,
+  "scenes": [
+    {
+      "id": "lms-class-01",
+      "number": 1,
+      "title": "Class 29-Sep-2026 | Node.js Intro & CommonJS",
+      "moduleRef": "Class 29-Sep-2026",
+      "durationSec": 76.872,
+      "durationFrames": 2342,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-01.mp3"
+    },
+    {
+      "id": "lms-class-02",
+      "number": 2,
+      "title": "Class 30-Sep-2026 | Node.js HTTP Server & Methods",
+      "moduleRef": "Class 30-Sep-2026",
+      "durationSec": 66.576,
+      "durationFrames": 2033,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-02.mp3"
+    },
+    {
+      "id": "lms-class-03",
+      "number": 3,
+      "title": "Class 01-Oct-2026 | Express Setup & First Server",
+      "moduleRef": "Class 01-Oct-2026",
+      "durationSec": 60.96,
+      "durationFrames": 1865,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-03.mp3"
+    },
+    {
+      "id": "lms-class-04",
+      "number": 4,
+      "title": "Class 05-Oct-2026 | Request Inputs & try/catch",
+      "moduleRef": "Class 05-Oct-2026",
+      "durationSec": 60.312,
+      "durationFrames": 1845,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-04.mp3"
+    },
+    {
+      "id": "lms-class-05",
+      "number": 5,
+      "title": "Class 06-Oct-2026 | Middleware & Validation",
+      "moduleRef": "Class 06-Oct-2026",
+      "durationSec": 54.12,
+      "durationFrames": 1660,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-05.mp3"
+    },
+    {
+      "id": "lms-class-06",
+      "number": 6,
+      "title": "Class 07-Oct-2026 | MongoDB Intro, MVC & Compass",
+      "moduleRef": "Class 07-Oct-2026",
+      "durationSec": 64.752,
+      "durationFrames": 1979,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-06.mp3"
+    },
+    {
+      "id": "lms-class-07",
+      "number": 7,
+      "title": "Class 08-Oct-2026 | MongoDB Shell CRUD & Projection",
+      "moduleRef": "Class 08-Oct-2026",
+      "durationSec": 55.608,
+      "durationFrames": 1704,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-07.mp3"
+    },
+    {
+      "id": "lms-class-08",
+      "number": 8,
+      "title": "Ecommerce Website & Admin Panel Overview",
+      "moduleRef": "Module 19 Overview",
+      "durationSec": 49.584,
+      "durationFrames": 1524,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-08.mp3"
+    },
+    {
+      "id": "lms-class-09",
+      "number": 9,
+      "title": "Class 09-Oct-2026 | Node.js Connect with MongoDB",
+      "moduleRef": "Class 09-Oct-2026",
+      "durationSec": 60.0,
+      "durationFrames": 1836,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-09.mp3"
+    },
+    {
+      "id": "lms-class-10",
+      "number": 10,
+      "title": "Class 13-Oct-2026 | Full CRUD & Soft Delete",
+      "moduleRef": "Class 13-Oct-2026",
+      "durationSec": 56.616,
+      "durationFrames": 1734,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-10.mp3"
+    },
+    {
+      "id": "lms-class-11",
+      "number": 11,
+      "title": "NodeJS: Render HTML/JSON with EJS",
+      "moduleRef": "Module 20 Intro",
+      "durationSec": 45.072,
+      "durationFrames": 1388,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-11.mp3"
+    },
+    {
+      "id": "lms-class-12",
+      "number": 12,
+      "title": "Class 14-Oct-2026 | MVC Structure with Mongoose",
+      "moduleRef": "Class 14-Oct-2026",
+      "durationSec": 53.832,
+      "durationFrames": 1651,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-12.mp3"
+    },
+    {
+      "id": "lms-class-13",
+      "number": 13,
+      "title": "Class 16-Oct-2026 | Insert Query with Mongoose",
+      "moduleRef": "Class 16-Oct-2026",
+      "durationSec": 52.104,
+      "durationFrames": 1599,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-13.mp3"
+    },
+    {
+      "id": "lms-class-14",
+      "number": 14,
+      "title": "Class 21-Oct-2026 | Mongoose Validation & .select()",
+      "moduleRef": "Class 21-Oct-2026",
+      "durationSec": 54.312,
+      "durationFrames": 1665,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-14.mp3"
+    },
+    {
+      "id": "lms-class-15",
+      "number": 15,
+      "title": "Class 22-Oct-2026 | Sorting & Pagination",
+      "moduleRef": "Class 22-Oct-2026",
+      "durationSec": 55.032,
+      "durationFrames": 1687,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-15.mp3"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:07,029
+Welcome to Class 13, recorded on 16th October 2026!
+
+2
+00:00:06,979 --> 00:00:23,567
+Today we wire modular express.Router() routes under /api/admin/default and define the 6 standard admin endpoints: create, view, details/:id, update/:id, change-status, and delete.
+
+3
+00:00:23,567 --> 00:00:41,601
+We create a Mongoose Schema with typed fields like String and Number, compile a Model (noting Mongoose auto-pluralizes collection names), and insert documents by instantiating new Model(req.body) and calling .save().
+
+4
+00:00:41,601 --> 00:00:52,031
+Your task: implement MVC routes, controllers, schemas, and .save() create APIs for 5 e-commerce modules!
+

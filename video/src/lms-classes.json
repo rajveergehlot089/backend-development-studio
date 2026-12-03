@@ -1,0 +1,242 @@
+[
+  {
+    "id": "lms-class-01",
+    "number": 1,
+    "title": "Class 29-Sep-2026 | Node.js Intro & CommonJS",
+    "moduleRef": "Class 29-Sep-2026",
+    "narration": "Welcome to Class 1 of Backend Development, recorded on 29th September 2026! Today we understand why Node.js is essential: instead of relying on inconsistent third-party APIs, we build our own backend returning a standard shape with status, message, and data. Node.js is a server-side JavaScript runtime bundled with npm and npx. Using npm init -y creates package.json, and installing nodemon globally auto-restarts our server on save. Look at our short example: in data.js we export getData and getData2 with module.exports, and in server.js we import them with require('./data.js'). Your task for this class: create index.js, server.js, and data.js, initialize package.json with main set to server.js, run it with nodemon, and export both a single function and multiple destructured functions!",
+    "codeSnippet": "// data.js\nconst getData = () => \"welcome\";\nconst getData2 = () => console.log(\"ws\");\nmodule.exports = { getData, getData2 };\n\n// server.js\nconst { getData, getData2 } = require(\"./data.js\");\nconsole.log(getData());\ngetData2();",
+    "expectedOutput": "welcome\nws",
+    "keyTakeaways": [
+      "Standardize API responses: { status, message, data }.",
+      "Initialize projects with npm init -y; use CommonJS module.exports & require().",
+      "Task: Create data.js + server.js, run with nodemon, and test single & multiple exports."
+    ],
+    "commonMistake": "Forgetting './' or '.js' in require('./data.js'), or switching package.json to type: module when using require.",
+    "task": "Create index.js, server.js, and data.js; run npm init -y (set main to server.js); run with nodemon; export & import single and multiple functions via module.exports."
+  },
+  {
+    "id": "lms-class-02",
+    "number": 2,
+    "title": "Class 30-Sep-2026 | Node.js HTTP Server & Methods",
+    "moduleRef": "Class 30-Sep-2026",
+    "narration": "Welcome to Class 2, recorded on 30th September 2026! Today we move from terminal logs to a real HTTP server using Node's built-in http module. We return JSON using JSON.stringify inside response.end(), wrapped in _status, _message, and _data — using a leading underscore so frontend Axios calls like result.data._data stay crystal clear. Multi-item endpoints return an empty array [] when no records exist, while single-record endpoints return null. We also test routes in Postman and restrict HTTP methods using request.method. Your task: build two APIs using Node's http module — Categories and Brands — using an else if branch and returning the standard _status, _message, _data format!",
+    "codeSnippet": "const http = require(\"http\");\nconst categories = [\"Electronics\", \"Clothing\"];\n\nhttp.createServer((req, res) => {\n  if (req.url === \"/categories\" && req.method === \"POST\") {\n    return res.end(JSON.stringify({ _status: true, _message: \"OK\", _data: categories }));\n  }\n  res.end(JSON.stringify({ _status: false, _message: \"No API found\", _data: [] }));\n}).listen(5000);",
+    "expectedOutput": "{\"_status\":true,\"_message\":\"OK\",\"_data\":[\"Electronics\",\"Clothing\"]}",
+    "keyTakeaways": [
+      "Use _status, _message, _data so Axios result.data._data stays unambiguous.",
+      "Restrict routes with req.url and req.method.",
+      "Task: Build Categories and Brands APIs in raw Node http with else-if routing."
+    ],
+    "commonMistake": "Returning [] for a missing single record instead of null, or forgetting JSON.stringify() in res.end().",
+    "task": "Build 2 APIs using Node's http module (Categories and Brands in an else if branch) returning { _status, _message, _data }."
+  },
+  {
+    "id": "lms-class-03",
+    "number": 3,
+    "title": "Class 01-Oct-2026 | Express Setup & First Server",
+    "moduleRef": "Class 01-Oct-2026",
+    "narration": "Welcome to Class 3, recorded on 1st October 2026! Writing giant if-else chains in raw Node http doesn't scale to 50 or 100 APIs. Today we install Express with npm i express, create const server = express(), and start listening on port 5000. Express automatically handles HTTP method routing with server.get and server.post, and serializes JSON cleanly with return res.send(data). We also organize Postman Collections, Folders, and Base URL Environments like http://localhost:5000. Your task: build three Express.js APIs using CommonJS modules — Categories, Brands, and Products — and save them inside a Postman Collection!",
+    "codeSnippet": "const express = require(\"express\");\nconst server = express();\n\nserver.get(\"/\", (req, res) => res.send(\"Server is working fine\"));\nserver.post(\"/categories\", (req, res) => {\n  return res.send({ _status: true, _message: \"Fetched\", _data: [\"Shoes\", \"Bags\"] });\n});\n\nserver.listen(5000, () => console.log(\"Server running on 5000\"));",
+    "expectedOutput": "Server running on 5000\nPOST /categories -> {\"_status\":true,\"_data\":[\"Shoes\",\"Bags\"]}",
+    "keyTakeaways": [
+      "Express replaces raw if/else routing and manual JSON.stringify().",
+      "Always define routes between express() and server.listen().",
+      "Task: Build Categories, Brands, and Products APIs in Express and save in Postman."
+    ],
+    "commonMistake": "Calling res.send() twice in the same handler without 'return', causing ERR_HTTP_HEADERS_SENT.",
+    "task": "Build 3 Express.js APIs (Categories, Brands, Products) using CommonJS modules and organize them in a Postman Collection."
+  },
+  {
+    "id": "lms-class-04",
+    "number": 4,
+    "title": "Class 05-Oct-2026 | Request Inputs & try/catch",
+    "moduleRef": "Class 05-Oct-2026",
+    "narration": "Welcome to Class 4, recorded on 5th October 2026! Today we build a single-record Product Details API and learn the three ways to read inputs in Express: req.query for URL query strings, req.params for dynamic route IDs like /product-details/:id, and req.body for POST/PUT/PATCH payloads so sensitive data stays out of browser history. To read req.body, we must enable express.json() and express.urlencoded({ extended: true }). We also wrap handlers in try/catch so runtime bugs return clean JSON instead of crashing the frontend. Your task: build the Product Details API supporting req.query, req.params, and req.body parsers wrapped in try/catch!",
+    "codeSnippet": "server.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/product-details\", (req, res) => {\n  try {\n    const item = products.find((v) => v.id == req.body.id) || null;\n    return res.send({ _status: Boolean(item), _message: item ? \"Found\" : \"Not found\", _data: item });\n  } catch (err) {\n    return res.send({ _status: false, _message: \"Something went wrong\", _data: null });\n  }\n});",
+    "expectedOutput": "{\"_status\":true,\"_message\":\"Found\",\"_data\":{\"id\":1,\"name\":\"Toy Car\"}}",
+    "keyTakeaways": [
+      "Enable express.json() & express.urlencoded({ extended: true }) before routes.",
+      "Prefer req.body over req.query; use req.params for record IDs.",
+      "Task: Implement Product Details API with req.query, req.params, req.body & try/catch."
+    ],
+    "commonMistake": "Accessing req.body.id without registering express.json(), causing TypeError: Cannot read properties of undefined.",
+    "task": "Implement the Product Details API supporting req.query, req.params, and req.body parsers, wrapped in try/catch error handling."
+  },
+  {
+    "id": "lms-class-05",
+    "number": 5,
+    "title": "Class 06-Oct-2026 | Middleware & Validation",
+    "moduleRef": "Class 06-Oct-2026",
+    "narration": "Welcome to Class 5, recorded on 6th October 2026! Instead of duplicating authentication checks across 50 route files, we extract them into Middleware! In middleware.js, we write a function taking (req, res, next). We check three cases with early returns: missing req.body, empty username or password, and invalid credentials. Only when all checks pass do we call next() to reach the route handler. We attach it cleanly like server.post('/categories', validation, handler). Your task: create middleware.js with a 3-case validation middleware and attach it to your Categories and Products routes!",
+    "codeSnippet": "// middleware.js\nconst validation = (req, res, next) => {\n  if (!req.body) return res.status(400).send({ _status: false, _message: \"Missing body\", _data: null });\n  if (!req.body.username || !req.body.password)\n    return res.status(400).send({ _status: false, _message: \"Empty fields\", _data: null });\n  if (req.body.username !== \"admin\" || req.body.password !== \"123456\")\n    return res.status(401).send({ _status: false, _message: \"Invalid credentials\", _data: null });\n  next();\n};\nmodule.exports = { validation };",
+    "expectedOutput": "401 Unauthorized -> {\"_status\":false,\"_message\":\"Invalid credentials\"}",
+    "keyTakeaways": [
+      "Middleware runs between request arrival and the route handler via next().",
+      "Always 'return res.send(...)' on validation failure so next() doesn't also run.",
+      "Task: Build middleware.js with 3-case validation and attach to /categories & /products."
+    ],
+    "commonMistake": "Forgetting 'return' before res.status(400).send(...), causing execution to fall through to next().",
+    "task": "Create middleware.js with validation(req, res, next) handling missing body, empty fields, and invalid credentials, and attach it to /categories and /products."
+  },
+  {
+    "id": "lms-class-06",
+    "number": 6,
+    "title": "Class 07-Oct-2026 | MongoDB Intro, MVC & Compass",
+    "moduleRef": "Class 07-Oct-2026",
+    "narration": "Welcome to Class 6, recorded on 7th October 2026! Today we introduce MVC architecture — separating Routes, Controllers, and Models — and compare SQL with NoSQL MongoDB. While SQL requires pre-defined schemas and typed tables, MongoDB stores flexible BSON documents and auto-creates databases and collections on the first insert, assigning a unique _id automatically. We install MongoDB Community Server and MongoDB Compass, connect to mongodb://localhost:27017, and run shell commands like show dbs, use wsb_offline, and db.categories.insertOne(). Your task: install MongoDB and Compass locally, create a wsb_offline database, and insert test documents via Compass and mongosh!",
+    "codeSnippet": "// MongoDB Shell (mongosh)\n// show dbs\n// use wsb_offline\ndb.categories.insertOne({ name: \"mens\" });\ndb.categories.insertMany([{ name: \"womens\" }, { name: \"kids\" }]);",
+    "expectedOutput": "{ acknowledged: true, insertedId: ObjectId('...') }",
+    "keyTakeaways": [
+      "MVC separates Routes, Controllers, and Models for clean scaling.",
+      "MongoDB auto-creates a database only after its first collection insert.",
+      "Task: Install MongoDB + Compass, create wsb_offline, and insert docs via shell."
+    ],
+    "commonMistake": "Expecting 'use wsb_offline' alone to show the database in Compass before inserting at least one document.",
+    "task": "Install MongoDB Community Server & Compass locally, connect to mongodb://localhost:27017, create wsb_offline, and insert documents via Compass and mongosh."
+  },
+  {
+    "id": "lms-class-07",
+    "number": 7,
+    "title": "Class 08-Oct-2026 | MongoDB Shell CRUD & Projection",
+    "moduleRef": "Class 08-Oct-2026",
+    "narration": "Welcome to Class 7, recorded on 8th October 2026! Today we master MongoDB Shell queries. We manage collections with createCollection, renameCollection, and drop(). For Create and Read, we use insertOne, insertMany, find() for an array of docs, and findOne() for a single object. We also optimize payloads using projection: find({}, { name: 1 }) includes only _id and name, while { name: 0 } excludes name. For Update and Delete, we pass filter first and { $set: ... } second to updateOne/updateMany, and use deleteOne/deleteMany. Your task: practice all collection, CRUD, and projection queries in mongosh!",
+    "codeSnippet": "db.materials.insertMany([{ name: \"wooden\" }, { name: \"steel\" }]);\ndb.materials.find({}, { name: 1 });\ndb.materials.updateOne({ name: \"wooden\" }, { $set: { name: \"plastic\", order: 1 } });\ndb.materials.deleteOne({ name: \"steel\" });",
+    "expectedOutput": "{ acknowledged: true, matchedCount: 1, modifiedCount: 1 }",
+    "keyTakeaways": [
+      "find() returns an array; findOne() returns a single matching document.",
+      "updateOne takes (filter, { $set: updates }) — order matters!",
+      "Task: Practice createCollection, CRUD, and projection queries in mongosh."
+    ],
+    "commonMistake": "Reversing the filter and $set objects in updateOne(), or mixing 1 and 0 in the same projection.",
+    "task": "Practice createCollection, insertOne, insertMany, find with projection, updateOne ($set), and deleteOne in mongosh."
+  },
+  {
+    "id": "lms-class-08",
+    "number": 8,
+    "title": "Ecommerce Website & Admin Panel Overview",
+    "moduleRef": "Module 19 Overview",
+    "narration": "Welcome to Class 8 — the Ecommerce Website & Admin Panel Overview! In our full-stack architecture, one Node.js + Express + MongoDB backend powers both the customer-facing Ecommerce Website and the Admin Panel. The Admin Panel manages core catalog modules including Categories, Brands, Materials, Products, and Orders, exposing consistent REST endpoints for creating, viewing, updating, toggling status, and soft-deleting records. Your task: design the folder and route map for the 5 core Ecommerce Admin modules — categories, brands, materials, products, and orders — with their CRUD endpoints!",
+    "codeSnippet": "// Ecommerce Admin API Modules\nconst modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => console.log(`/api/admin/${m}/create | view | update | delete`));",
+    "expectedOutput": "/api/admin/categories/create | view | update | delete\n...",
+    "keyTakeaways": [
+      "A single Express backend serves both the Admin Panel and Customer Website.",
+      "Core catalog modules share a uniform REST endpoint pattern.",
+      "Task: Map out the 5 core Ecommerce Admin modules and their CRUD routes."
+    ],
+    "commonMistake": "Mixing admin-only routes and public website routes into the same controller file.",
+    "task": "Map out the 5 core Ecommerce Admin Panel modules (categories, brands, materials, products, orders) and their CRUD endpoints."
+  },
+  {
+    "id": "lms-class-09",
+    "number": 9,
+    "title": "Class 09-Oct-2026 | Node.js Connect with MongoDB",
+    "moduleRef": "Class 09-Oct-2026",
+    "narration": "Welcome to Class 9, recorded on 9th October 2026! Today we connect our Express server on port 8000 to MongoDB using the official mongodb driver and enable cors() so our React frontend can call it without cross-origin blocks. In dbConfig/database.js, we instantiate MongoClient('mongodb://localhost:27017') and export an async main() function returning client.db('wsb_offline_new'). Inside controllers/material.controller.js, we await dbConnection() and call insertOne() on the materials collection. Your task: recreate dbConfig/database.js and material.controller.js manually and implement both create and view APIs!",
+    "codeSnippet": "// dbConfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://localhost:27017\");\nasync function main() {\n  await client.connect();\n  return client.db(\"wsb_offline_new\");\n}\nmodule.exports = main;",
+    "expectedOutput": "POST /api/material/create -> { _status: true, _data: { acknowledged: true } }",
+    "keyTakeaways": [
+      "Enable cors() so React (:5173) / Next (:3000) can call Node (:8000).",
+      "Centralize MongoClient connection inside dbConfig/database.js.",
+      "Task: Recreate database.js + material.controller.js with create and view APIs."
+    ],
+    "commonMistake": "Forgetting 'await' on client.connect() or dbConnection(), resulting in undefined collection calls.",
+    "task": "Recreate dbConfig/database.js and material.controller.js manually and implement both create (insertOne) and view (find().toArray())."
+  },
+  {
+    "id": "lms-class-10",
+    "number": 10,
+    "title": "Class 13-Oct-2026 | Full CRUD & Soft Delete",
+    "moduleRef": "Class 13-Oct-2026",
+    "narration": "Welcome to Class 10, recorded on 13th October 2026! Today we complete all five CRUD operations using the MongoDB driver: create with insertOne, view with find().toArray(), details with findOne(), update with $set, and delete. Because 'delete' is a reserved JS keyword in strict mode, we name our controller export exports.destroy and check result.deletedCount > 0. We also contrast permanent deletion with Soft Delete — setting a deleted_at timestamp via updateOne so records can be restored. Your task: build all 5 CRUD APIs (create, view, details, update, destroy) for another module such as category, brand, or product!",
+    "codeSnippet": "exports.destroy = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").deleteOne({ name: req.body.name });\n  return res.send({ _status: result.deletedCount > 0, _message: \"Deleted\", _data: result });\n};",
+    "expectedOutput": "{ \"_status\": true, \"_message\": \"Deleted\", \"_data\": { \"deletedCount\": 1 } }",
+    "keyTakeaways": [
+      "Use exports.destroy instead of the reserved keyword 'delete'.",
+      "Soft delete sets deleted_at timestamp instead of removing the document.",
+      "Task: Build all 5 CRUD APIs for category, brand, or product."
+    ],
+    "commonMistake": "Checking result.length > 0 on findOne() — findOne returns an object or null, not an array.",
+    "task": "Build all 5 CRUD APIs (create, view, details, update, destroy) for a module other than material (e.g., category, brand, or product)."
+  },
+  {
+    "id": "lms-class-11",
+    "number": 11,
+    "title": "NodeJS: Render HTML/JSON with EJS",
+    "moduleRef": "Module 20 Intro",
+    "narration": "Welcome to Class 11! While JSON APIs power React and mobile apps, Express can also render dynamic HTML pages on the server using the EJS templating engine. We install ejs, configure app.set('view engine', 'ejs'), and call res.render('index', { title, user }) to inject server data into views/index.ejs — alongside our regular JSON endpoints. Your task: install ejs in an Express app, create views/index.ejs, and serve both a dynamic HTML page and a JSON API route!",
+    "codeSnippet": "app.set(\"view engine\", \"ejs\");\napp.get(\"/welcome\", (req, res) => {\n  res.render(\"index\", { title: \"WsCube Backend\", user: \"Rajveer\" });\n});\napp.get(\"/api/info\", (req, res) => res.json({ status: true, engine: \"EJS\" }));",
+    "expectedOutput": "GET /welcome -> Rendered HTML | GET /api/info -> {\"status\":true,\"engine\":\"EJS\"}",
+    "keyTakeaways": [
+      "Use app.set('view engine', 'ejs') and res.render() for server-side HTML.",
+      "Keep JSON APIs under /api/* separate from rendered views.",
+      "Task: Set up views/index.ejs and serve both HTML and JSON routes."
+    ],
+    "commonMistake": "Forgetting to place templates inside the 'views/' folder or mixing res.render() with res.send().",
+    "task": "Set up ejs in an Express app, create views/index.ejs, and render dynamic data alongside an /api/info JSON route."
+  },
+  {
+    "id": "lms-class-12",
+    "number": 12,
+    "title": "Class 14-Oct-2026 | MVC Structure with Mongoose",
+    "moduleRef": "Class 14-Oct-2026",
+    "narration": "Welcome to Class 12, recorded on 14th October 2026! Today we upgrade from the raw MongoDB driver to Mongoose ODM, which gives us strict schemas, built-in validation, and a single centralized database connection. We organize src/ into config, models, controllers, routes, and middleware — each split into admin, app, and website subfolders. We also create a free MongoDB Atlas M0 cluster, allow IP 0.0.0.0/0, and connect via mongoose.connect(). Your task: initialize the full MVC src/ directory structure, configure server.js middleware, and verify mongoose.connect()!",
+    "codeSnippet": "const mongoose = require(\"mongoose\");\nmongoose\n  .connect(\"mongodb://localhost:27017/mongoose_db\")\n  .then(() => console.log(\"MongoDB Connected\"))\n  .catch((err) => console.log(err));",
+    "expectedOutput": "MongoDB Connected",
+    "keyTakeaways": [
+      "Mongoose adds schema enforcement, validation, and a centralized connection.",
+      "Split src/ into config, models, controllers, routes, middleware (admin/app/website).",
+      "Task: Initialize the MVC folder structure and verify mongoose.connect()."
+    ],
+    "commonMistake": "Forgetting to whitelist 0.0.0.0/0 in MongoDB Atlas Network Access, causing connection timeouts.",
+    "task": "Create the full src/ MVC directory structure (admin/, app/, website/), configure server.js middleware, and connect via mongoose.connect()."
+  },
+  {
+    "id": "lms-class-13",
+    "number": 13,
+    "title": "Class 16-Oct-2026 | Insert Query with Mongoose",
+    "moduleRef": "Class 16-Oct-2026",
+    "narration": "Welcome to Class 13, recorded on 16th October 2026! Today we wire modular express.Router() routes under /api/admin/default and define the 6 standard admin endpoints: create, view, details/:id, update/:id, change-status, and delete. We create a Mongoose Schema with typed fields like String and Number, compile a Model (noting Mongoose auto-pluralizes collection names), and insert documents by instantiating new Model(req.body) and calling .save(). Your task: implement MVC routes, controllers, schemas, and .save() create APIs for 5 e-commerce modules!",
+    "codeSnippet": "const defaultSchema = new mongoose.Schema({ name: String, price: Number });\nconst DefaultModel = mongoose.model(\"defaults\", defaultSchema);\n\nexports.create = async (req, res) => {\n  const data = new DefaultModel(req.body);\n  const result = await data.save();\n  return res.send({ _status: true, _data: result });\n};",
+    "expectedOutput": "{ \"_status\": true, \"_data\": { \"name\": \"Toy\", \"price\": 499, \"_id\": \"...\", \"__v\": 0 } }",
+    "keyTakeaways": [
+      "Standard 6 admin endpoints: create, view, details, update, change-status, delete.",
+      "Instantiate new Model(req.body) and call .save() to insert documents.",
+      "Task: Implement routes, models & create APIs for 5 e-commerce modules."
+    ],
+    "commonMistake": "Forgetting to call .save() after new Model(req.body), or omitting express.Router() mounting.",
+    "task": "Implement MVC routes, controllers, schemas/models, and dynamic create (.save()) APIs for 5 e-commerce modules (Color, Material, Category, Product, Testimonial)."
+  },
+  {
+    "id": "lms-class-14",
+    "number": 14,
+    "title": "Class 21-Oct-2026 | Mongoose Validation & .select()",
+    "moduleRef": "Class 21-Oct-2026",
+    "narration": "Welcome to Class 14, recorded on 21st October 2026! Today we lock down data integrity with Mongoose validators: required, default, enum (e.g. admin, user, super admin), min/max for numbers, minLength/maxLength for strings, and regex match patterns. We also add the 5 standard fields to every schema: order, status, created_at, updated_at, and deleted_at. Finally, we optimize view queries with .select('name order status') so only needed fields are sent over the network. Your task: add validations and the 5 standard fields to all 5 modules and build their .select() view APIs!",
+    "codeSnippet": "const categorySchema = new mongoose.Schema({\n  name: { type: String, required: true, minLength: 4, maxLength: 15 },\n  role: { type: String, enum: [\"admin\", \"user\", \"super admin\"], default: \"user\" },\n  order: { type: Number, default: 1 },\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null }\n});\n// Model.find().select(\"name order status\")",
+    "expectedOutput": "ValidationError if name < 4 chars | View returns only _id, name, order, status",
+    "keyTakeaways": [
+      "Use required, enum, minLength, maxLength, and regex match in schemas.",
+      "Include order, status, created_at, updated_at, deleted_at in every module.",
+      "Task: Add validations + 5 standard fields and build .select() view APIs for 5 modules."
+    ],
+    "commonMistake": "Relying solely on unique: true without handling duplicate checks, or returning all unused fields in view APIs.",
+    "task": "Add Mongoose validations and the 5 standard fields (order, status, created_at, updated_at, deleted_at) to all 5 modules and build .find().select(...) view APIs."
+  },
+  {
+    "id": "lms-class-15",
+    "number": 15,
+    "title": "Class 22-Oct-2026 | Sorting & Pagination",
+    "moduleRef": "Class 22-Oct-2026",
+    "narration": "Welcome to Class 15, recorded on 22nd October 2026! Today we make our view APIs production-ready with multi-field sorting and pagination. Admin tables sort newest-first with _id descending, while website views sort by order ascending and _id descending as a tie-breaker. And we never dump 1,000 records at once: we compute skip = (page - 1) * limit (defaulting limit to 15) and chain .sort(), .limit(limit), and .skip(skip). Your task: complete all insert, validation, .select(), .sort(), and .limit()/.skip() pagination APIs across your 5 e-commerce modules!",
+    "codeSnippet": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst data = await Model.find({ deleted_at: null })\n  .select(\"name order status\")\n  .sort({ order: \"asc\", _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+    "expectedOutput": "Returns page 1 (up to 15 records) sorted by order ASC, _id DESC",
+    "keyTakeaways": [
+      "Chain .sort({ order: 'asc', _id: 'desc' }) for deterministic ordering.",
+      "Calculate skip = (page - 1) * limit with a safe default limit (15).",
+      "Task: Complete validation, select, sort, and pagination APIs for all 5 modules."
+    ],
+    "commonMistake": "Using page * limit instead of (page - 1) * limit for skip, which skips page 1 entirely.",
+    "task": "Complete insert, validation, .select(), .sort(), and .limit()/.skip() pagination APIs for all 5 e-commerce modules."
+  }
+]

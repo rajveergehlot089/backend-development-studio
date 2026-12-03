@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.724
+CRUD stands for Create, Read, Update, Delete.
+
+2
+00:00:04.674 --> 00:00:10.950
+In MongoDB, you use insertOne(), find(), updateOne(), and deleteOne().
+
+3
+00:00:10.950 --> 00:00:19.375
+When updating, always use $set so you only change the fields you want—like updating a toy's price.
+
+4
+00:00:19.375 --> 00:00:25.442
+And here is a crucial rule: every document's _id is immutable.
+
+5
+00:00:25.442 --> 00:00:29.804
+You can never change _id using $set.
+
+6
+00:00:29.804 --> 00:00:43.072
+Pause the video for a moment: if you run db.toys.updateOne({ name: 'Teddy' }, { $set: { _id: '123', price: 20 } }), why does it fail?
+
+7
+00:00:43.072 --> 00:00:48.893
+Because _id cannot be modified after a document is created!
+
+8
+00:00:48.893 --> 00:00:53.281
+Remove _id from $set and it works.

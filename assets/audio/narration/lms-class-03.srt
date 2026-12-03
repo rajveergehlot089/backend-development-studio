@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:06,417
+Welcome to Class 3, recorded on 1st October 2026!
+
+2
+00:00:06,367 --> 00:00:14,401
+Writing giant if-else chains in raw Node http doesn't scale to 50 or 100 APIs.
+
+3
+00:00:14,401 --> 00:00:25,104
+Today we install Express with npm i express, create const server = express(), and start listening on port 5000.
+
+4
+00:00:25,104 --> 00:00:38,281
+Express automatically handles HTTP method routing with server.get and server.post, and serializes JSON cleanly with return res.send(data).
+
+5
+00:00:38,281 --> 00:00:48,229
+We also organize Postman Collections, Folders, and Base URL Environments like http://localhost:5000.
+
+6
+00:00:48,229 --> 00:01:00,885
+Your task: build three Express.js APIs using CommonJS modules — Categories, Brands, and Products — and save them inside a Postman Collection!
+

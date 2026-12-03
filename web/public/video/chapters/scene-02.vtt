@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:01.859
+Welcome back!
+
+2
+00:00:01.809 --> 00:00:08.072
+As your backend grows, putting everything in one giant file becomes messy.
+
+3
+00:00:08.072 --> 00:00:12.057
+Node.js solves this with modules.
+
+4
+00:00:12.057 --> 00:00:21.054
+You export functions from one file using module.exports, and import them in another file using require().
+
+5
+00:00:21.054 --> 00:00:32.942
+Also, we use NPM—Node Package Manager—to install helpful tools like nodemon, which automatically restarts your server whenever you save a file.
+
+6
+00:00:32.942 --> 00:00:46.914
+Now, here is a very important correction from class notes: to create a package.json file, the command is npm init -y, NOT npm i init -y.
+
+7
+00:00:46.914 --> 00:00:48.177
+Why?
+
+8
+00:00:48.177 --> 00:00:51.263
+Because i stands for install!
+
+9
+00:00:51.263 --> 00:01:00.846
+Pause the video for a moment: if you want to export a function named add from math.js, what line do you write at the bottom?
+
+10
+00:01:00.846 --> 00:01:02.265
+Got it?
+
+11
+00:01:02.265 --> 00:01:13.007
+You write module.exports = { add };, and then in app.js you import it with const { add } = require('./math');.
+
+12
+00:01:13.007 --> 00:01:15.325
+Clean and modular!

@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:03,943
+Congratulations on reaching Module 17!
+
+2
+00:00:03,893 --> 00:00:16,302
+Now we connect everything into our Playful Shop backend: Express routes, express.json() middleware, verifyToken JWT auth, and Mongoose validation.
+
+3
+00:00:16,302 --> 00:00:22,408
+When an admin sends POST /api/toys, verifyToken runs first.
+
+4
+00:00:22,408 --> 00:00:32,630
+If valid, Toy.create(req.body) validates and saves the toy, returning 201 Created.
+
+5
+00:00:32,630 --> 00:00:38,359
+If validation fails, the catch block returns 400 Bad Request.
+
+6
+00:00:38,359 --> 00:00:44,739
+Pause the video for a moment: why does verifyToken come before async (req, res)?
+
+7
+00:00:44,739 --> 00:00:52,851
+Because Express runs middleware left-to-right, blocking unauthorized users before they touch the database!
+
+8
+00:00:52,851 --> 00:00:56,289
+You're now ready to build real backends!
+

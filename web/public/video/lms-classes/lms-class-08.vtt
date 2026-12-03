@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.286
+Welcome to Class 8 — the Ecommerce Website & Admin Panel Overview!
+
+2
+00:00:06.236 --> 00:00:18.789
+In our full-stack architecture, one Node.js + Express + MongoDB backend powers both the customer-facing Ecommerce Website and the Admin Panel.
+
+3
+00:00:18.789 --> 00:00:36.145
+The Admin Panel manages core catalog modules including Categories, Brands, Materials, Products, and Orders, exposing consistent REST endpoints for creating, viewing, updating, toggling status, and soft-deleting records.
+
+4
+00:00:36.145 --> 00:00:49.531
+Your task: design the folder and route map for the 5 core Ecommerce Admin modules — categories, brands, materials, products, and orders — with their CRUD endpoints!

@@ -1,0 +1,14 @@
+{
+  "name": "mongodb-crud",
+  "version": "1.0.0",
+  "description": "MongoDB Node.js driver CRUD and Aggregation Pipeline demo",
+  "main": "crud-demo.js",
+  "scripts": {
+    "crud": "node crud-demo.js",
+    "aggregate": "node aggregation-demo.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.8.0"
+  },
+  "license": "MIT"
+}

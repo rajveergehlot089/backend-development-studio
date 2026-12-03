@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.456
+Welcome to Class 5, recorded on 6th October 2026!
+
+2
+00:00:06.406 --> 00:00:14.479
+Instead of duplicating authentication checks across 50 route files, we extract them into Middleware!
+
+3
+00:00:14.479 --> 00:00:20.963
+In middleware.js, we write a function taking (req, res, next).
+
+4
+00:00:20.963 --> 00:00:31.380
+We check three cases with early returns: missing req.body, empty username or password, and invalid credentials.
+
+5
+00:00:31.380 --> 00:00:36.861
+Only when all checks pass do we call next() to reach the route handler.
+
+6
+00:00:36.861 --> 00:00:43.684
+We attach it cleanly like server.post('/categories', validation, handler).
+
+7
+00:00:43.684 --> 00:00:54.062
+Your task: create middleware.js with a 3-case validation middleware and attach it to your Categories and Products routes!

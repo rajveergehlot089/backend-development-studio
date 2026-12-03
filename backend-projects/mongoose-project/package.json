@@ -1,0 +1,14 @@
+{
+  "name": "mongoose-project",
+  "version": "1.0.0",
+  "description": "Mongoose schemas, validation rules, and advanced select queries",
+  "main": "validation-demo.js",
+  "scripts": {
+    "validate-demo": "node validation-demo.js",
+    "queries-demo": "node queries-demo.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.5.1"
+  },
+  "license": "MIT"
+}

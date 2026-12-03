@@ -1,0 +1,535 @@
+1
+00:00:00,100 --> 00:00:04,346
+Namaste and welcome to Backend Development Studio!
+
+2
+00:00:04,296 --> 00:00:12,721
+Let's start with a simple question: earlier, JavaScript could only run inside a web browser like Chrome.
+
+3
+00:00:12,721 --> 00:00:16,341
+So how do we run JavaScript on a server?
+
+4
+00:00:16,341 --> 00:00:20,065
+That's where Node.js comes in.
+
+5
+00:00:20,065 --> 00:00:29,778
+Node.js takes Google Chrome's super-fast V8 engine and lets it run directly on your computer or server.
+
+6
+00:00:29,778 --> 00:00:37,552
+Think of JavaScript as a chef who used to cook only inside a small food truck—the browser.
+
+7
+00:00:37,552 --> 00:00:48,255
+Node.js builds a full restaurant kitchen so that same chef can now read files, talk to databases, and serve thousands of users.
+
+8
+00:00:48,255 --> 00:00:54,778
+In our code snippet, we print a welcome message and process.version.
+
+9
+00:00:54,778 --> 00:01:03,268
+Notice process—this is a global object that exists only in Node.js, never in the browser.
+
+10
+00:01:03,268 --> 00:01:11,653
+Pause the video for a moment and try this: how would you print your computer's operating system platform using process?
+
+11
+00:01:11,653 --> 00:01:12,994
+Ready?
+
+12
+00:01:12,994 --> 00:01:18,437
+You simply write console.log(process.platform).
+
+13
+00:01:18,437 --> 00:01:23,020
+That will print win32, linux, or darwin.
+
+14
+00:01:23,020 --> 00:01:28,359
+In the next scene, we'll organize our code into clean modules!
+
+15
+00:01:29,740 --> 00:01:31,499
+Welcome back!
+
+16
+00:01:31,449 --> 00:01:37,712
+As your backend grows, putting everything in one giant file becomes messy.
+
+17
+00:01:37,712 --> 00:01:41,697
+Node.js solves this with modules.
+
+18
+00:01:41,697 --> 00:01:50,694
+You export functions from one file using module.exports, and import them in another file using require().
+
+19
+00:01:50,694 --> 00:02:02,582
+Also, we use NPM—Node Package Manager—to install helpful tools like nodemon, which automatically restarts your server whenever you save a file.
+
+20
+00:02:02,582 --> 00:02:16,554
+Now, here is a very important correction from class notes: to create a package.json file, the command is npm init -y, NOT npm i init -y.
+
+21
+00:02:16,554 --> 00:02:17,817
+Why?
+
+22
+00:02:17,817 --> 00:02:20,903
+Because i stands for install!
+
+23
+00:02:20,903 --> 00:02:30,486
+Pause the video for a moment: if you want to export a function named add from math.js, what line do you write at the bottom?
+
+24
+00:02:30,486 --> 00:02:31,905
+Got it?
+
+25
+00:02:31,905 --> 00:02:42,647
+You write module.exports = { add };, and then in app.js you import it with const { add } = require('./math');.
+
+26
+00:02:42,647 --> 00:02:44,965
+Clean and modular!
+
+27
+00:02:46,324 --> 00:02:52,654
+Let's talk about how your frontend talks to your backend: HTTP Methods.
+
+28
+00:02:52,604 --> 00:03:06,497
+Every request has a method that describes its intent: GET to read data, POST to create new data, PUT to replace an item, PATCH to update part of an item, and DELETE to remove it.
+
+29
+00:03:06,497 --> 00:03:14,765
+Now, let's clear up a super common myth: some people say POST is secure and GET is insecure.
+
+30
+00:03:14,765 --> 00:03:17,447
+That is not the full truth!
+
+31
+00:03:17,447 --> 00:03:21,875
+HTTP method names do NOT provide security.
+
+32
+00:03:21,875 --> 00:03:29,453
+Real security comes from HTTPS encryption, authentication, and server-side validation.
+
+33
+00:03:29,453 --> 00:03:41,158
+GET puts data in the URL, which is visible in browser history, while POST puts it in the body—but without HTTPS, both are plain text!
+
+34
+00:03:41,158 --> 00:03:50,026
+Pause the video for a moment: if a user wants to update ONLY the price of a toy, which HTTP method should you use?
+
+35
+00:03:50,026 --> 00:03:51,901
+Yes, PATCH!
+
+36
+00:03:51,901 --> 00:03:55,833
+Because PATCH is made for partial updates.
+
+37
+00:03:57,196 --> 00:04:03,994
+Writing a web server with Node's raw http module takes a lot of boilerplate.
+
+38
+00:04:03,944 --> 00:04:11,158
+Express.js is a minimal, fast framework that makes building APIs a breeze.
+
+39
+00:04:11,158 --> 00:04:24,062
+You create an app with const app = express(), define routes like app.get('/api/toys', ...), and start listening on a port with app.listen(3000).
+
+40
+00:04:24,062 --> 00:04:33,476
+Inside every route handler, Express gives you two objects: req for the incoming request, and res for the outgoing response.
+
+41
+00:04:33,476 --> 00:04:44,973
+When building APIs, we usually send data back using res.json(), which automatically converts our JavaScript array or object into JSON.
+
+42
+00:04:44,973 --> 00:04:52,161
+Pause the video for a moment: how would you write a /health GET route that returns { status: 'ok' }?
+
+43
+00:04:52,161 --> 00:04:53,632
+Simple!
+
+44
+00:04:53,632 --> 00:05:01,132
+app.get('/health', (req, res) => res.json({ status: 'ok' }));.
+
+45
+00:05:01,132 --> 00:05:03,827
+That's Express in action!
+
+46
+00:05:05,188 --> 00:05:14,812
+Sometimes you want your backend to send a full HTML page with dynamic data—like a user's name or a toy's price.
+
+47
+00:05:14,762 --> 00:05:19,293
+That's what EJS (Embedded JavaScript) does.
+
+48
+00:05:19,293 --> 00:05:28,616
+Think of EJS like a birthday card template with blank spaces that Express fills in before sending it to the browser.
+
+49
+00:05:28,616 --> 00:05:35,231
+First, tell Express to use EJS with app.set('view engine', 'ejs').
+
+50
+00:05:35,231 --> 00:05:46,064
+Then, put your .ejs files inside a views/ folder and call res.render('toy', { name: 'Lego Train', price: 40 }).
+
+51
+00:05:46,064 --> 00:05:53,486
+Inside the template, <%= name %> prints the value safely into HTML.
+
+52
+00:05:53,486 --> 00:06:01,507
+Pause the video for a moment: what is the difference between <%= ... %> and <% ... %>?
+
+53
+00:06:01,507 --> 00:06:12,171
+%= %> prints a value into HTML, while <% %> runs JavaScript logic like if or for without printing!
+
+54
+00:06:13,540 --> 00:06:17,526
+Middleware is one of Express's superpowers.
+
+55
+00:06:17,476 --> 00:06:27,046
+Think of it like airport security checkpoints: every request passes through middleware functions before reaching your final route.
+
+56
+00:06:27,046 --> 00:06:42,424
+Built-in middleware like app.use(express.json()) parses incoming JSON into req.body, and app.use(express.static('public')) serves images and CSS files.
+
+57
+00:06:42,424 --> 00:06:47,489
+You can also write your own custom middleware, like a logger.
+
+58
+00:06:47,489 --> 00:06:58,166
+Just remember one golden rule: always call next() at the end of your middleware, otherwise the request gets stuck at the checkpoint forever!
+
+59
+00:06:58,166 --> 00:07:07,190
+Pause the video for a moment: if req.body is undefined in your POST route, which middleware did you forget to add?
+
+60
+00:07:07,190 --> 00:07:08,518
+Yes!
+
+61
+00:07:08,518 --> 00:07:11,955
+app.use(express.json()).
+
+62
+00:07:13,324 --> 00:07:17,557
+Now let's step into databases with MongoDB!
+
+63
+00:07:17,507 --> 00:07:29,474
+Unlike SQL spreadsheets with rigid rows and columns, MongoDB is a NoSQL database that stores flexible JSON-like documents inside collections.
+
+64
+00:07:29,474 --> 00:07:34,278
+You can explore it right from your terminal using mongosh.
+
+65
+00:07:34,278 --> 00:07:44,734
+Type show dbs to see your databases, use toyshop to switch to a database, and db.createCollection('toys') to create a collection.
+
+66
+00:07:44,734 --> 00:07:51,987
+Pause the video for a moment: how do you list all collections inside your current database in mongosh?
+
+67
+00:07:51,987 --> 00:07:54,369
+You type show collections.
+
+68
+00:07:54,369 --> 00:07:56,583
+Easy and fast!
+
+69
+00:07:57,940 --> 00:08:02,564
+CRUD stands for Create, Read, Update, Delete.
+
+70
+00:08:02,514 --> 00:08:08,790
+In MongoDB, you use insertOne(), find(), updateOne(), and deleteOne().
+
+71
+00:08:08,790 --> 00:08:17,215
+When updating, always use $set so you only change the fields you want—like updating a toy's price.
+
+72
+00:08:17,215 --> 00:08:23,282
+And here is a crucial rule: every document's _id is immutable.
+
+73
+00:08:23,282 --> 00:08:27,644
+You can never change _id using $set.
+
+74
+00:08:27,644 --> 00:08:40,912
+Pause the video for a moment: if you run db.toys.updateOne({ name: 'Teddy' }, { $set: { _id: '123', price: 20 } }), why does it fail?
+
+75
+00:08:40,912 --> 00:08:46,733
+Because _id cannot be modified after a document is created!
+
+76
+00:08:46,733 --> 00:08:51,121
+Remove _id from $set and it works.
+
+77
+00:08:52,492 --> 00:08:59,590
+Let's connect our Express server to MongoDB using MongoClient from the mongodb package.
+
+78
+00:08:59,540 --> 00:09:06,324
+Because database calls take time, we use async/await with await client.connect().
+
+79
+00:09:06,324 --> 00:09:16,272
+Now, what happens when your React frontend on port 5173 tries to call your Express backend on port 3000?
+
+80
+00:09:16,272 --> 00:09:19,800
+The browser blocks it with a CORS error!
+
+81
+00:09:19,800 --> 00:09:24,839
+CORS—Cross-Origin Resource Sharing—is like a guest list.
+
+82
+00:09:24,839 --> 00:09:33,225
+By adding app.use(cors()), your backend tells the browser, 'It's okay, let this frontend in.
+
+83
+00:09:33,225 --> 00:09:38,811
+Pause the video for a moment: where should app.use(cors()) be placed?
+
+84
+00:09:38,811 --> 00:09:43,511
+Near the top of your Express setup, before your routes!
+
+85
+00:09:44,884 --> 00:09:55,263
+Raw MongoDB is very flexible, but sometimes too flexible—one document might have price as a number, and another as a string!
+
+86
+00:09:55,213 --> 00:09:59,940
+Mongoose solves this by giving you Schemas and Models.
+
+87
+00:09:59,940 --> 00:10:09,145
+Think of a Schema as a cookie cutter, and the Model as the baker who ensures every document has the exact same shape.
+
+88
+00:10:09,145 --> 00:10:19,445
+You define new mongoose.Schema({ name: String, price: Number }) and create a model with mongoose.model('Toy', toySchema).
+
+89
+00:10:19,445 --> 00:10:28,013
+Pause the video for a moment: if your model is named 'Toy', what collection name does Mongoose use in MongoDB?
+
+90
+00:10:28,013 --> 00:10:29,380
+toys'!
+
+91
+00:10:29,380 --> 00:10:33,442
+It automatically lowercases and pluralizes it.
+
+92
+00:10:34,804 --> 00:10:40,977
+With Mongoose validation, bad data never even reaches your database.
+
+93
+00:10:40,927 --> 00:10:51,058
+You can mark fields as required: true, set min or max for numbers, and use enum to allow only specific string choices.
+
+94
+00:10:51,058 --> 00:10:58,115
+If someone tries to save a toy with a negative price, Mongoose throws a ValidationError.
+
+95
+00:10:58,115 --> 00:11:04,183
+Pause the video for a moment: how would you make stock required and at least 0?
+
+96
+00:11:04,183 --> 00:11:18,922
+You write stock: { type: Number, required: true, min: 0 }. Always wrap your .save() or .create() calls in try/catch so you can send a clean 400 error back to the user!
+
+97
+00:11:20,284 --> 00:11:27,629
+When querying MongoDB, you often don't need every single field or every document.
+
+98
+00:11:27,579 --> 00:11:35,470
+Mongoose lets you chain .select(), .sort(), .limit(), and .skip() right onto find().
+
+99
+00:11:35,470 --> 00:11:47,631
+For example, .select('name price -_id') returns only name and price, while the minus sign in -_id hides _id.
+
+100
+00:11:47,631 --> 00:11:53,530
+.sort({ price: -1 }) sorts from highest price to lowest.
+
+101
+00:11:53,530 --> 00:11:59,441
+Pause the video for a moment: how do you get the top 3 most expensive toys?
+
+102
+00:11:59,441 --> 00:12:04,780
+Chain .sort({ price: -1 }).limit(3)!
+
+103
+00:12:06,148 --> 00:12:15,264
+When you need reports—like counting how many toys are in each category—you use the MongoDB Aggregation Pipeline.
+
+104
+00:12:15,214 --> 00:12:32,740
+Think of it as a factory assembly line: Stage 1 ($match) filters documents, Stage 2 ($group) groups them by $category and counts them with { $sum: 1 }, and Stage 3 ($sort) orders the results.
+
+105
+00:12:32,740 --> 00:12:39,120
+Pause the video for a moment: what does { $sum: 1 } do inside $group?
+
+106
+00:12:39,120 --> 00:12:44,993
+It adds 1 for every document in that group, giving you the total count!
+
+107
+00:12:46,348 --> 00:12:53,186
+Here is a *Supplementary Example* for handling image uploads.
+
+108
+00:12:53,136 --> 00:13:00,349
+Express's express.json() only reads JSON—it cannot read uploaded files.
+
+109
+00:13:00,349 --> 00:13:04,373
+For multipart/form-data, we use multer.
+
+110
+00:13:04,373 --> 00:13:13,201
+You configure const upload = multer({ dest: 'uploads/' }) and add upload.single('image') to your route.
+
+111
+00:13:13,201 --> 00:13:18,995
+Multer saves the file and puts its details in req.file.
+
+112
+00:13:18,995 --> 00:13:29,854
+Pause the video for a moment: if your HTML input is <input type='file' name='avatar' />, what do you pass to upload.single()?
+
+113
+00:13:29,854 --> 00:13:31,300
+avatar'!
+
+114
+00:13:31,300 --> 00:13:35,089
+It must match the input's name attribute.
+
+115
+00:13:36,460 --> 00:13:43,896
+In this *Supplementary Example*, let's look at MySQL and Sequelize.
+
+116
+00:13:43,846 --> 00:13:50,175
+MySQL is a relational database with strict tables, rows, and columns.
+
+117
+00:13:50,175 --> 00:13:57,518
+Sequelize is an ORM that lets you talk to MySQL using JavaScript instead of raw SQL.
+
+118
+00:13:57,518 --> 00:14:11,985
+Quick note on two common typos in class notes: the package is spelled sequelize (with an e, not sequalize), and you install it with npm i sequelize mysql2 (not npi).
+
+119
+00:14:11,985 --> 00:14:18,443
+Pause the video for a moment: what dialect do we pass to new Sequelize(...) for MySQL?
+
+120
+00:14:18,443 --> 00:14:20,748
+dialect: 'mysql'!
+
+121
+00:14:22,108 --> 00:14:31,133
+In this *Supplementary Example*, let's secure our routes with JWT (JSON Web Tokens).
+
+122
+00:14:31,083 --> 00:14:37,177
+Think of a JWT like a tamper-proof wristband at an amusement park.
+
+123
+00:14:37,177 --> 00:14:44,976
+When a user logs in, the server creates a token with jwt.sign(payload, secret).
+
+124
+00:14:44,976 --> 00:14:54,677
+On protected routes, middleware checks the Authorization: Bearer <token> header using jwt.verify(token, secret).
+
+125
+00:14:54,677 --> 00:15:03,153
+Pause the video for a moment: how do you extract just the token from 'Bearer abc.def.ghi'?
+
+126
+00:15:03,153 --> 00:15:07,750
+req.headers.authorization.split(' ')[1]!
+
+127
+00:15:09,124 --> 00:15:12,967
+Congratulations on reaching Module 17!
+
+128
+00:15:12,917 --> 00:15:25,326
+Now we connect everything into our Playful Shop backend: Express routes, express.json() middleware, verifyToken JWT auth, and Mongoose validation.
+
+129
+00:15:25,326 --> 00:15:31,432
+When an admin sends POST /api/toys, verifyToken runs first.
+
+130
+00:15:31,432 --> 00:15:41,654
+If valid, Toy.create(req.body) validates and saves the toy, returning 201 Created.
+
+131
+00:15:41,654 --> 00:15:47,383
+If validation fails, the catch block returns 400 Bad Request.
+
+132
+00:15:47,383 --> 00:15:53,763
+Pause the video for a moment: why does verifyToken come before async (req, res)?
+
+133
+00:15:53,763 --> 00:16:01,875
+Because Express runs middleware left-to-right, blocking unauthorized users before they touch the database!
+
+134
+00:16:01,875 --> 00:16:05,313
+You're now ready to build real backends!

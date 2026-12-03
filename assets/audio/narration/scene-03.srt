@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:06,430
+Let's talk about how your frontend talks to your backend: HTTP Methods.
+
+2
+00:00:06,380 --> 00:00:20,273
+Every request has a method that describes its intent: GET to read data, POST to create new data, PUT to replace an item, PATCH to update part of an item, and DELETE to remove it.
+
+3
+00:00:20,273 --> 00:00:28,541
+Now, let's clear up a super common myth: some people say POST is secure and GET is insecure.
+
+4
+00:00:28,541 --> 00:00:31,223
+That is not the full truth!
+
+5
+00:00:31,223 --> 00:00:35,651
+HTTP method names do NOT provide security.
+
+6
+00:00:35,651 --> 00:00:43,229
+Real security comes from HTTPS encryption, authentication, and server-side validation.
+
+7
+00:00:43,229 --> 00:00:54,934
+GET puts data in the URL, which is visible in browser history, while POST puts it in the body—but without HTTPS, both are plain text!
+
+8
+00:00:54,934 --> 00:01:03,802
+Pause the video for a moment: if a user wants to update ONLY the price of a toy, which HTTP method should you use?
+
+9
+00:01:03,802 --> 00:01:05,677
+Yes, PATCH!
+
+10
+00:01:05,677 --> 00:01:09,609
+Because PATCH is made for partial updates.
+

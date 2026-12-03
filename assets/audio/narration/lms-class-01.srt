@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:08,227
+Welcome to Class 1 of Backend Development, recorded on 29th September 2026!
+
+2
+00:00:08,177 --> 00:00:23,997
+Today we understand why Node.js is essential: instead of relying on inconsistent third-party APIs, we build our own backend returning a standard shape with status, message, and data.
+
+3
+00:00:23,997 --> 00:00:31,458
+Node.js is a server-side JavaScript runtime bundled with npm and npx.
+
+4
+00:00:31,458 --> 00:00:41,705
+Using npm init -y creates package.json, and installing nodemon globally auto-restarts our server on save.
+
+5
+00:00:41,705 --> 00:00:56,627
+Look at our short example: in data.js we export getData and getData2 with module.exports, and in server.js we import them with require('./data.js').
+
+6
+00:00:56,627 --> 00:01:16,796
+Your task for this class: create index.js, server.js, and data.js, initialize package.json with main set to server.js, run it with nodemon, and export both a single function and multiple destructured functions!
+

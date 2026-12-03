@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.589
+Welcome to Class 11!
+
+2
+00:00:02.539 --> 00:00:14.635
+While JSON APIs power React and mobile apps, Express can also render dynamic HTML pages on the server using the EJS templating engine.
+
+3
+00:00:14.635 --> 00:00:32.096
+We install ejs, configure app.set('view engine', 'ejs'), and call res.render('index', { title, user }) to inject server data into views/index.ejs — alongside our regular JSON endpoints.
+
+4
+00:00:32.096 --> 00:00:45.000
+Your task: install ejs in an Express app, create views/index.ejs, and serve both a dynamic HTML page and a JSON API route!

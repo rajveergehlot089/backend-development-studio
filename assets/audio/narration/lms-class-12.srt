@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:06,664
+Welcome to Class 12, recorded on 14th October 2026!
+
+2
+00:00:06,614 --> 00:00:18,697
+Today we upgrade from the raw MongoDB driver to Mongoose ODM, which gives us strict schemas, built-in validation, and a single centralized database connection.
+
+3
+00:00:18,697 --> 00:00:30,078
+We organize src/ into config, models, controllers, routes, and middleware — each split into admin, app, and website subfolders.
+
+4
+00:00:30,078 --> 00:00:42,877
+We also create a free MongoDB Atlas M0 cluster, allow IP 0.0.0.0/0, and connect via mongoose.connect().
+
+5
+00:00:42,877 --> 00:00:53,763
+Your task: initialize the full MVC src/ directory structure, configure server.js middleware, and verify mongoose.connect()!
+

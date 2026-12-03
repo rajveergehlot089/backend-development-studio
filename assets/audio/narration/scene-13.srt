@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:09,216
+When you need reports—like counting how many toys are in each category—you use the MongoDB Aggregation Pipeline.
+
+2
+00:00:09,166 --> 00:00:26,692
+Think of it as a factory assembly line: Stage 1 ($match) filters documents, Stage 2 ($group) groups them by $category and counts them with { $sum: 1 }, and Stage 3 ($sort) orders the results.
+
+3
+00:00:26,692 --> 00:00:33,072
+Pause the video for a moment: what does { $sum: 1 } do inside $group?
+
+4
+00:00:33,072 --> 00:00:38,945
+It adds 1 for every document in that group, giving you the total count!
+

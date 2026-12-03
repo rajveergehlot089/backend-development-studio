@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:06,273
+With Mongoose validation, bad data never even reaches your database.
+
+2
+00:00:06,223 --> 00:00:16,354
+You can mark fields as required: true, set min or max for numbers, and use enum to allow only specific string choices.
+
+3
+00:00:16,354 --> 00:00:23,411
+If someone tries to save a toy with a negative price, Mongoose throws a ValidationError.
+
+4
+00:00:23,411 --> 00:00:29,479
+Pause the video for a moment: how would you make stock required and at least 0?
+
+5
+00:00:29,479 --> 00:00:44,218
+You write stock: { type: Number, required: true, min: 0 }. Always wrap your .save() or .create() calls in try/catch so you can send a clean 400 error back to the user!
+

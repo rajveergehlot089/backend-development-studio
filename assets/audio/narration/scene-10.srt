@@ -1,0 +1,28 @@
+1
+00:00:00,100 --> 00:00:10,479
+Raw MongoDB is very flexible, but sometimes too flexible—one document might have price as a number, and another as a string!
+
+2
+00:00:10,429 --> 00:00:15,156
+Mongoose solves this by giving you Schemas and Models.
+
+3
+00:00:15,156 --> 00:00:24,361
+Think of a Schema as a cookie cutter, and the Model as the baker who ensures every document has the exact same shape.
+
+4
+00:00:24,361 --> 00:00:34,661
+You define new mongoose.Schema({ name: String, price: Number }) and create a model with mongoose.model('Toy', toySchema).
+
+5
+00:00:34,661 --> 00:00:43,229
+Pause the video for a moment: if your model is named 'Toy', what collection name does Mongoose use in MongoDB?
+
+6
+00:00:43,229 --> 00:00:44,596
+toys'!
+
+7
+00:00:44,596 --> 00:00:48,658
+It automatically lowercases and pluralizes it.
+

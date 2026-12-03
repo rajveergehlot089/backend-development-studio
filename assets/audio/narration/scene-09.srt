@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:07,198
+Let's connect our Express server to MongoDB using MongoClient from the mongodb package.
+
+2
+00:00:07,148 --> 00:00:13,932
+Because database calls take time, we use async/await with await client.connect().
+
+3
+00:00:13,932 --> 00:00:23,880
+Now, what happens when your React frontend on port 5173 tries to call your Express backend on port 3000?
+
+4
+00:00:23,880 --> 00:00:27,408
+The browser blocks it with a CORS error!
+
+5
+00:00:27,408 --> 00:00:32,447
+CORS—Cross-Origin Resource Sharing—is like a guest list.
+
+6
+00:00:32,447 --> 00:00:40,833
+By adding app.use(cors()), your backend tells the browser, 'It's okay, let this frontend in.
+
+7
+00:00:40,833 --> 00:00:46,419
+Pause the video for a moment: where should app.use(cors()) be placed?
+
+8
+00:00:46,419 --> 00:00:51,119
+Near the top of your Express setup, before your routes!
+

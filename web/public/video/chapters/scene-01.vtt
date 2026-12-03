@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.346
+Namaste and welcome to Backend Development Studio!
+
+2
+00:00:04.296 --> 00:00:12.721
+Let's start with a simple question: earlier, JavaScript could only run inside a web browser like Chrome.
+
+3
+00:00:12.721 --> 00:00:16.341
+So how do we run JavaScript on a server?
+
+4
+00:00:16.341 --> 00:00:20.065
+That's where Node.js comes in.
+
+5
+00:00:20.065 --> 00:00:29.778
+Node.js takes Google Chrome's super-fast V8 engine and lets it run directly on your computer or server.
+
+6
+00:00:29.778 --> 00:00:37.552
+Think of JavaScript as a chef who used to cook only inside a small food truck—the browser.
+
+7
+00:00:37.552 --> 00:00:48.255
+Node.js builds a full restaurant kitchen so that same chef can now read files, talk to databases, and serve thousands of users.
+
+8
+00:00:48.255 --> 00:00:54.778
+In our code snippet, we print a welcome message and process.version.
+
+9
+00:00:54.778 --> 00:01:03.268
+Notice process—this is a global object that exists only in Node.js, never in the browser.
+
+10
+00:01:03.268 --> 00:01:11.653
+Pause the video for a moment and try this: how would you print your computer's operating system platform using process?
+
+11
+00:01:11.653 --> 00:01:12.994
+Ready?
+
+12
+00:01:12.994 --> 00:01:18.437
+You simply write console.log(process.platform).
+
+13
+00:01:18.437 --> 00:01:23.020
+That will print win32, linux, or darwin.
+
+14
+00:01:23.020 --> 00:01:28.359
+In the next scene, we'll organize our code into clean modules!

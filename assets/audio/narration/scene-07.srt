@@ -1,0 +1,28 @@
+1
+00:00:00,100 --> 00:00:04,333
+Now let's step into databases with MongoDB!
+
+2
+00:00:04,283 --> 00:00:16,250
+Unlike SQL spreadsheets with rigid rows and columns, MongoDB is a NoSQL database that stores flexible JSON-like documents inside collections.
+
+3
+00:00:16,250 --> 00:00:21,054
+You can explore it right from your terminal using mongosh.
+
+4
+00:00:21,054 --> 00:00:31,510
+Type show dbs to see your databases, use toyshop to switch to a database, and db.createCollection('toys') to create a collection.
+
+5
+00:00:31,510 --> 00:00:38,763
+Pause the video for a moment: how do you list all collections inside your current database in mongosh?
+
+6
+00:00:38,763 --> 00:00:41,145
+You type show collections.
+
+7
+00:00:41,145 --> 00:00:43,359
+Easy and fast!
+

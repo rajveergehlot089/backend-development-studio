@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:07.003
+Welcome to Class 15, recorded on 22nd October 2026!
+
+2
+00:00:06.953 --> 00:00:13.867
+Today we make our view APIs production-ready with multi-field sorting and pagination.
+
+3
+00:00:13.867 --> 00:00:25.820
+Admin tables sort newest-first with _id descending, while website views sort by order ascending and _id descending as a tie-breaker.
+
+4
+00:00:25.820 --> 00:00:41.953
+And we never dump 1,000 records at once: we compute skip = (page - 1) * limit (defaulting limit to 15) and chain .sort(), .limit(limit), and .skip(skip).
+
+5
+00:00:41.953 --> 00:00:54.973
+Your task: complete all insert, validation, .select(), .sort(), and .limit()/.skip() pagination APIs across your 5 e-commerce modules!

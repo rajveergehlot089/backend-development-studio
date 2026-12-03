@@ -1,0 +1,11 @@
+{
+  "name": "node-basics",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Node.js basics: client-server HTTP demo, local modules, and fs core module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "fs-demo": "node fs-demo.js"
+  },
+  "license": "MIT"
+}
