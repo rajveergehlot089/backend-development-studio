@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:06,848
+Mongoose हमें सिर्फ type नहीं, बल्कि पूरी gatekeeping validations भी देता है!
+
+2
+00:00:06,798 --> 00:00:24,158
+जैसे required: true ताकि कोई खाली नाम न डाल दे, minLength और maxLength नाम की लंबाई तय करने के लिए, min: 1 ताकि कोई खिलौने की कीमत minus में न डाल दे, और enum ताकि role सिर्फ 'admin' या 'user' ही हो सके।
+
+3
+00:00:24,158 --> 00:00:38,494
+साथ ही हर e-commerce schema में ये पाँच standard fields ज़रूर रखो: order, status, created_at, updated_at, और soft delete के लिए deleted_at!
+

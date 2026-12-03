@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:06,427
+अब बात करते हैं login security की — JWT यानी JSON Web Token!
+
+2
+00:00:06,377 --> 00:00:11,364
+इसे ऐसे समझो जैसे किसी concert का VIP wristband!
+
+3
+00:00:11,364 --> 00:00:22,359
+जब user सही email और password से login करता है, तो server jwt.sign() से एक encrypted token बनाकर दे देता है।
+
+4
+00:00:22,359 --> 00:00:31,964
+फिर जब भी user कोई private API call करता है — जैसे order place करना — वो headers में वो token दिखाता है।
+
+5
+00:00:31,964 --> 00:00:42,410
+हमारा auth middleware jwt.verify() से चेक करता है कि token असली है या नहीं, और तभी अंदर जाने देता है!
+

@@ -65,16 +65,26 @@ async def run_all() -> None:
         sid = scene["id"]
         h_id = f"{sid}-hinglish"
         h_scene = dict(scene, id=h_id)
-
-        print(f"[{sid}] Synthesizing Hinglish ({ga.VOICE})...")
-        await ga.synthesize_scene(h_scene)
-
-        print(f"[{sid}] Mixing narration + BGM...")
-        ga.mix_scene(h_id, bgm_path)
-
         mixed_mp3 = ga.MIXED_DIR / f"{h_id}.mp3"
         pub_mp3 = VIDEO_AUDIO_DIR / f"{sid}.mp3"
-        pub_mp3.write_bytes(mixed_mp3.read_bytes())
+        srt_file = ga.NARRATION_DIR / f"{h_id}.srt"
+
+        if pub_mp3.exists() and srt_file.exists() and mixed_mp3.exists():
+            print(f"[{sid}] Already synthesized, reusing cached audio...")
+        else:
+            for attempt in range(1, 4):
+                try:
+                    print(f"[{sid}] Synthesizing Hinglish ({ga.VOICE}, attempt {attempt})...")
+                    await ga.synthesize_scene(h_scene)
+                    print(f"[{sid}] Mixing narration + BGM...")
+                    ga.mix_scene(h_id, bgm_path)
+                    pub_mp3.write_bytes(mixed_mp3.read_bytes())
+                    break
+                except Exception as exc:
+                    if attempt == 3:
+                        raise
+                    print(f"[{sid}] Retrying after error: {exc}")
+                    await asyncio.sleep(2.0 * attempt)
 
         dur_sec = ga.probe_duration(mixed_mp3)
         dur_frames = int(round((dur_sec + PADDING_SEC) * FPS))

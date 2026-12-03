@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,062
+अब डेटा को permanent रखने के लिए मिलते हैं MongoDB से!
+
+2
+00:00:05,012 --> 00:00:23,252
+SQL databases में पहले से पक्की table और columns बनाने पड़ते हैं, लेकिन MongoDB एक NoSQL database है जो flexible JSON-जैसे BSON documents रखता है और हर document को खुद एक unique _id दे देता है।
+
+3
+00:00:23,252 --> 00:00:41,454
+MongoDB Shell में show dbs से सारे databases दिखते हैं, use playful_shop से नया database select होता है — और ध्यान रखना, Compass में database तभी दिखेगा जब आप उसमें कम से कम एक document insert कर दोगे!
+

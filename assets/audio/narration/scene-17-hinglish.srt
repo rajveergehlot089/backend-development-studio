@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:02,345
+बधाई हो दोस्तों!
+
+2
+00:00:02,295 --> 00:00:17,206
+अब आपने जो कुछ सीखा है — Express routing, Middleware, Mongoose schemas, Validation, Pagination, Multer, और JWT — सब कुछ मिलकर एक पूरा Playful Shop backend बनता है!
+
+3
+00:00:17,206 --> 00:00:35,318
+हर module की अपनी route file, अपना controller और अपना model होता है, और हर response एक ही clean format { _status, _message, _data } में आता है ताकि React और mobile apps बिना किसी confusion के जुड़ सकें।
+
+4
+00:00:35,318 --> 00:00:43,839
+अब website पर जाकर separate LMS class videos, Playground और Quiz ज़रूर आज़माएँ — happy coding!
+

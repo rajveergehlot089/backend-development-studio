@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:15,483
+Express का express.json() सिर्फ text और JSON पढ़ सकता है — जब user product की photo या profile image upload करता है, तो form-data आता है, और उसके लिए हमें Multer की ज़रूरत पड़ती है!
+
+2
+00:00:15,433 --> 00:00:26,658
+Multer.diskStorage से हम तय करते हैं कि photo किस folder में save होगी और उसका unique नाम क्या होगा (जैसे Date.now() जोड़कर)।
+
+3
+00:00:26,658 --> 00:00:38,852
+फिर route में upload.single('image') middleware लगा दो, और controller में req.file.filename से image का नाम आसानी से database में save कर लो!
+

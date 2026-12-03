@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:15,241
+MongoDB के साथ-साथ कई कंपनियों में relational डेटा के लिए MySQL भी चलता है — और Node.js में MySQL को आसान बनाने के लिए हम Sequelize ORM इस्तेमाल करते हैं।
+
+2
+00:00:15,191 --> 00:00:25,816
+याद रखना, package की सही spelling है s-e-q-u-e-l-i-z-e, और installation command है npm i sequelize mysql2!
+
+3
+00:00:25,816 --> 00:00:42,755
+Sequelize में भी हम define() से model बनाते हैं, डेटा types जैसे DataTypes.STRING और DataTypes.INTEGER लिखते हैं, और sequelize.sync() चलाते ही MySQL में tables अपने आप तैयार हो जाती हैं!
+

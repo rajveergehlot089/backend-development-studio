@@ -1,0 +1,212 @@
+WEBVTT
+
+
+00:00:00.100 --> 00:00:02.116
+नमस्ते दोस्तों!
+
+00:00:02.066 --> 00:00:06.875
+Backend Development Studio में आपका स्वागत है।
+
+00:00:06.875 --> 00:00:16.900
+सोचो, पहले JavaScript सिर्फ browser के अंदर चलती थी — जैसे एक शेफ जो सिर्फ छोटे से food truck में खाना बना सकता था।
+
+00:00:16.900 --> 00:00:26.249
+Node.js ने Chrome के super-fast V8 engine को बाहर निकाला और उस शेफ को पूरा restaurant kitchen दे दिया!
+
+00:00:26.249 --> 00:00:37.818
+अब वही JavaScript server पर चल सकती है, files पढ़ सकती है, database से बात कर सकती है और हजारों users को handle कर सकती है।
+
+00:00:37.818 --> 00:00:48.979
+कोड में देखो, process.version लिखते ही Node का version print हो जाता है — और याद रखना, browser वाले window या document यहाँ काम नहीं करते!
+
+00:00:50.333 --> 00:01:00.027
+जैसे-जैसे project बड़ा होता है, सारा code एक ही file में रखना ऐसा है जैसे पूरा घर एक ही अलमारी में ठूँस देना!
+
+00:00:59.977 --> 00:01:11.406
+इसलिए Node.js में हम Modules बनाते हैं: एक file से module.exports से function भेजो, और दूसरी file में require() से मँगवा लो।
+
+00:01:11.406 --> 00:01:20.896
+साथ ही NPM से nodemon install कर लो, जो file save करते ही server अपने आप restart कर देता है।
+
+00:01:20.896 --> 00:01:37.426
+और एक पक्की बात याद रखना: नई package.json बनाने के लिए command है npm init -y — गलती से भी npm i init -y मत लिखना, क्योंकि i का मतलब install होता है!
+
+00:01:38.800 --> 00:01:46.390
+अब देखते हैं frontend और backend आपस में बात कैसे करते हैं — HTTP Methods से!
+
+00:01:46.340 --> 00:02:03.087
+इसे ऐसे समझो: GET का मतलब 'मुझे सामान दिखाओ', POST का मतलब 'नया सामान जोड़ो', PUT का मतलब 'पूरा बदल दो', PATCH का मतलब 'बस थोड़ा सा update कर दो — जैसे सिर्फ खिलौने की कीमत बदलना', और DELETE का मतलब 'हटा दो'।
+
+00:02:03.087 --> 00:02:19.669
+एक गलतफहमी हमेशा के लिए दूर कर लो: लोग कहते हैं POST secure है और GET insecure — सच ये है कि असली security HTTPS, authentication और validation से आती है, method के नाम से नहीं!
+
+00:02:21.033 --> 00:02:28.801
+Raw Node http module में हर route के लिए बड़े-बड़े if-else लिखना बहुत थकाऊ होता है।
+
+00:02:28.751 --> 00:02:36.621
+यहीं entry होती है Express.js की — जो आपके server का स्मार्ट manager है!
+
+00:02:36.621 --> 00:02:44.364
+बस const app = express() लिखो और app.get या app.post से साफ-सुथरे routes बना लो।
+
+00:02:44.364 --> 00:02:57.080
+अगर user कोई dynamic ID भेजे जैसे /toys/5, तो req.params.id से वो ID मिल जाती है, और URL के पीछे ?search=car हो तो req.query से।
+
+00:02:57.080 --> 00:03:04.708
+और हाँ, JSON data पढ़ने के लिए app.use(express.json()) लगाना कभी मत भूलना!
+
+00:03:06.067 --> 00:03:18.198
+अगर आपको API से JSON भेजने के बजाय सीधे server से HTML page बनाकर भेजना हो, तो EJS यानी Embedded JavaScript काम आता है!
+
+00:03:18.148 --> 00:03:29.398
+बस app.set('view engine', 'ejs') लिखो, views folder में .ejs file बनाओ, और res.render() से अपना data भेज दो।
+
+00:03:29.398 --> 00:03:40.393
+जैसे किसी शादी के कार्ड में छपाई के वक्त ही मेहमान का नाम भरकर दे दिया जाए — वैसे ही EJS HTML के अंदर <%= name %
+
+00:03:40.393 --> 00:03:45.405
+की जगह असली data भरकर browser को भेज देता है!
+
+00:03:46.767 --> 00:03:52.660
+Middleware को समझो अपने office के gate पर खड़े security guard की तरह!
+
+00:03:52.610 --> 00:04:00.008
+कोई भी request सीधे route के अंदर नहीं घुसती — पहले middleware उसे check करता है।
+
+00:04:00.008 --> 00:04:04.064
+ये (req, res, next) लेता है।
+
+00:04:04.064 --> 00:04:19.103
+अगर सब ठीक है, जैसे username और password सही हैं, तो next() बोलकर आगे जाने देता है; वरना वहीं से return res.status(401).send(...) करके रोक देता है।
+
+00:04:19.103 --> 00:04:28.746
+याद रखना, हर route से पहले express.static('public') लगाओगे तो images और CSS भी सीधे serve हो जाएंगी!
+
+00:04:30.100 --> 00:04:35.062
+अब डेटा को permanent रखने के लिए मिलते हैं MongoDB से!
+
+00:04:35.012 --> 00:04:53.252
+SQL databases में पहले से पक्की table और columns बनाने पड़ते हैं, लेकिन MongoDB एक NoSQL database है जो flexible JSON-जैसे BSON documents रखता है और हर document को खुद एक unique _id दे देता है।
+
+00:04:53.252 --> 00:05:11.454
+MongoDB Shell में show dbs से सारे databases दिखते हैं, use playful_shop से नया database select होता है — और ध्यान रखना, Compass में database तभी दिखेगा जब आप उसमें कम से कम एक document insert कर दोगे!
+
+00:05:12.833 --> 00:05:17.476
+MongoDB में चारों CRUD काम बहुत आसान हैं!
+
+00:05:17.426 --> 00:05:28.970
+नया सामान डालने के लिए insertOne() या insertMany(), देखने के लिए find() — जो array देता है — या findOne() जो एक object देता है।
+
+00:05:28.970 --> 00:05:36.572
+अगर कुछ बदलना हो तो updateOne({ filter }, { $set: { price: 599 } }) लगाओ।
+
+00:05:36.572 --> 00:05:40.857
+ध्यान रहे: पहले filter आता है, फिर $set!
+
+00:05:40.857 --> 00:05:53.268
+और गलती से भी $set के अंदर _id बदलने की कोशिश मत करना, क्योंकि MongoDB में _id हमेशा के लिए locked यानी immutable होता है।
+
+00:05:53.268 --> 00:05:58.102
+हटाने के लिए deleteOne() और deleteMany() हैं!
+
+00:05:59.467 --> 00:06:05.373
+चलो अब Node.js और MongoDB की दोस्ती करवाते हैं!
+
+00:06:05.323 --> 00:06:14.264
+हम dbConfig/database.js में MongoClient से connection बनाते हैं और उसे export करते हैं।
+
+00:06:14.264 --> 00:06:30.629
+लेकिन जब React frontend जो port 5173 पर चल रहा है, वो port 8000 वाले Node backend को बुलाता है, तो browser बीच में आकर CORS error दे देता है — जैसे दो अलग मोहल्लों के बीच का barrier!
+
+00:06:30.629 --> 00:06:42.249
+इसका इलाज बहुत सीधा है: npm i cors करके server.js में app.use(cors()) लगा दो, और दोनों मज़े से बात करने लगेंगे!
+
+00:06:43.600 --> 00:06:53.779
+Raw MongoDB driver में एक छोटी सी दिक्कत थी: कोई भी कुछ भी डाल देता था — कोई 'name' लिखता तो कोई 'first_name'!
+
+00:06:53.729 --> 00:06:56.204
+इसलिए आया Mongoose!
+
+00:06:56.204 --> 00:07:03.142
+Mongoose हमारे database के ऊपर एक strict rulebook यानी Schema लगा देता है।
+
+00:07:03.142 --> 00:07:12.505
+आप पहले तय करते हो कि Toy का name String होगा और price Number होगा, फिर mongoose.model() से Model बनाते हो।
+
+00:07:12.505 --> 00:07:22.454
+फिर नया record जोड़ने के लिए बस new ToyModel(req.body).save() चलाओ — एकदम साफ, organized और सुरक्षित!
+
+00:07:23.833 --> 00:07:30.581
+Mongoose हमें सिर्फ type नहीं, बल्कि पूरी gatekeeping validations भी देता है!
+
+00:07:30.531 --> 00:07:47.891
+जैसे required: true ताकि कोई खाली नाम न डाल दे, minLength और maxLength नाम की लंबाई तय करने के लिए, min: 1 ताकि कोई खिलौने की कीमत minus में न डाल दे, और enum ताकि role सिर्फ 'admin' या 'user' ही हो सके।
+
+00:07:47.891 --> 00:08:02.227
+साथ ही हर e-commerce schema में ये पाँच standard fields ज़रूर रखो: order, status, created_at, updated_at, और soft delete के लिए deleted_at!
+
+00:08:03.600 --> 00:08:11.993
+मान लो आपके store में 1,000 खिलौने हैं — क्या आप एक ही API call में सारे 1,000 भेज दोगे?
+
+00:08:11.943 --> 00:08:15.757
+बिल्कुल नहीं, वरना app hang हो जाएगा!
+
+00:08:15.757 --> 00:08:35.872
+इसके लिए हम तीन smart tricks लगाते हैं: पहला .select('name price') ताकि सिर्फ ज़रूरी fields जाएँ; दूसरा .sort({ order: 'asc', _id: 'desc' }) ताकि सही क्रम में आएँ; और तीसरा Pagination यानी .limit(15).skip((page - 1) * limit)!
+
+00:08:35.872 --> 00:08:43.857
+ध्यान रहे, skip निकालने में हमेशा (page - 1) * limit करना, वरना page 1 ही गायब हो जाएगा!
+
+00:08:45.200 --> 00:08:58.695
+जब आपको डेटा पर रिपोर्ट निकालनी हो — जैसे हर category के कुल कितने खिलौने हैं और उनकी average कीमत क्या है — तब MongoDB की Aggregation Pipeline काम आती है!
+
+00:08:58.645 --> 00:09:19.105
+इसे factory की conveyor belt समझो: पहले stage यानी $match में सिर्फ active items छनते हैं, दूसरे stage यानी $group में category के हिसाब से count और sum जुड़ता है, और तीसरे stage यानी $sort में सबसे ज़्यादा बिक्री वाली category ऊपर आ जाती है।
+
+00:09:19.105 --> 00:09:22.727
+एक ही query में पूरा analytics तैयार!
+
+00:09:24.067 --> 00:09:39.450
+Express का express.json() सिर्फ text और JSON पढ़ सकता है — जब user product की photo या profile image upload करता है, तो form-data आता है, और उसके लिए हमें Multer की ज़रूरत पड़ती है!
+
+00:09:39.400 --> 00:09:50.625
+Multer.diskStorage से हम तय करते हैं कि photo किस folder में save होगी और उसका unique नाम क्या होगा (जैसे Date.now() जोड़कर)।
+
+00:09:50.625 --> 00:10:02.819
+फिर route में upload.single('image') middleware लगा दो, और controller में req.file.filename से image का नाम आसानी से database में save कर लो!
+
+00:10:04.167 --> 00:10:19.308
+MongoDB के साथ-साथ कई कंपनियों में relational डेटा के लिए MySQL भी चलता है — और Node.js में MySQL को आसान बनाने के लिए हम Sequelize ORM इस्तेमाल करते हैं।
+
+00:10:19.258 --> 00:10:29.883
+याद रखना, package की सही spelling है s-e-q-u-e-l-i-z-e, और installation command है npm i sequelize mysql2!
+
+00:10:29.883 --> 00:10:46.822
+Sequelize में भी हम define() से model बनाते हैं, डेटा types जैसे DataTypes.STRING और DataTypes.INTEGER लिखते हैं, और sequelize.sync() चलाते ही MySQL में tables अपने आप तैयार हो जाती हैं!
+
+00:10:48.167 --> 00:10:54.494
+अब बात करते हैं login security की — JWT यानी JSON Web Token!
+
+00:10:54.444 --> 00:10:59.431
+इसे ऐसे समझो जैसे किसी concert का VIP wristband!
+
+00:10:59.431 --> 00:11:10.426
+जब user सही email और password से login करता है, तो server jwt.sign() से एक encrypted token बनाकर दे देता है।
+
+00:11:10.426 --> 00:11:20.031
+फिर जब भी user कोई private API call करता है — जैसे order place करना — वो headers में वो token दिखाता है।
+
+00:11:20.031 --> 00:11:30.477
+हमारा auth middleware jwt.verify() से चेक करता है कि token असली है या नहीं, और तभी अंदर जाने देता है!
+
+00:11:31.833 --> 00:11:34.078
+बधाई हो दोस्तों!
+
+00:11:34.028 --> 00:11:48.939
+अब आपने जो कुछ सीखा है — Express routing, Middleware, Mongoose schemas, Validation, Pagination, Multer, और JWT — सब कुछ मिलकर एक पूरा Playful Shop backend बनता है!
+
+00:11:48.939 --> 00:12:07.051
+हर module की अपनी route file, अपना controller और अपना model होता है, और हर response एक ही clean format { _status, _message, _data } में आता है ताकि React और mobile apps बिना किसी confusion के जुड़ सकें।
+
+00:12:07.051 --> 00:12:15.572
+अब website पर जाकर separate LMS class videos, Playground और Quiz ज़रूर आज़माएँ — happy coding!
