@@ -38,12 +38,47 @@ export function ModulesView({
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
   const [userAnswer, setUserAnswer] = useState('');
+  const [checkResult, setCheckResult] = useState<{ ok: boolean; message: string } | null>(null);
 
   useEffect(() => {
     setShowHint(false);
     setShowSolution(false);
     setUserAnswer('');
+    setCheckResult(null);
   }, [mod.id]);
+
+  const handleCheckAnswer = () => {
+    const trimmed = userAnswer.trim();
+    if (!trimmed) {
+      setCheckResult({ ok: false, message: 'Please write your solution before checking.' });
+      return;
+    }
+    const stripComments = (s: string) => s.replace(/\/\/.*$/gm, '').replace(/#.*$/gm, '');
+    const generic = new Set(['const', 'let', 'var', 'function', 'return', 'console', 'log', 'if', 'else', 'for', 'req', 'res']);
+    const solTokens = Array.from(
+      new Set(
+        (stripComments(mod.practiceTask.solution).match(/[a-zA-Z_$][a-zA-Z0-9_$]*|\d+/g) || []).filter(
+          (t) => t.length > 1 && !generic.has(t),
+        ),
+      ),
+    );
+    const checkTokens = solTokens.length > 0 ? solTokens : (mod.practiceTask.solution.match(/[a-zA-Z_$][a-zA-Z0-9_$]*/g) || []);
+    const userNorm = stripComments(trimmed).toLowerCase();
+    const missing = checkTokens.filter((t) => !userNorm.includes(t.toLowerCase()));
+    const matchedCount = checkTokens.length - missing.length;
+    const ratio = checkTokens.length > 0 ? matchedCount / checkTokens.length : 1;
+
+    if (ratio >= 0.6) {
+      setCheckResult({ ok: true, message: 'Great job! Your answer covers the key logic — task marked completed.' });
+      if (!isTaskDone) onMarkTaskComplete(mod.id);
+    } else {
+      const hints = missing.slice(0, 3).join(', ');
+      setCheckResult({
+        ok: false,
+        message: `Not quite yet (${matchedCount}/${checkTokens.length} key concepts). Try including: ${hints}`,
+      });
+    }
+  };
 
   const isCompleted = progress.completedModules.includes(mod.id);
   const isTaskDone = progress.completedTasks.includes(mod.id);
@@ -276,30 +311,36 @@ export function ModulesView({
         />
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <button className="btn btn-primary" onClick={handleCheckAnswer}>
+            <CheckCircle2 size={16} />
+            Check Answer
+          </button>
           <button className="btn btn-amber" onClick={() => setShowHint((v) => !v)}>
             <HelpCircle size={16} />
             {showHint ? 'Hide Hint' : 'Hint'}
           </button>
           <button
             className="btn btn-secondary"
-            onClick={() => {
-              setShowSolution((v) => !v);
-              onMarkTaskComplete(mod.id);
-            }}
+            onClick={() => setShowSolution((v) => !v)}
           >
             <Eye size={16} />
             {showSolution ? 'Hide Solution' : 'Reveal Solution'}
           </button>
-          {!isTaskDone && (
-            <button
-              className="btn btn-primary"
-              onClick={() => onMarkTaskComplete(mod.id)}
-            >
-              <CheckCircle2 size={16} />
-              Mark Task Done
-            </button>
-          )}
         </div>
+
+        {checkResult && (
+          <div
+            className="card-elevated"
+            style={{
+              marginTop: 12,
+              borderColor: checkResult.ok ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.45)',
+              color: checkResult.ok ? '#6ee7b7' : '#fda4af',
+              fontSize: '0.88rem',
+            }}
+          >
+            {checkResult.message}
+          </div>
+        )}
 
         {showHint && (
           <div
