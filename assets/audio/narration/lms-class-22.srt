@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:05,891
+स्वागत है Class 22 यानी 31 October 2026 में!
+
+2
+00:00:05,841 --> 00:00:15,140
+आज हमने Mongoose code को proper MVC folders — src/models और src/controllers — में सजाया।
+
+3
+00:00:15,140 --> 00:00:24,630
+अच्छी बात यह है कि Mongoose में Model.find() खुद ही array देता है, यहाँ .toArray() लिखने की ज़रूरत नहीं पड़ती!
+
+4
+00:00:24,630 --> 00:00:31,938
+हमने single record लाने के लिए findOne और findById का फर्क समझा, req.body?
+
+5
+00:00:31,938 --> 00:00:45,357
+slug से optional chaining लगाई ताकि खाली body पर app crash न हो, और सीखा कि dropdowns के लिए हल्की API और admin tables के लिए पूरी API अलग बनानी चाहिए।
+

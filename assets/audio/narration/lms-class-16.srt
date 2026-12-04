@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:02,116
+नमस्ते दोस्तों!
+
+2
+00:00:02,066 --> 00:00:08,520
+Class 16 यानी 23 October 2026 में आपका स्वागत है।
+
+3
+00:00:08,520 --> 00:00:19,783
+सोचिए, अगर आपकी e-commerce site में एक लाख products हैं और API सारा data एक साथ भेज दे, तो browser बेचारा hang हो जाएगा ना?
+
+4
+00:00:19,783 --> 00:00:27,372
+इसलिए आज हम .sort(), .limit(), और .skip() से smart pagination बनाना सीखेंगे!
+
+5
+00:00:27,372 --> 00:00:36,288
+Admin panel में हमें हमेशा नया record ऊपर चाहिए, तो हम लगाते हैं dot sort underscore id descending।
+
+6
+00:00:36,288 --> 00:00:46,683
+वहीं website पर display order के हिसाब से दिखाने के लिए लगाते हैं order ascending, और tie-breaker के लिए underscore id descending।
+
+7
+00:00:46,683 --> 00:00:54,617
+अब pagination का golden formula हमेशा याद रखना: skip equals page minus 1 into limit!
+
+8
+00:00:54,617 --> 00:01:04,056
+और हाँ, req.body को सीधे पढ़ने से पहले if req.body check ज़रूर लगाना, वरना undefined error आ जाएगा!
+

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.116
+नमस्ते दोस्तों!
+
+2
+00:00:02.066 --> 00:00:09.272
+Class 23 यानी 2 November 2026 में हमने production-grade Schema बनाना सीखा।
+
+3
+00:00:09.272 --> 00:00:20.357
+Real projects में हम data को permanently delete नहीं करते, बल्कि deleted_at field को null रखते हैं — इसे Soft Delete कहते हैं!
+
+4
+00:00:20.357 --> 00:00:28.278
+साथ में हमने order, status, created_at, और updated_at fields जोड़े।
+
+5
+00:00:28.278 --> 00:00:45.854
+फिर हमने regex match से name और email validate किए और एक custom async duplicate validator लिखा जो सिर्फ deleted_at: null वाले active records check करता है, ताकि पुराना delete किया हुआ नाम दोबारा add हो सके!

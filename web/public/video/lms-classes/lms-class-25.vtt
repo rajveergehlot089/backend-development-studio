@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:05.713
+स्वागत है Class 25 यानी 4 November 2026 में!
+
+2
+00:00:05.663 --> 00:00:09.285
+आज हमने pagination को complete किया।
+
+3
+00:00:09.285 --> 00:00:24.706
+Frontend को सिर्फ data नहीं, totalPages और totalRecords भी चाहिए होते हैं, इसलिए हमने .countDocuments() और Math.ceil(totalRecords / limit) से _paginate object भेजा।
+
+4
+00:00:24.706 --> 00:00:32.653
+याद रखना, Math.round मत लगाना वरना 1.33 pages को वह 1 बना देगा!
+
+5
+00:00:32.653 --> 00:00:45.727
+इसके बाद हमने MongoDB के comparison operators — dollar gt, gte, lt, lte — और logical operators dollar and और dollar or को live test किया!

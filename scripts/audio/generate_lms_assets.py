@@ -12,6 +12,10 @@ sys.path.insert(0, str(ROOT / "scripts" / "audio"))
 
 import generate_assets as ga  # noqa: E402
 
+# Use natural teacher-style Hinglish voice for newly generated LMS classes
+ga.VOICE = "hi-IN-MadhurNeural"
+ga.RATE = "-2%"
+
 LMS_JSON = ROOT / "content" / "narration" / "lms-classes.json"
 VIDEO_LMS_JSON = ROOT / "video" / "src" / "lms-classes.json"
 WEB_LMS_JSON = ROOT / "web" / "src" / "data" / "lms-classes.json"
@@ -36,24 +40,26 @@ async def run_all() -> None:
     if not bgm_path.exists():
         ga.generate_ambient_bgm(bgm_path, duration_sec=60.0)
 
+    force = "--force" in sys.argv
     manifest_scenes = []
     for item in classes:
         cid = item["id"]
-        print(f"[{cid}] Synthesizing {item['title']}...")
-        await ga.synthesize_scene(item)
-
-        print(f"[{cid}] Mixing narration + BGM...")
-        ga.mix_scene(cid, bgm_path)
-
         mixed_mp3 = ga.MIXED_DIR / f"{cid}.mp3"
         pub_mp3 = ga.VIDEO_PUBLIC_AUDIO / f"{cid}.mp3"
-        pub_mp3.write_bytes(mixed_mp3.read_bytes())
+        srt_path = ga.NARRATION_DIR / f"{cid}.srt"
+
+        if force or not (mixed_mp3.exists() and srt_path.exists()):
+            print(f"[{cid}] Synthesizing {item['title']}...")
+            await ga.synthesize_scene(item)
+
+            print(f"[{cid}] Mixing narration + BGM...")
+            ga.mix_scene(cid, bgm_path)
+            pub_mp3.write_bytes(mixed_mp3.read_bytes())
+        else:
+            print(f"[{cid}] Reusing existing audio/captions (pass --force to regenerate).")
 
         dur_sec = ga.probe_duration(mixed_mp3)
         dur_frames = int(round((dur_sec + PADDING_SEC) * FPS))
-
-        # Convert scene SRT to standalone VTT
-        srt_path = ga.NARRATION_DIR / f"{cid}.srt"
         vtt_lines = ["WEBVTT", ""]
         for ln in srt_path.read_text(encoding="utf-8").splitlines():
             vtt_lines.append(ln.replace(",", ".") if "-->" in ln else ln)

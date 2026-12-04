@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.307
+हेलो चैंपियंस!
+
+2
+00:00:02.257 --> 00:00:13.265
+Class 30 यानी 13 November 2026 में हमने चारों बची हुई APIs पूरी कीं: details, update, destroy, और changeStatus!
+
+3
+00:00:13.265 --> 00:00:22.372
+Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे।
+
+4
+00:00:22.372 --> 00:00:26.734
+Destroy में updateMany से bulk soft-delete किया।
+
+5
+00:00:26.734 --> 00:00:41.874
+और सबसे शानदार trick: बिना किसी loop के एक ही query में multiple rows का status toggle करने के लिए हमने updateMany में aggregation pipeline dollar not status और updatePipeline: true का इस्तेमाल किया!

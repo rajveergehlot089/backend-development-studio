@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,116
+नमस्ते दोस्तों!
+
+2
+00:00:02,066 --> 00:00:16,849
+Class 29 यानी 11 November 2026 में हमने एक classic dotenv bug पकड़ा: require('dotenv').config() हमेशा database.js require करने से पहले call होना चाहिए!
+
+3
+00:00:16,849 --> 00:00:41,543
+फिर हमने generate_unique_slug को src/config/common_functions.js में निकाला ताकि हर module उसे reuse कर सके, और Material के create और view APIs को countDocuments(), pagination, RegExp search, और dynamic $and/$or filters के साथ पूरा करके GitHub पर push किया!
+

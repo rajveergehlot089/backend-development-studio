@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:02,116
+नमस्ते दोस्तों!
+
+2
+00:00:02,066 --> 00:00:09,681
+Class 26 यानी 5 November 2026 में हमने एक बहुत बड़ी query trap solve की।
+
+3
+00:00:09,681 --> 00:00:20,306
+अगर आप deleted_at: null को सीधे $or के साथ रख दें, तो delete किए हुए records भी result में आ सकते हैं!
+
+4
+00:00:20,306 --> 00:00:32,346
+इसका सही इलाज है: दो arrays बनाओ — andCondition जिसमें हमेशा deleted_at: null रहेगा, और orCondition जिसमें optional filters push होंगे।
+
+5
+00:00:32,346 --> 00:00:39,374
+फिर length check करके condition.$and और condition.$or attach कर दो।
+
+6
+00:00:39,374 --> 00:00:48,150
+यही clean pattern आप Category, Brand, Product, और Slider जैसे सभी modules में reuse कर सकते हैं!
+

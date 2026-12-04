@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:05,764
+स्वागत है Class 28 यानी 10 November 2026 में!
+
+2
+00:00:05,714 --> 00:00:14,617
+आज हमने अपना असली e-commerce project workspace — admin, api, और website folders — तैयार किया।
+
+3
+00:00:14,617 --> 00:00:30,446
+api folder में हमने express, cors, mongoose, slugify, और dotenv install किए, .env में PORT और DATABASE_NAME रखा, और material.routes.js में 6 routes mount किए।
+
+4
+00:00:30,446 --> 00:00:45,153
+ध्यान दीजिए: details और update में /:id URL में आता है, लेकिन change-status और delete में /:id नहीं रखते ताकि एक click में single या bulk array IDs एक साथ handle हो सकें!
+

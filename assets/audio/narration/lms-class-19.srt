@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:06,134
+स्वागत है Class 19 यानी 27 October 2026 में!
+
+2
+00:00:06,084 --> 00:00:12,525
+आज हमने Mongoose से पहले native MongoDB driver को जड़ से revise किया।
+
+3
+00:00:12,525 --> 00:00:33,609
+हमने एक fresh project बनाया, dbconfig/database.js में MongoClient से Offline_Batches database connect किया, और server.js में cors, express.json(), और urlencoded middleware लगाए ताकि React और Postman दोनों आसानी से बात कर सकें।
+
+4
+00:00:33,609 --> 00:00:52,729
+फिर हमने insertOne को dot then और dot catch के साथ लिखा और response में underscore status, underscore message, और underscore data का standard format set किया ताकि React के Axios में res.data.data वाला confusion कभी न हो!
+

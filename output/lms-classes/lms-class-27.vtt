@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.014
+हेलो दोस्तों!
+
+2
+00:00:01.964 --> 00:00:11.301
+Class 27 यानी 6 November 2026 में हमने search box और Git + MVC architecture पर काम किया।
+
+3
+00:00:11.301 --> 00:00:19.668
+Partial और case-insensitive search के लिए हमने लगाया new RegExp(req.body.name, 'i')।
+
+4
+00:00:19.668 --> 00:00:31.619
+फिर हमने समझा कि edit mode में अगर कोई पुरानी category inactive हो गई हो, तो dropdown में active items OR वह selected ID कैसे दिखाते हैं।
+
+5
+00:00:31.619 --> 00:00:47.653
+और आखिर में हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ 6 standard APIs: create, view, details, update, change-status, और delete!

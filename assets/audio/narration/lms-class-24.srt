@@ -1,0 +1,24 @@
+1
+00:00:00,100 --> 00:00:02,307
+हेलो चैंपियंस!
+
+2
+00:00:02,257 --> 00:00:09,744
+Class 24 यानी 3 November 2026 में हमने तीन सुपर उपयोगी techniques सीखीं।
+
+3
+00:00:09,744 --> 00:00:21,288
+पहली: slugify और while loop से generateUniqueSlug helper बनाया जो wooden, wooden-1, wooden-2 जैसे unique SEO slugs तैयार करता है।
+
+4
+00:00:21,288 --> 00:00:32,780
+दूसरी: soft delete वाले schema में कभी भी index: true या unique: true मत लगाना, वरना delete किया हुआ record भी नया record बनने से रोक देगा!
+
+5
+00:00:32,780 --> 00:00:44,183
+तीसरी: error.errors पर for-in loop चलाकर clean error object बनाया, और Admin vs Website के लिए अलग view APIs बनाकर req.body?
+
+6
+00:00:44,183 --> 00:00:47,780
+sorting से dynamic sorting जोड़ दी!
+

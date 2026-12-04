@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:05,764
+स्वागत है Class 31 यानी 14 November 2026 में!
+
+2
+00:00:05,714 --> 00:00:11,403
+आज हमने e-commerce admin panel में image upload जोड़ना सीखा!
+
+3
+00:00:11,403 --> 00:00:19,744
+जब React से FormData आता है, तो normal express.json() काम नहीं करता — वहाँ आता है Multer!
+
+4
+00:00:19,744 --> 00:00:35,943
+याद रखने वाली सबसे बड़ी rule: database में कभी भी पूरा URL या localhost मत save करो, सिर्फ filename save करो और base URL को .env में रखो ताकि server बदलने पर सिर्फ .env बदलना पड़े।
+
+5
+00:00:35,943 --> 00:00:49,285
+और default multer extensions गायब कर देता है, इसलिए हमने multer.diskStorage के साथ crypto.randomBytes और path.extname से clean unique filenames बनाए!
+

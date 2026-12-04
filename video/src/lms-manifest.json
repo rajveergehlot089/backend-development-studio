@@ -1,8 +1,8 @@
 {
   "fps": 30,
   "paddingSec": 1.2,
-  "totalDurationSec": 865.752,
-  "totalFrames": 26512,
+  "totalDurationSec": 1633.704,
+  "totalFrames": 50126,
   "scenes": [
     {
       "id": "lms-class-01",
@@ -168,6 +168,182 @@
       "startSec": 0.0,
       "startFrame": 0,
       "audioFile": "audio/lms-class-15.mp3"
+    },
+    {
+      "id": "lms-class-16",
+      "number": 16,
+      "title": "Class 23-Oct-2026 | Sorting & Pagination Deep Dive",
+      "moduleRef": "Class 23-Oct-2026",
+      "durationSec": 64.128,
+      "durationFrames": 1960,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-16.mp3"
+    },
+    {
+      "id": "lms-class-17",
+      "number": 17,
+      "title": "Class 24-Oct-2026 | Practical MVC Flow Review",
+      "moduleRef": "Class 24-Oct-2026",
+      "durationSec": 46.32,
+      "durationFrames": 1426,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-17.mp3"
+    },
+    {
+      "id": "lms-class-18",
+      "number": 18,
+      "title": "Class 26-Oct-2026 | Debugging Express & Response Traps",
+      "moduleRef": "Class 26-Oct-2026",
+      "durationSec": 49.56,
+      "durationFrames": 1523,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-18.mp3"
+    },
+    {
+      "id": "lms-class-19",
+      "number": 19,
+      "title": "Class 27-Oct-2026 | Native MongoDB Driver & insertOne",
+      "moduleRef": "Class 27-Oct-2026",
+      "durationSec": 52.8,
+      "durationFrames": 1620,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-19.mp3"
+    },
+    {
+      "id": "lms-class-20",
+      "number": 20,
+      "title": "Class 28-Oct-2026 | Native View, Update, Delete & Controllers",
+      "moduleRef": "Class 28-Oct-2026",
+      "durationSec": 45.288,
+      "durationFrames": 1395,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-20.mp3"
+    },
+    {
+      "id": "lms-class-21",
+      "number": 21,
+      "title": "Class 29-Oct-2026 | Mongoose Intro & Relational References",
+      "moduleRef": "Class 29-Oct-2026",
+      "durationSec": 50.832,
+      "durationFrames": 1561,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-21.mp3"
+    },
+    {
+      "id": "lms-class-22",
+      "number": 22,
+      "title": "Class 31-Oct-2026 | Mongoose MVC & Details API",
+      "moduleRef": "Class 31-Oct-2026",
+      "durationSec": 45.432,
+      "durationFrames": 1399,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-22.mp3"
+    },
+    {
+      "id": "lms-class-23",
+      "number": 23,
+      "title": "Class 2-Nov-2026 | Validation & Soft-Delete Schema Fields",
+      "moduleRef": "Class 2-Nov-2026",
+      "durationSec": 45.912,
+      "durationFrames": 1413,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-23.mp3"
+    },
+    {
+      "id": "lms-class-24",
+      "number": 24,
+      "title": "Class 3-Nov-2026 | Unique Slugs, Error Formatting & Sorting",
+      "moduleRef": "Class 3-Nov-2026",
+      "durationSec": 47.856,
+      "durationFrames": 1472,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-24.mp3"
+    },
+    {
+      "id": "lms-class-25",
+      "number": 25,
+      "title": "Class 4-Nov-2026 | Pagination Metadata & Query Operators",
+      "moduleRef": "Class 4-Nov-2026",
+      "durationSec": 45.792,
+      "durationFrames": 1410,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-25.mp3"
+    },
+    {
+      "id": "lms-class-26",
+      "number": 26,
+      "title": "Class 5-Nov-2026 | Dynamic $and + $or Query Builder",
+      "moduleRef": "Class 5-Nov-2026",
+      "durationSec": 48.216,
+      "durationFrames": 1482,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-26.mp3"
+    },
+    {
+      "id": "lms-class-27",
+      "number": 27,
+      "title": "Class 6-Nov-2026 | Regex Search & Full MVC Structure",
+      "moduleRef": "Class 6-Nov-2026",
+      "durationSec": 47.712,
+      "durationFrames": 1467,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-27.mp3"
+    },
+    {
+      "id": "lms-class-28",
+      "number": 28,
+      "title": "Class 10-Nov-2026 | E-Commerce API Setup & 6 Admin Routes",
+      "moduleRef": "Class 10-Nov-2026",
+      "durationSec": 45.216,
+      "durationFrames": 1392,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-28.mp3"
+    },
+    {
+      "id": "lms-class-29",
+      "number": 29,
+      "title": "Class 11-Nov-2026 | Material Create/View & Common Helpers",
+      "moduleRef": "Class 11-Nov-2026",
+      "durationSec": 41.616,
+      "durationFrames": 1284,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-29.mp3"
+    },
+    {
+      "id": "lms-class-30",
+      "number": 30,
+      "title": "Class 13-Nov-2026 | Bulk Soft-Delete & Pipeline Status Toggle",
+      "moduleRef": "Class 13-Nov-2026",
+      "durationSec": 41.928,
+      "durationFrames": 1294,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-30.mp3"
+    },
+    {
+      "id": "lms-class-31",
+      "number": 31,
+      "title": "Class 14-Nov-2026 | Image Uploads with Multer & diskStorage",
+      "moduleRef": "Class 14-Nov-2026",
+      "durationSec": 49.344,
+      "durationFrames": 1516,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-31.mp3"
     }
   ]
 }

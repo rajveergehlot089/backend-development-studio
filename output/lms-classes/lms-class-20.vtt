@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.014
+हेलो दोस्तों!
+
+2
+00:00:01.964 --> 00:00:11.505
+Class 20 यानी 28 October 2026 में हमने native MongoDB के बाकी तीनों CRUD operations पूरे किए।
+
+3
+00:00:11.505 --> 00:00:17.500
+View API में find().toArray() लगाकर cursor को array में बदला।
+
+4
+00:00:17.500 --> 00:00:29.579
+Update API में URL से :id लेकर उसे new mongodb.ObjectId() में convert किया और dollar set के अंदर request.body पास कर दिया।
+
+5
+00:00:29.579 --> 00:00:34.936
+इसी तरह deleteOne और single record के लिए findOne सीखा।
+
+6
+00:00:34.936 --> 00:00:45.229
+और आखिर में सारा logic categorycontroller.js में shift करके module.exports के ज़रिए एक ही object में export कर दिया!
