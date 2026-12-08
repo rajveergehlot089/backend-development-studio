@@ -494,5 +494,37 @@
     ],
     "commonMistake": "Saving full http://localhost:8000/... URLs in MongoDB, which breaks on deployment.",
     "task": "Build complete MVC modules with Multer image uploads for Category, Why Choose Us, Product, and Testimonial."
+  },
+  {
+    "id": "lms-class-32",
+    "number": 32,
+    "title": "Class 7-Dec-2026 | Backend Revision, .env Safety & Bulk Destroy",
+    "moduleRef": "Class 7-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 32 यानी 7 December 2026 में हमने पूरे Backend MVC architecture का super-fast revision किया! सबसे पहले एक ज़रूरी Multer trap समझिए: Multer middleware controller से पहले चलता है, इसलिए अगर database में insert fail हो जाए, तो uploaded file folder में अनाथ पड़ी रह जाती है — जिसे fs.unlink से साफ करना चाहिए! इसके बाद हमने .env को GitHub से दूर रखने का rule समझा, slugify में strict: true लगाकर special characters हटाए, और updateMany में dollar in और deleted_at: Date.now() से single और bulk दोनों soft-delete एक साथ handle किए!",
+    "codeSnippet": "const cleanSlug = slugify(baseSlug, { lower: true, strict: true });\nawait MaterialModel.updateMany(\n  { _id: { $in: req.body.id } },\n  { $set: { deleted_at: Date.now() } }\n);",
+    "expectedOutput": "Generates clean strict slug and soft-deletes all matching IDs in one query",
+    "keyTakeaways": [
+      "Clean up orphan Multer uploads with fs.unlink if the DB query fails.",
+      "Never commit .env secrets to GitHub; share only key names or dummy URLs.",
+      "Use updateMany({ _id: { $in: req.body.id } }) for single or bulk soft-deletes."
+    ],
+    "commonMistake": "Pushing .env with live database credentials to a public GitHub repository.",
+    "task": "Revise backend MVC folders/APIs and finish pending Admin Panel UI pages like Color."
+  },
+  {
+    "id": "lms-class-33",
+    "number": 33,
+    "title": "Class 8-Dec-2026 | upload.none(), Image Guard & Color Module",
+    "moduleRef": "Class 8-Dec-2026",
+    "narration": "स्वागत है Class 33 यानी 8 December 2026 में! आज हमने दो कमाल की production tricks के साथ पूरा Color module तैयार किया। पहली trick: non-image routes पर upload.none() लगाने से आपकी API JSON, urlencoded, और Postman form-data तीनों को बिना अटके पढ़ लेती है! दूसरी trick: update API में हमेशा if (req.file) check लगाइए, वरना बिना नई image भेजे update करने पर पुरानी image गायब हो जाएगी! इसके साथ ही हमने updateMany में dollar not pipeline और updatePipeline: true से bulk status toggle किया और Color schema में name और hex code जोड़कर सभी 6 APIs पूरी कीं!",
+    "codeSnippet": "// Non-image route accepting form-data\nrouter.post(\"/create\", upload.none(), colorController.create);\n\n// Safe image update guard\nif (req.file) {\n  dataSave.image = req.file.filename;\n}",
+    "expectedOutput": "Accepts form-data on Color routes and preserves existing images on partial updates",
+    "keyTakeaways": [
+      "Use upload.none() on non-image routes so form-data requests parse cleanly.",
+      "Guard dataSave.image with if (req.file) during updates to preserve existing images.",
+      "Pass { updatePipeline: true } when toggling status via $not in updateMany."
+    ],
+    "commonMistake": "Overwriting dataSave.image unconditionally on update, wiping out the old image when req.file is undefined.",
+    "task": "Prepare React Admin Panel for material & category integration, build the Color module, and add if (req.file) guards."
   }
 ]

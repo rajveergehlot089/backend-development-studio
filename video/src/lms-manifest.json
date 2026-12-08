@@ -1,8 +1,8 @@
 {
   "fps": 30,
   "paddingSec": 1.2,
-  "totalDurationSec": 1633.704,
-  "totalFrames": 50126,
+  "totalDurationSec": 1733.088,
+  "totalFrames": 53179,
   "scenes": [
     {
       "id": "lms-class-01",
@@ -344,6 +344,28 @@
       "startSec": 0.0,
       "startFrame": 0,
       "audioFile": "audio/lms-class-31.mp3"
+    },
+    {
+      "id": "lms-class-32",
+      "number": 32,
+      "title": "Class 7-Dec-2026 | Backend Revision, .env Safety & Bulk Destroy",
+      "moduleRef": "Class 7-Dec-2026",
+      "durationSec": 49.008,
+      "durationFrames": 1506,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-32.mp3"
+    },
+    {
+      "id": "lms-class-33",
+      "number": 33,
+      "title": "Class 8-Dec-2026 | upload.none(), Image Guard & Color Module",
+      "moduleRef": "Class 8-Dec-2026",
+      "durationSec": 50.376,
+      "durationFrames": 1547,
+      "startSec": 0.0,
+      "startFrame": 0,
+      "audioFile": "audio/lms-class-33.mp3"
     }
   ]
 }

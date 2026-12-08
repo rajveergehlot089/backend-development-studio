@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:05.853
+स्वागत है Class 33 यानी 8 December 2026 में!
+
+2
+00:00:05.803 --> 00:00:11.938
+आज हमने दो कमाल की production tricks के साथ पूरा Color module तैयार किया।
+
+3
+00:00:11.938 --> 00:00:24.234
+पहली trick: non-image routes पर upload.none() लगाने से आपकी API JSON, urlencoded, और Postman form-data तीनों को बिना अटके पढ़ लेती है!
+
+4
+00:00:24.234 --> 00:00:36.045
+दूसरी trick: update API में हमेशा if (req.file) check लगाइए, वरना बिना नई image भेजे update करने पर पुरानी image गायब हो जाएगी!
+
+5
+00:00:36.045 --> 00:00:50.318
+इसके साथ ही हमने updateMany में dollar not pipeline और updatePipeline: true से bulk status toggle किया और Color schema में name और hex code जोड़कर सभी 6 APIs पूरी कीं!

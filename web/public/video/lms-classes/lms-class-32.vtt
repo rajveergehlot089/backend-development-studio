@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:02.116
+नमस्ते दोस्तों!
+
+2
+00:00:02.066 --> 00:00:11.696
+Class 32 यानी 7 December 2026 में हमने पूरे Backend MVC architecture का super-fast revision किया!
+
+3
+00:00:11.696 --> 00:00:29.757
+सबसे पहले एक ज़रूरी Multer trap समझिए: Multer middleware controller से पहले चलता है, इसलिए अगर database में insert fail हो जाए, तो uploaded file folder में अनाथ पड़ी रह जाती है — जिसे fs.unlink से साफ करना चाहिए!
+
+4
+00:00:29.757 --> 00:00:48.954
+इसके बाद हमने .env को GitHub से दूर रखने का rule समझा, slugify में strict: true लगाकर special characters हटाए, और updateMany में dollar in और deleted_at: Date.now() से single और bulk दोनों soft-delete एक साथ handle किए!
