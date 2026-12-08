@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:08.188
+Imagine printing a 500-page book onto one giant scroll — nobody could read it!
+
+00:00:08.188 --> 00:00:17.497
+Similarly, if your database has 100,000 products and your API sends all of them at once, the browser freezes.
+
+00:00:17.497 --> 00:00:25.857
+Pagination solves this by sending small slices like 15 items per page using dot limit and dot skip!
+
+07:11:12.100 --> 07:11:15.251
+Now let's read the complete code.
+
+07:11:15.201 --> 07:11:21.333
+First we set safe defaults: limit 15, page 1, skip 0.
+
+07:11:21.333 --> 07:11:26.320
+Then we guard if req dot body before reading limit or page.
+
+07:11:26.320 --> 07:11:34.875
+When the user requests page 2, skip becomes 2 minus 1 times 15, skipping the first 15 items.
+
+07:11:34.875 --> 07:11:40.891
+And sorting by order ascending then underscore-id descending breaks ties cleanly!
+
+15:12:48.100 --> 15:13:00.821
+The best part of dynamic limit is reusability: the exact same API can return 15 rows for your admin table, 12 for featured products, or 4 for related items!
+
+18:46:00.100 --> 18:46:05.829
+Never write page times limit, because that skips page 1 entirely!
+
+18:46:05.779 --> 18:46:09.971
+Always write (page - 1) times limit.
+
+18:46:09.971 --> 18:46:16.000
+For your task, add sorting and pagination to all 5 module view APIs.

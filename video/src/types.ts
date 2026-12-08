@@ -1,3 +1,24 @@
+export interface LessonStep {
+  title: string;
+  badge: string;
+  explanation: string;
+  code: string;
+  output: string;
+  narration?: string;
+  narrationEnglish?: string;
+}
+
+export interface StepTiming {
+  title: string;
+  badge: string;
+  explanation: string;
+  code: string;
+  output: string;
+  narration: string;
+  startFrame: number;
+  durationFrames: number;
+}
+
 export interface TimingScene {
   id: string;
   number: number;
@@ -8,6 +29,9 @@ export interface TimingScene {
   startSec: number;
   startFrame: number;
   audioFile: string;
+  lang?: "hinglish" | "english";
+  baseId?: string;
+  stepsTiming?: StepTiming[];
 }
 
 export interface TimingManifest {
@@ -24,8 +48,11 @@ export interface SceneData {
   title: string;
   moduleRef: string;
   narration: string;
+  narrationEnglish?: string;
   codeSnippet: string;
   expectedOutput: string;
   keyTakeaways: string[];
   commonMistake: string;
+  task?: string;
+  steps?: LessonStep[];
 }

@@ -40,9 +40,13 @@ export function VideoPlayerView({
   const [searchQuery, setSearchQuery] = useState('');
   const [videoError, setVideoError] = useState(false);
   const [videoSource, setVideoSource] = useState<'masterclass' | string>('masterclass');
+  const [classLang, setClassLang] = useState<'hinglish' | 'english'>('hinglish');
 
   const lmsClasses = lmsClassesJson;
   const activeLmsClass = lmsClasses.find((c) => c.id === videoSource) ?? null;
+  const hasMultiLang = Boolean(
+    activeLmsClass && 'steps' in activeLmsClass && Array.isArray((activeLmsClass as { steps?: unknown[] }).steps) && (activeLmsClass as { steps: unknown[] }).steps.length > 0
+  );
 
   const activeVideoSrc =
     videoSource === 'masterclass'
@@ -50,7 +54,7 @@ export function VideoPlayerView({
       : videoSource === 'masterclass-hinglish'
         ? '/video/backend-masterclass-hinglish-1080p.mp4'
         : activeLmsClass
-          ? `/video/lms-classes/${activeLmsClass.id}.mp4`
+          ? `/video/lms-classes/${activeLmsClass.id}${hasMultiLang ? `-${classLang}` : ''}.mp4`
           : `/video/chapters/${videoSource}.mp4`;
   const activeVttSrc =
     videoSource === 'masterclass'
@@ -58,7 +62,7 @@ export function VideoPlayerView({
       : videoSource === 'masterclass-hinglish'
         ? '/video/backend-masterclass-hinglish.vtt'
         : activeLmsClass
-          ? `/video/lms-classes/${activeLmsClass.id}.vtt`
+          ? `/video/lms-classes/${activeLmsClass.id}${hasMultiLang ? `-${classLang}` : ''}.vtt`
           : `/video/chapters/${videoSource}.vtt`;
 
   useEffect(() => {
@@ -153,6 +157,34 @@ export function VideoPlayerView({
   const activeScene = scenes[activeSceneIdx] || scenes[0];
 
   return (
+    <>
+      {hasMultiLang && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Voiceover Language:</span>
+          <button
+            type="button"
+            className={`btn btn-sm ${classLang === 'hinglish' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => {
+              setClassLang('hinglish');
+              setVideoError(false);
+              setIsPlaying(false);
+            }}
+          >
+            Hinglish (Teacher)
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${classLang === 'english' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => {
+              setClassLang('english');
+              setVideoError(false);
+              setIsPlaying(false);
+            }}
+          >
+            Simple English (Beginner)
+          </button>
+        </div>
+      )}
     <div
       style={{
         display: 'grid',
@@ -495,5 +527,6 @@ export function VideoPlayerView({
         </div>
       </div>
     </div>
+    </>
   );
 }

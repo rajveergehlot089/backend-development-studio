@@ -244,8 +244,8 @@
     "number": 16,
     "title": "Class 23-Oct-2026 | Sorting & Pagination Deep Dive",
     "moduleRef": "Class 23-Oct-2026",
-    "narration": "नमस्ते दोस्तों! Class 16 यानी 23 October 2026 में आपका स्वागत है। सोचिए, अगर आपकी e-commerce site में एक लाख products हैं और API सारा data एक साथ भेज दे, तो browser बेचारा hang हो जाएगा ना? इसलिए आज हम .sort(), .limit(), और .skip() से smart pagination बनाना सीखेंगे! Admin panel में हमें हमेशा नया record ऊपर चाहिए, तो हम लगाते हैं dot sort underscore id descending। वहीं website पर display order के हिसाब से दिखाने के लिए लगाते हैं order ascending, और tie-breaker के लिए underscore id descending। अब pagination का golden formula हमेशा याद रखना: skip equals page minus 1 into limit! और हाँ, req.body को सीधे पढ़ने से पहले if req.body check ज़रूर लगाना, वरना undefined error आ जाएगा!",
-    "codeSnippet": "let limit = 15, page = 1, skip = 0;\nif (req.body) {\n  if (req.body.limit) limit = req.body.limit;\n  if (req.body.page) {\n    page = req.body.page;\n    skip = (page - 1) * limit;\n  }\n}\nconst data = await Category.find().sort({ order: \"asc\", _id: \"desc\" }).limit(limit).skip(skip);",
+    "narration": "नमस्ते दोस्तों! Class 16 यानी 23 October 2026 में हम .sort(), .limit(), और .skip() से smart pagination बिल्कुल beginner style में सीखेंगे।",
+    "codeSnippet": "let limit = 15, page = 1, skip = 0;\nif (req.body) {\n  if (req.body.limit) limit = Number(req.body.limit);\n  if (req.body.page) {\n    page = Number(req.body.page);\n    skip = (page - 1) * limit;\n  }\n}\nconst data = await Category.find().sort({ order: \"asc\", _id: \"desc\" }).limit(limit).skip(skip);",
     "expectedOutput": "Returns paginated slice sorted by order ASC, then newest _id DESC",
     "keyTakeaways": [
       "Use .sort({ order: 'asc', _id: 'desc' }) to break duplicate order ties cleanly.",
@@ -253,15 +253,53 @@
       "Formula: skip = (page - 1) * limit."
     ],
     "commonMistake": "Accessing req.body.limit directly when no JSON body was sent, causing Cannot read properties of undefined.",
-    "task": "Build paginated view APIs with .sort(), .limit(), and .skip() for your 5 assigned e-commerce modules."
+    "task": "Build paginated view APIs with .sort(), .limit(), and .skip() for your 5 assigned e-commerce modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why Pagination? (Book Pages Analogy)",
+        "explanation": "Imagine buying a 500-page book where every word is printed on one giant 50-meter scroll — impossible to read!\n\nInstead, books split content into pages. In Backend APIs, if your database has 100,000 products, sending all of them at once crashes the browser.\n\nPagination sends 15 items at a time using .limit(15) and .skip(skip)!",
+        "code": "// Page 1: skip 0, take 5  -> items 1 to 5\n// Page 2: skip 5, take 5  -> items 6 to 10\n// Page 3: skip 10, take 5 -> items 11 to 15\nconst skip = (page - 1) * limit;",
+        "output": "Page 1 -> items 1..5 | Page 2 -> items 6..10",
+        "narration": "नमस्ते दोस्तों! सोचिए अगर किसी किताब के 500 पन्नों को एक ही लंबे कागज़ पर छाप दिया जाए, तो क्या आप उसे पढ़ पाएंगे? बिल्कुल नहीं! वैसे ही अगर आपकी website में एक लाख products हैं और API सारा data एक साथ भेज दे, तो browser hang हो जाएगा! इसलिए हम .limit() और .skip() से एक बार में सिर्फ 15 records भेजते हैं!",
+        "narrationEnglish": "Hello! Imagine printing a 500-page book onto one giant scroll — nobody could read it! Similarly, if your database has 100,000 products and your API sends all of them at once, the browser freezes. Pagination solves this by sending small slices like 15 items per page using dot limit and dot skip!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Safe Pagination + Multi-Field Sorting",
+        "explanation": "1. Always check if (req.body) first so missing bodies don't crash.\n2. Formula: skip = (page - 1) * limit.\n3. .sort({ order: 'asc', _id: 'desc' }) sorts by display order first, and puts newly added items first when two items share the same order number!",
+        "code": "exports.view = async (req, res) => {\n  let limit = 15, page = 1, skip = 0;\n  if (req.body) {\n    if (req.body.limit) limit = Number(req.body.limit);\n    if (req.body.page) {\n      page = Number(req.body.page);\n      skip = (page - 1) * limit;\n    }\n  }\n  const data = await Category.find({ deleted_at: null })\n    .sort({ order: \"asc\", _id: \"desc\" })\n    .limit(limit)\n    .skip(skip);\n  return res.send({ _status: true, _data: data });\n};",
+        "output": "Returns up to 15 sorted records for the requested page",
+        "narration": "अब पूरा code देखिए। सबसे पहले हमने default limit 15 और page 1 रखा। फिर if req.body check लगाया ताकि खाली request पर error न आए। जब user page 2 भेजता है, तो (2 - 1) * 15 यानी skip 15 हो जाता है। और sort में order ascending के साथ _id descending लगाने से एक ही order वाले नए records सबसे ऊपर दिखते हैं!",
+        "narrationEnglish": "Now let's read the complete code. First we set safe defaults: limit 15, page 1, skip 0. Then we guard if req dot body before reading limit or page. When the user requests page 2, skip becomes 2 minus 1 times 15, skipping the first 15 items. And sorting by order ascending then underscore-id descending breaks ties cleanly!"
+      },
+      {
+        "badge": "Reusable API",
+        "title": "One API for Admin Tables & Website Sections",
+        "explanation": "By passing req.body.limit dynamically, one single API serves:\n• Admin table -> default 15 rows\n• Homepage Trending -> limit: 24\n• Featured Section -> limit: 12\n• Related Products -> limit: 4",
+        "code": "// Same API, different limits from React:\n// Trending: { limit: 24, page: 1 }\n// Related:  { limit: 4, page: 1 }",
+        "output": "4 related products returned without writing a second API!",
+        "narration": "इस dynamic limit का सबसे बड़ा फायदा यह है कि एक ही API से आप Admin table में 15 rows, Homepage पर 12 featured products, और Related section में 4 products दिखा सकते हैं!",
+        "narrationEnglish": "The best part of dynamic limit is reusability: the exact same API can return 15 rows for your admin table, 12 for featured products, or 4 for related items!"
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nUsing page * limit instead of (page - 1) * limit — that skips Page 1 completely!\n\nPractice Task:\nBuild paginated view APIs with .sort(), .limit(), and .skip() for your 5 e-commerce modules.",
+        "code": "// WRONG: page=1 -> skip = 1 * 15 = 15 (skips page 1!)\n// RIGHT:\nconst skip = (page - 1) * limit;",
+        "output": "Task: Add sort, limit & skip to 5 view APIs",
+        "narration": "कभी भी page * limit मत लिखिए वरना page 1 के सारे records skip हो जाएंगे! हमेशा (page - 1) * limit लिखें। और आज का task: अपने 5 modules में pagination जोड़िए!",
+        "narrationEnglish": "Never write page times limit, because that skips page 1 entirely! Always write (page - 1) times limit. For your task, add sorting and pagination to all 5 module view APIs."
+      }
+    ]
   },
   {
     "id": "lms-class-17",
     "number": 17,
     "title": "Class 24-Oct-2026 | Practical MVC Flow Review",
     "moduleRef": "Class 24-Oct-2026",
-    "narration": "हेलो चैंपियंस! Class 17 यानी 24 October 2026 एक hands-on practical lab session था। आज हमने पूरे MVC flow का X-ray किया! जब भी Postman या React से कोई request आती है, तो वह सबसे पहले server.js में जाती है, वहाँ से Admin या Website routes में, फिर optional middleware से होते हुए controller में पहुँचती है, और आखिर में controller अपने model को बुलाकर MongoDB से बात करता है। याद रखिए, एक अच्छा developer सिर्फ एक framework पर रुकता नहीं है — रोज़ थोड़ा-थोड़ा code खुद लिखकर practice करने से ही confidence आता है!",
-    "codeSnippet": "// MVC Request Flow\n// Client -> server.js -> routes -> middleware -> controller -> model -> MongoDB\napp.use(\"/api/admin/category\", categoryRoutes);",
+    "narration": "हेलो चैंपियंस! Class 17 यानी 24 October 2026 में हम पूरे MVC request flow का step-by-step X-ray करेंगे।",
+    "codeSnippet": "// Client -> server.js -> routes -> middleware -> controller -> model -> MongoDB\napp.use(\"/api/admin/category\", categoryRoutes);",
     "expectedOutput": "Request routes cleanly from server.js through controller to MongoDB model",
     "keyTakeaways": [
       "Trace every API through server.js -> routes -> middleware -> controller -> model.",
@@ -269,14 +307,52 @@
       "Consistent daily hands-on coding builds real backend muscle."
     ],
     "commonMistake": "Putting database queries directly inside server.js instead of keeping controllers and models modular.",
-    "task": "Trace and complete all pending add and view MVC APIs across your assigned modules."
+    "task": "Trace and complete all pending add and view MVC APIs across your assigned modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "How an HTTP Request Travels (Office Desk Analogy)",
+        "explanation": "Think of a request like visiting a big company:\n1. Receptionist (server.js) checks which department you need.\n2. Department Door (Routes) directs you to the right desk.\n3. Security Guard (Middleware) checks your ID or file upload.\n4. Officer (Controller) processes your request.\n5. Archive Room (Model) fetches records from MongoDB!",
+        "code": "// 1. server.js (Reception)\napp.use(\"/api/admin/category\", categoryRoutes);\n// 2. categoryRoutes.js (Door)\nrouter.post(\"/view\", categoryController.view);\n// 3. categoryController.js -> 4. categoryModel.js",
+        "output": "Clean 5-layer MVC flow",
+        "narration": "नमस्ते दोस्तों! किसी बड़े office में जैसे receptionist आपको सही department भेजती है, security guard ID check करता है, officer काम करता है, और store room से file आती है — बिल्कुल वैसे ही Express में request server.js से routes, फिर middleware, फिर controller, और आखिर में model से होते हुए MongoDB तक जाती है!",
+        "narrationEnglish": "Hello! Think of an MVC request like visiting a company office: the receptionist (server.js) sends you to the right department (routes), security (middleware) checks your pass, the officer (controller) handles the logic, and the archive room (model) reads from MongoDB!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Separating Admin vs Website Portals",
+        "explanation": "A real e-commerce backend serves both an Admin Panel and a Public Website.\n\nMounting them under /api/admin/... and /api/website/... keeps admin actions (delete, edit) safely separated from public website endpoints!",
+        "code": "const express = require(\"express\");\nconst app = express();\napp.use(express.json());\n\n// Separate portals\napp.use(\"/api/admin/category\", require(\"./routes/admin/categoryRoutes\"));\napp.use(\"/api/website/category\", require(\"./routes/website/categoryRoutes\"));",
+        "output": "Admin and Website routes isolated cleanly",
+        "narration": "एक असली e-commerce backend में Admin और Website दो अलग portals होते हैं। इसलिए server.js में /api/admin और /api/website अलग-अलग mount करने से code बिल्कुल साफ और सुरक्षित रहता है!",
+        "narrationEnglish": "A real e-commerce backend serves both an Admin Panel and a Public Website. Mounting them separately under /api/admin and /api/website keeps admin routes cleanly isolated from public routes."
+      },
+      {
+        "badge": "Debugging Tip",
+        "title": "Tracing Bugs Layer by Layer",
+        "explanation": "When an API fails, trace it in order:\n1. Is server.js mounting the path?\n2. Does the route method (GET/POST) match Postman?\n3. Is controller receiving req.body?\n4. Is model querying the right collection?",
+        "code": "// Quick trace log inside controller\nconsole.log(\"Route hit -> body:\", req.body);",
+        "output": "Route hit -> body: { name: 'Shoes' }",
+        "narration": "जब भी कोई API न चले, तो घबराइए नहीं — बस इसी क्रम में check कीजिए: पहले server.js path, फिर route का GET या POST, फिर controller में req.body, और आखिर में model!",
+        "narrationEnglish": "Whenever an API fails, trace it layer by layer: check the mount path in server.js, verify GET vs POST in routes, log req.body inside the controller, and check the model query."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nWriting all 500 lines of routes and database queries inside server.js!\n\nPractice Task:\nTrace and complete all pending add and view MVC APIs across your assigned modules.",
+        "code": "// Keep server.js small — delegate to routes & controllers!",
+        "output": "Task: Complete all pending add & view MVC APIs",
+        "narration": "सारा code कभी भी server.js में मत भरिए — हर layer का काम अलग रखिए। आज का task: अपने सभी pending add और view MVC APIs पूरे कीजिए!",
+        "narrationEnglish": "Never dump all your database queries inside server.js! Keep each MVC layer modular. For your task, complete all pending add and view MVC APIs across your modules."
+      }
+    ]
   },
   {
     "id": "lms-class-18",
     "number": 18,
     "title": "Class 26-Oct-2026 | Debugging Express & Response Traps",
     "moduleRef": "Class 26-Oct-2026",
-    "narration": "नमस्ते दोस्तों! Class 18 यानी 26 October 2026 में हमने live coding करके वो दो classic गलतियाँ पकड़ीं जो हर beginner करता है। पहली गलती: एक ही scope में const data दो बार declare कर देना, जिससे JavaScript तुरंत SyntaxError फेंक देता है। दूसरी और सबसे खतरनाक गलती: एक ही route में दो बार res.send() लिख देना! याद रखिए, एक restaurant का waiter एक order पर दो अलग-अलग bill नहीं दे सकता! इसलिए validation fail होने पर हमेशा return res.send() लिखें ताकि code वहीं रुक जाए। और हाँ, POST route को browser में नहीं, Postman में test करना है!",
+    "narration": "नमस्ते दोस्तों! Class 18 यानी 26 October 2026 में हम Express की दो सबसे common beginner गलतियाँ और उनका fix सीखेंगे।",
     "codeSnippet": "app.post(\"/about\", (req, res) => {\n  if (!req.body) {\n    return res.send({ status: false, message: \"Body missing\", data: null });\n  }\n  const data = [{ name: \"WsCube\" }];\n  return res.send({ status: true, message: \"Success\", data });\n});",
     "expectedOutput": "Single clean JSON response without 'Cannot set headers after they are sent'",
     "keyTakeaways": [
@@ -285,14 +361,52 @@
       "Test POST routes in Postman; browsers send GET requests by default."
     ],
     "commonMistake": "Calling res.send() inside an if-block without return, then calling res.send() again below it.",
-    "task": "Revise native MongoDB queries (insertOne, find, updateOne, deleteOne) using db.collection()."
+    "task": "Revise native MongoDB queries (insertOne, find, updateOne, deleteOne) using db.collection().",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "One Request, One Response (Waiter Analogy)",
+        "explanation": "Think of a restaurant waiter: for one order, the waiter can bring ONE bill.\n\nIn Express, if you call res.send() inside an if-block WITHOUT 'return', JavaScript keeps running and calls res.send() a second time below — crashing your server with 'Cannot set headers after they are sent'!",
+        "code": "// WRONG: calls res.send() TWICE!\nif (!req.body) {\n  res.send({ status: false }); // forgot return!\n}\nres.send({ status: true });    // CRASH!",
+        "output": "Error: Cannot set headers after they are sent to the client",
+        "narration": "नमस्ते दोस्तों! सोचिए एक restaurant का waiter एक ही table पर एक order के दो-दो bill ले आए तो क्या होगा? Express में भी एक request पर सिर्फ एक बार res.send() चल सकता है! अगर आपने if के अंदर return नहीं लगाया, तो नीचे वाला res.send() भी चल जाएगा और server crash हो जाएगा!",
+        "narrationEnglish": "Hello! Imagine a restaurant waiter bringing two separate bills for a single order! In Express, you can only send ONE response per HTTP request. If you call res dot send inside an if-block without 'return', JavaScript keeps going and calls res dot send a second time — crashing your server!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Fixing Early Exits with return res.send()",
+        "explanation": "1. Always write 'return res.send(...)' inside validation guards so the function exits immediately.\n2. Never redeclare 'const data' twice in the same block.\n3. Mongoose models need mongoose.Schema(...) + mongoose.model('collection', schema) + module.exports.",
+        "code": "app.post(\"/about\", (req, res) => {\n  if (!req.body) {\n    return res.send({ status: false, message: \"Body missing\", data: null });\n  }\n  const data = [{ name: \"WsCube\" }];\n  return res.send({ status: true, message: \"Success\", data });\n});",
+        "output": "{ status: true, message: 'Success', data: [{ name: 'WsCube' }] }",
+        "narration": "अब सही तरीका देखिए। जैसे ही if block में !req.body true होता है, return res.send() तुरंत function को वहीं रोक देता है, तो नीचे वाला code चलता ही नहीं! और कभी भी एक ही scope में const data दो बार declare मत कीजिए।",
+        "narrationEnglish": "Here is the clean fix: putting 'return' before res dot send inside the if-block immediately stops the function, so the second response below never runs! Also make sure you never redeclare const data twice in the same scope."
+      },
+      {
+        "badge": "GET vs POST Testing",
+        "title": "Why Browser Shows 'Cannot GET /about'",
+        "explanation": "When you type localhost:5000/about in Chrome, the browser ALWAYS sends a GET request.\n\nIf your route is app.post('/about', ...), Chrome says 'Cannot GET /about' — test POST, PUT, and DELETE routes in Postman!",
+        "code": "// Browser URL bar -> sends GET\n// Postman -> lets you pick POST, PUT, DELETE + JSON body!",
+        "output": "Postman POST http://localhost:5000/about -> 200 OK",
+        "narration": "एक और आम confusion: Chrome के address bar में URL डालने पर हमेशा GET request जाती है! अगर आपका route app.post है, तो browser में 'Cannot GET' दिखेगा — POST routes को हमेशा Postman में test करें।",
+        "narrationEnglish": "Another common surprise for beginners: typing a URL into your browser always sends a GET request. If your route uses app dot post, test it in Postman, not the browser address bar!"
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Revision Task",
+        "explanation": "Common Mistake:\nForgetting 'return' before res.send() in error checks.\n\nPractice Task:\nRevise native MongoDB queries (insertOne, find().toArray(), updateOne, deleteOne) using db.collection().",
+        "code": "// Always: return res.send({ status: false, message: 'Error' });",
+        "output": "Task: Revise native MongoDB CRUD queries",
+        "narration": "याद रखिए: हर early res.send() के आगे return ज़रूर लगाइए! आज का task: native MongoDB के insertOne, find, updateOne, और deleteOne queries revise कीजिए।",
+        "narrationEnglish": "Always put 'return' before early res dot send calls! For your practice task, review native MongoDB queries: insertOne, find, updateOne, and deleteOne."
+      }
+    ]
   },
   {
     "id": "lms-class-19",
     "number": 19,
     "title": "Class 27-Oct-2026 | Native MongoDB Driver & insertOne",
     "moduleRef": "Class 27-Oct-2026",
-    "narration": "स्वागत है Class 19 यानी 27 October 2026 में! आज हमने Mongoose से पहले native MongoDB driver को जड़ से revise किया। हमने एक fresh project बनाया, dbconfig/database.js में MongoClient से Offline_Batches database connect किया, और server.js में cors, express.json(), और urlencoded middleware लगाए ताकि React और Postman दोनों आसानी से बात कर सकें। फिर हमने insertOne को dot then और dot catch के साथ लिखा और response में underscore status, underscore message, और underscore data का standard format set किया ताकि React के Axios में res.data.data वाला confusion कभी न हो!",
+    "narration": "स्वागत है Class 19 यानी 27 October 2026 में! आज हम बिना Mongoose के, सीधे official MongoDB driver से database connect करना और insertOne API बनाना सीखेंगे।",
     "codeSnippet": "server.post(\"/api/admin/category/create\", async (request, response) => {\n  const db = await database();\n  db.collection(\"categories\")\n    .insertOne({ name: \"mens\", slug: \"mens\" })\n    .then((result) => response.send({ _status: true, _message: \"Record created\", _data: result }))\n    .catch(() => response.send({ _status: false, _message: \"Something went wrong\", _data: null }));\n});",
     "expectedOutput": "{ _status: true, _message: 'Record created', _data: { acknowledged: true, insertedId: ... } }",
     "keyTakeaways": [
@@ -301,14 +415,52 @@
       "Prefix response keys (_status, _message, _data) to keep frontend Axios code clean."
     ],
     "commonMistake": "Forgetting express.json() or cors(), leaving req.body undefined or blocking React requests.",
-    "task": "Build 5 native MongoDB create APIs with .then().catch() for 5 different modules."
+    "task": "Build 5 native MongoDB create APIs with .then().catch() for 5 different modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Connecting Express to MongoDB (Bridge & Translator Analogy)",
+        "explanation": "Your Express server (port 8000) and MongoDB (port 27017) are two separate programs.\n\n1. dbconfig/database.js builds the bridge using new MongoClient(url).\n2. cors() lets your React frontend (port 5173) talk to Express.\n3. express.json() translates incoming Postman/React JSON into request.body!",
+        "code": "// dbconfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://127.0.0.1:27017\");\n\nasync function main() {\n  await client.connect();\n  return client.db(\"Offline_Batches\");\n}\nmodule.exports = main;",
+        "output": "Connected to MongoDB database: Offline_Batches",
+        "narration": "नमस्ते दोस्तों! आपका Express server और MongoDB दो अलग programs हैं। dbconfig/database.js उन दोनों के बीच पुल बनाता है! वहीं cors() React को अनुमति देता है, और express.json() आने वाले JSON को request.body में बदल देता है।",
+        "narrationEnglish": "Hello! Your Express server and MongoDB are two separate programs. database dot js builds the bridge using MongoClient. Meanwhile, cors() allows your React app to call your API, and express dot json() parses incoming JSON into request dot body."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Native insertOne API with .then() & .catch()",
+        "explanation": "1. Await database() to get the db object.\n2. Call db.collection('categories').insertOne(data).\n3. Use .then() for success and .catch() for errors.\n4. Return _status, _message, _data (leading underscores prevent Axios res.data.data confusion!).",
+        "code": "server.use(cors());\nserver.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/api/admin/category/create\", async (request, response) => {\n  const db = await database();\n  db.collection(\"categories\")\n    .insertOne({ name: \"mens\", slug: \"mens\" })\n    .then((result) =>\n      response.send({ _status: true, _message: \"Record created\", _data: result })\n    )\n    .catch(() =>\n      response.send({ _status: false, _message: \"Something went wrong\", _data: null })\n    );\n});",
+        "output": "{ _status: true, _message: 'Record created', _data: { insertedId: '...' } }",
+        "narration": "अब पूरा code देखिए। पहले server.use से तीनों middleware लगाए। फिर create route में database() को await किया और categories collection में insertOne चलाया। Success होने पर .then() में _status: true भेजा — underscore लगाने से React के Axios में res.data.data लिखने का झंझट नहीं रहता!",
+        "narrationEnglish": "Now read the full code. First we register cors, express dot json, and urlencoded middleware. Inside the create route, we await database(), call insertOne on the categories collection, and handle success in dot-then and failures in dot-catch using _status, _message, and _data."
+      },
+      {
+        "badge": "GET vs POST Payloads",
+        "title": "Query String (GET) vs Request Body (POST)",
+        "explanation": "• GET puts data in the URL (?name=mens), which is visible to everyone.\n• POST hides data inside the request body, making it safer and cleaner for create and view APIs.",
+        "code": "// GET:  /api/search?name=mens  -> request.query.name\n// POST: /api/create            -> request.body.name",
+        "output": "POST hides payload inside request body",
+        "narration": "GET request में data URL में दिखता है, जबकि POST में data body के अंदर छिपा रहता है — इसलिए company projects में create और view के लिए ज़्यादातर POST इस्तेमाल होता है।",
+        "narrationEnglish": "GET requests expose parameters right in the URL, whereas POST hides them safely inside the request body — which is why POST is preferred for create and view APIs."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nForgetting server.use(express.json()) — request.body stays undefined!\n\nPractice Task:\nBuild 5 native MongoDB create APIs using .then().catch() for 5 different modules.",
+        "code": "// Always include both body parsers before your routes:\nserver.use(express.json());\nserver.use(express.urlencoded({ extended: true }));",
+        "output": "Task: Build 5 native insertOne create APIs",
+        "narration": "अगर request.body undefined आ रहा है, तो पक्का आपने express.json() नहीं लगाया! आज का task: 5 अलग modules के लिए native insertOne create APIs बनाइए।",
+        "narrationEnglish": "If request dot body is undefined, check that you added express dot json() before your routes! For your task, build 5 native MongoDB create APIs using dot-then and dot-catch."
+      }
+    ]
   },
   {
     "id": "lms-class-20",
     "number": 20,
     "title": "Class 28-Oct-2026 | Native View, Update, Delete & Controllers",
     "moduleRef": "Class 28-Oct-2026",
-    "narration": "हेलो दोस्तों! Class 20 यानी 28 October 2026 में हमने native MongoDB के बाकी तीनों CRUD operations पूरे किए। View API में find().toArray() लगाकर cursor को array में बदला। Update API में URL से :id लेकर उसे new mongodb.ObjectId() में convert किया और dollar set के अंदर request.body पास कर दिया। इसी तरह deleteOne और single record के लिए findOne सीखा। और आखिर में सारा logic categorycontroller.js में shift करके module.exports के ज़रिए एक ही object में export कर दिया!",
+    "narration": "हेलो दोस्तों! Class 20 यानी 28 October 2026 में हम native MongoDB के view, update, delete, details APIs और उन्हें controller में shift करना सीखेंगे।",
     "codeSnippet": "await db.collection(\"categories\").updateOne(\n  { _id: new mongodb.ObjectId(request.params.id) },\n  { $set: request.body }\n);\n\nmodule.exports = { create, view, update };",
     "expectedOutput": "modifiedCount: 1 when document fields change",
     "keyTakeaways": [
@@ -317,14 +469,52 @@
       "Group controller functions cleanly with module.exports = { create, view, update }."
     ],
     "commonMistake": "Passing a plain string id to _id without wrapping it in new mongodb.ObjectId(...).",
-    "task": "Build all 5 CRUD/details APIs (add, view, update, delete, details) for testimonials and user modules."
+    "task": "Build all 5 CRUD/details APIs (add, view, update, delete, details) for testimonials and user modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why ObjectId & .toArray()? (Barcode Analogy)",
+        "explanation": "In native MongoDB:\n1. .find() returns a pointer (cursor), not a list — calling .toArray() unpacks all documents into a JavaScript array.\n2. MongoDB stores _id as a special ObjectId, NOT a plain string! Just like scanning a barcode needs a scanner, you must wrap the URL string ID in new mongodb.ObjectId(id).",
+        "code": "// 1. View all documents\nconst list = await db.collection(\"categories\").find().toArray();\n\n// 2. Convert URL string ID to MongoDB ObjectId\nconst id = new mongodb.ObjectId(request.params.id);",
+        "output": "Array of documents & valid ObjectId filter",
+        "narration": "नमस्ते दोस्तों! Native MongoDB में find() सीधे array नहीं देता — इसलिए .toArray() लगाना पड़ता है। और दूसरी बात: MongoDB में _id एक special ObjectId होता है, normal string नहीं! इसलिए URL से आई ID को हमेशा new mongodb.ObjectId() में बदलना ज़रूरी है।",
+        "narrationEnglish": "Hello! In the native MongoDB driver, dot find() returns a cursor instead of a list, so you must call dot toArray(). Also, MongoDB stores underscore-id as a special ObjectId, not plain text — so always wrap URL IDs with new mongodb dot ObjectId()."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Update, Delete & Details + Controller Exports",
+        "explanation": "1. updateOne({ _id }, { $set: request.body }) updates only the sent fields and returns modifiedCount.\n2. deleteOne({ _id }) removes a document.\n3. findOne({ _id }) fetches a single record for details.\n4. Move functions into categorycontroller.js and export together: module.exports = { create, view, update }.",
+        "code": "const mongodb = require(\"mongodb\");\n\nasync function update(request, response) {\n  const db = await database();\n  const result = await db.collection(\"categories\").updateOne(\n    { _id: new mongodb.ObjectId(request.params.id) },\n    { $set: request.body }\n  );\n  return response.send({\n    _status: result.modifiedCount > 0,\n    _message: result.modifiedCount > 0 ? \"Record updated\" : \"No record updated\",\n    _data: result,\n  });\n}\n\nmodule.exports = { update };",
+        "output": "{ _status: true, _message: 'Record updated', _data: { modifiedCount: 1 } }",
+        "narration": "अब update API देखिए। URL से :id लेकर ObjectId बनाया और दूसरे object में $set: request.body लिख दिया। फिर result.modifiedCount > 0 check करके साफ message भेज दिया! इसी तरह deleteOne और findOne भी काम करते हैं, और सारे functions को controller file में रखकर module.exports से export कर देते हैं।",
+        "narrationEnglish": "Now look at the update API. We convert request dot params dot id into an ObjectId, pass dollar-set request dot body as the update, and check modifiedCount greater than zero to confirm a change occurred. DeleteOne and findOne follow the same pattern, and we export all functions cleanly from a controller file."
+      },
+      {
+        "badge": "Unsaved File Trap",
+        "title": "Debugging 'Cannot PUT /api/...' in Postman",
+        "explanation": "If Postman says 'Cannot PUT /api/admin/category/update/...' right after you wrote the route, check Ctrl+S! An unsaved server.js file means Node/Nodemon is still running the old code.",
+        "code": "// Remember: Save (Ctrl+S) -> Nodemon restarts -> Test in Postman!",
+        "output": "200 OK after saving server.js",
+        "narration": "अगर नया PUT route लिखने के बाद भी Postman 'Cannot PUT' दिखाए, तो पहले check कीजिए कि आपने Ctrl+S से file save की है या नहीं!",
+        "narrationEnglish": "If Postman says Cannot PUT right after you add a route, check that you saved the file! Unsaved files keep Nodemon running old routes."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nPassing { _id: request.params.id } without new mongodb.ObjectId(...) — MongoDB matches 0 documents!\n\nPractice Task:\nBuild all 5 native MongoDB APIs (add, view, update, delete, details) with controllers for testimonials and user modules.",
+        "code": "// WRONG: { _id: request.params.id } -> matchedCount: 0\n// RIGHT: { _id: new mongodb.ObjectId(request.params.id) }",
+        "output": "Task: Build 10 APIs across testimonials & user modules",
+        "narration": "बिना ObjectId लगाए updateOne या deleteOne कभी match नहीं करेगा! आज का task: testimonials और user दोनों modules के लिए सभी 5 CRUD APIs बनाइए।",
+        "narrationEnglish": "Without new mongodb dot ObjectId(), updateOne and deleteOne will match zero documents! For your task, build all 5 APIs for both testimonials and user modules."
+      }
+    ]
   },
   {
     "id": "lms-class-21",
     "number": 21,
     "title": "Class 29-Oct-2026 | Mongoose Intro & Relational References",
     "moduleRef": "Class 29-Oct-2026",
-    "narration": "नमस्ते दोस्तों! Class 21 यानी 29 October 2026 से हम असल superpower यानी Mongoose की दुनिया में कदम रखते हैं। Native MongoDB में कोई भी कुछ भी insert कर सकता था, लेकिन Mongoose हमें देता है strict Schema, built-in validation, और सबसे कमाल की चीज़: ref के साथ dot populate()! जैसे शादी के card पर पूरा पता बार-बार छापने की जगह सिर्फ मेहमान की ID लिखी जाती है, वैसे ही product में category का नाम नहीं, सिर्फ category_id रखते हैं और query के time populate() से नाम निकाल लेते हैं। याद रखिए, जो field Schema में नहीं होगी, Mongoose उसे save करते time खुद ही हटा देगा!",
+    "narration": "नमस्ते दोस्तों! Class 21 यानी 29 October 2026 से हम Mongoose की दुनिया में आते हैं — जहाँ Schema rules और .populate() जैसी superpowers मिलती हैं।",
     "codeSnippet": "const materialSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  category_id: { type: mongoose.Schema.Types.ObjectId, ref: \"categories\" }\n});\nconst MaterialModel = mongoose.model(\"materials\", materialSchema);\nawait ProductModel.find().populate(\"category_id\", \"name\");",
     "expectedOutput": "Returns product with populated category_id { _id, name }",
     "keyTakeaways": [
@@ -333,14 +523,52 @@
       "Save documents cleanly with new Model(data).save().then().catch()."
     ],
     "commonMistake": "Expecting Mongoose to save extra fields from req.body that were never declared in the Schema.",
-    "task": "Build 10 Mongoose APIs across 10 different e-commerce modules."
+    "task": "Build 10 Mongoose APIs across 10 different e-commerce modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why Mongoose? (ID Card & Reference Analogy)",
+        "explanation": "Native MongoDB is like a blank notebook — anyone can write anything.\n\nMongoose adds a strict form (Schema) so required fields are never missing, AND adds 'ref' + '.populate()': instead of writing a category's full name inside 1,000 products, you store just category_id and let .populate() look up the name automatically!",
+        "code": "// Without ref: categoryName duplicated in 1,000 products\n// With ref:    store category_id, resolve name on query!\ncategory_id: { type: mongoose.Schema.Types.ObjectId, ref: \"categories\" }",
+        "output": "Clean relational link like SQL joins!",
+        "narration": "नमस्ते दोस्तों! Native MongoDB में कोई भी कुछ भी insert कर सकता था, लेकिन Mongoose हमें strict Schema देता है। और इसकी सबसे कमाल की चीज़ है ref और .populate(): हर product में category का नाम बार-बार लिखने की जगह हम सिर्फ category_id save करते हैं, और query करते समय .populate() खुद उसका नाम निकाल लाता है!",
+        "narrationEnglish": "Hello! Native MongoDB lets anyone insert any fields, whereas Mongoose enforces a strict Schema. Even better, Mongoose gives us relational references: instead of repeating a category's name inside 1,000 products, you store just category_id and use dot populate() to fetch its name automatically!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Creating a Mongoose Model, Saving & Populating",
+        "explanation": "1. Define fields with new mongoose.Schema({ ... }).\n2. Bind to a collection with mongoose.model('materials', schema).\n3. Save with new MaterialModel(data).save().then().catch().\n4. Query related names with .populate('category_id', 'name').",
+        "code": "const mongoose = require(\"mongoose\");\n\nconst materialSchema = new mongoose.Schema({\n  name: { type: String, required: [true, \"Name is required\"] },\n  category_id: { type: mongoose.Schema.Types.ObjectId, ref: \"categories\" },\n});\n\nconst MaterialModel = mongoose.model(\"materials\", materialSchema);\n\n// Save & Populate\nawait new MaterialModel({ name: \"Cotton\", category_id: catId }).save();\nconst items = await MaterialModel.find().populate(\"category_id\", \"name\");",
+        "output": "[{ name: 'Cotton', category_id: { _id: '...', name: 'Fabrics' } }]",
+        "narration": "यहाँ पूरा code देखिए। पहले Schema में name और category_id define किए, फिर mongoose.model से materials collection जोड़ा। नया record save करने के लिए new MaterialModel(data).save() लिखा, और पढ़ते समय .populate('category_id', 'name') लगाकर category का नाम भी साथ ले आए!",
+        "narrationEnglish": "Look at the complete code: we define a Schema with name and category_id, bind it to the materials collection, save a document using new MaterialModel(data).save(), and call dot populate('category_id', 'name') to include the category name when querying."
+      },
+      {
+        "badge": "Strict Schema Rule",
+        "title": "Undeclared Fields Are Stripped Automatically",
+        "explanation": "If you send { name: 'Wood', order: 5 } when 'order' is NOT in the Schema, Mongoose silently ignores 'order' on save! Always declare every field you want stored.",
+        "code": "// If 'order' is missing from Schema:\nnew MaterialModel({ name: \"Wood\", order: 5 }).save();\n// Saved document has ONLY { name: \"Wood\" }!",
+        "output": "{ _id: '...', name: 'Wood' }",
+        "narration": "याद रखिए: जो field आपने Schema में नहीं लिखी, Mongoose उसे save करते समय अपने आप हटा देगा!",
+        "narrationEnglish": "Remember: Mongoose automatically strips any field that is not declared in your Schema when saving!"
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nWondering why a field from req.body wasn't saved when you forgot to add it to the Mongoose Schema.\n\nPractice Task:\nBuild 10 Mongoose APIs across 10 different e-commerce modules.",
+        "code": "// Always add every new field to mongoose.Schema first!",
+        "output": "Task: Build 10 Mongoose APIs across 10 modules",
+        "narration": "अगर कोई field database में save न हो, तो सबसे पहले अपना Schema check कीजिए! आज का task: 10 अलग e-commerce modules के लिए Mongoose APIs बनाइए।",
+        "narrationEnglish": "If a field from req dot body isn't saving, check your Schema first! For your task, build 10 Mongoose APIs across 10 e-commerce modules."
+      }
+    ]
   },
   {
     "id": "lms-class-22",
     "number": 22,
     "title": "Class 31-Oct-2026 | Mongoose MVC & Details API",
     "moduleRef": "Class 31-Oct-2026",
-    "narration": "स्वागत है Class 22 यानी 31 October 2026 में! आज हमने Mongoose code को proper MVC folders — src/models और src/controllers — में सजाया। अच्छी बात यह है कि Mongoose में Model.find() खुद ही array देता है, यहाँ .toArray() लिखने की ज़रूरत नहीं पड़ती! हमने single record लाने के लिए findOne और findById का फर्क समझा, req.body?.slug से optional chaining लगाई ताकि खाली body पर app crash न हो, और सीखा कि dropdowns के लिए हल्की API और admin tables के लिए पूरी API अलग बनानी चाहिए।",
+    "narration": "स्वागत है Class 22 यानी 31 October 2026 में! आज हम Mongoose code को clean MVC folders में सजाएंगे और view + details APIs बनाएंगे।",
     "codeSnippet": "const records = await MaterialModel.find(req.body?.slug ? { slug: req.body.slug } : {});\nconst single = await MaterialModel.findById(req.params.id);",
     "expectedOutput": "Array of matching materials and single document by ID",
     "keyTakeaways": [
@@ -349,14 +577,52 @@
       "Keep lightweight dropdown APIs separate from full admin table APIs."
     ],
     "commonMistake": "Calling .toArray() on a Mongoose query (which throws a TypeError).",
-    "task": "Organize your Mongoose models and controllers into src/models and src/controllers with view and details APIs."
+    "task": "Organize your Mongoose models and controllers into src/models and src/controllers with view and details APIs.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Dropdown API vs Table API (Menu Card Analogy)",
+        "explanation": "A dropdown only needs two things: _id and name (like a quick index).\n\nAn admin table needs everything: order, status, dates, pagination, and filters.\n\nKeeping dropdown APIs separate from table APIs keeps your app super fast!",
+        "code": "// Lightweight dropdown: MaterialModel.find({ status: true }).select('name')\n// Full admin table:     MaterialModel.find(filter).sort(...).limit(15)",
+        "output": "Fast dropdowns without heavy unused fields",
+        "narration": "नमस्ते दोस्तों! किसी dropdown को सिर्फ नाम और ID चाहिए, जबकि admin table को pagination, status, और dates सब चाहिए! इसलिए dropdown के लिए हल्की API और table के लिए पूरी API अलग बनाना हमेशा बेहतर होता है।",
+        "narrationEnglish": "Hello! A dropdown only needs an item's id and name, while an admin table needs status, dates, sorting, and pagination. Keeping lightweight dropdown APIs separate from full table APIs keeps your frontend fast!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "MVC Model, Optional Chaining & Details API",
+        "explanation": "1. Put schemas in src/models/material.js with custom required messages & defaults.\n2. In Mongoose, Model.find() returns an array directly — NO .toArray() needed!\n3. Use req.body?.slug (optional chaining) so empty requests don't crash.\n4. Fetch a single item with findOne({ _id: req.params.id }) or findById(req.params.id).",
+        "code": "// src/models/material.js\nconst materialSchema = new mongoose.Schema({\n  name: { type: String, required: [true, \"Name is required\"] },\n  status: { type: Boolean, default: 1 },\n});\nmodule.exports = mongoose.model(\"materials\", materialSchema);\n\n// src/controllers/material.js\nexports.view = async (req, res) => {\n  const filter = req.body?.slug ? { slug: req.body.slug } : {};\n  const data = await MaterialModel.find(filter);\n  return res.send({ _status: true, _data: data });\n};\nexports.details = async (req, res) => {\n  const item = await MaterialModel.findById(req.params.id);\n  return res.send({ _status: Boolean(item), _data: item });\n};",
+        "output": "Returns matching array in view and single object in details",
+        "narration": "अब code देखिए। Model को src/models/material.js में रखकर default status 1 और custom required message दिया। Controller में Model.find() सीधे array दे देता है, यहाँ .toArray() नहीं लगाना! और req.body?.slug लिखने से खाली body पर भी error नहीं आता।",
+        "narrationEnglish": "Look at the MVC setup: src/models/material.js defines custom required messages and default status. Inside the controller, Mongoose's dot find() returns an array directly, and optional chaining req.body?.slug safely handles empty request bodies."
+      },
+      {
+        "badge": "Database Backup Tip",
+        "title": "Local MongoDB Compass vs Atlas 512MB Limit",
+        "explanation": "MongoDB Atlas free tier gives 512MB storage. For big local practice, use local MongoDB Compass and back up or restore databases anytime with mongodump / mongorestore!",
+        "code": "# Local backup command:\n# mongodump --db ecommerce_project --out ./backup",
+        "output": "Database backed up locally!",
+        "narration": "Practice के लिए local MongoDB Compass बहुत बढ़िया है, और ज़रूरत पड़ने पर mongodump से आप अपना पूरा database backup भी ले सकते हैं।",
+        "narrationEnglish": "For daily practice, local MongoDB Compass avoids the 512MB Atlas free limit, and you can back up databases anytime using mongodump."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nCalling .toArray() on a Mongoose query — only the native MongoDB driver uses .toArray()!\n\nPractice Task:\nOrganize your models and controllers into src/models and src/controllers with view and details endpoints.",
+        "code": "// WRONG in Mongoose: await MaterialModel.find().toArray()\n// RIGHT in Mongoose: await MaterialModel.find()",
+        "output": "Task: Refactor models & controllers into MVC folders",
+        "narration": "Mongoose में कभी भी .toArray() मत लगाइए वरना error आ जाएगा! आज का task: अपने models और controllers को MVC folders में organize कीजिए।",
+        "narrationEnglish": "Never call dot toArray() on a Mongoose query — that's only for the native driver! For your task, organize your models and controllers into src/models and src/controllers."
+      }
+    ]
   },
   {
     "id": "lms-class-23",
     "number": 23,
     "title": "Class 2-Nov-2026 | Validation & Soft-Delete Schema Fields",
     "moduleRef": "Class 2-Nov-2026",
-    "narration": "नमस्ते दोस्तों! Class 23 यानी 2 November 2026 में हमने production-grade Schema बनाना सीखा। Real projects में हम data को permanently delete नहीं करते, बल्कि deleted_at field को null रखते हैं — इसे Soft Delete कहते हैं! साथ में हमने order, status, created_at, और updated_at fields जोड़े। फिर हमने regex match से name और email validate किए और एक custom async duplicate validator लिखा जो सिर्फ deleted_at: null वाले active records check करता है, ताकि पुराना delete किया हुआ नाम दोबारा add हो सके!",
+    "narration": "नमस्ते दोस्तों! Class 23 यानी 2 November 2026 में हम production-grade Schema fields, regex validation, और soft-delete-safe duplicate checks सीखेंगे।",
     "codeSnippet": "name: {\n  type: String,\n  required: [true, \"Name is required\"],\n  match: [/^[a-zA-Z ]{2,15}$/, \"Invalid name\"],\n  validate: {\n    validator: async function (v) {\n      return !(await this.constructor.findOne({ name: v, deleted_at: null }));\n    },\n    message: \"Name already exists\"\n  }\n},\ndeleted_at: { type: Date, default: null }",
     "expectedOutput": "Rejects invalid/duplicate active names while allowing soft-deleted names to be reused",
     "keyTakeaways": [
@@ -365,14 +631,52 @@
       "Write custom async validators checking deleted_at: null for soft-delete-safe uniqueness."
     ],
     "commonMistake": "Blocking duplicates across all documents without checking deleted_at: null.",
-    "task": "Add soft-delete fields, regex validations, and custom duplicate checks to your Mongoose schemas."
+    "task": "Add soft-delete fields, regex validations, and custom duplicate checks to your Mongoose schemas.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Soft Delete & Duplicate Check (Recycle Bin Analogy)",
+        "explanation": "Suppose you delete a category named \"Cotton\" (moving it to Recycle Bin: deleted_at = today).\n\nLater, if you want to create \"Cotton\" again, should the system block you? NO — because the old one is in the Recycle Bin!\n\nThat's why our custom duplicate validator checks ONLY active records where deleted_at: null.",
+        "code": "// Active record:       { name: \"Cotton\", deleted_at: null }\n// Soft-deleted record: { name: \"Cotton\", deleted_at: 2026-11-02 }\n// Query active only:   findOne({ name: v, deleted_at: null })",
+        "output": "Allows recreating a name if the old one was soft-deleted!",
+        "narration": "नमस्ते दोस्तों! मान लीजिए आपने 'Cotton' नाम की category delete करके Recycle Bin में डाल दी। अगर कल को आप फिर से 'Cotton' बनाना चाहें, तो system को रोकना नहीं चाहिए! इसलिए हम custom validator में deleted_at: null वाले सिर्फ active records ही check करते हैं।",
+        "narrationEnglish": "Hello! Suppose you soft-delete a category named 'Cotton'. Later, if you want to create 'Cotton' again, the system shouldn't block you! That's why our custom duplicate validator checks only active documents where deleted_at is null."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Audit Fields, Regex Match & Custom Async Validator",
+        "explanation": "1. Standard 5 fields: order, status, created_at, updated_at, deleted_at: null.\n2. match: [/^[a-zA-Z ]{2,15}$/, 'Invalid name'] blocks numbers/symbols in names.\n3. Custom async validator queries this.constructor.findOne({ name: v, deleted_at: null }).",
+        "code": "const schema = new mongoose.Schema({\n  name: {\n    type: String,\n    required: [true, \"Name is required\"],\n    match: [/^[a-zA-Z ]{2,15}$/, \"Only 2-15 letters allowed\"],\n    validate: {\n      validator: async function (v) {\n        const dup = await this.constructor.findOne({ name: v, deleted_at: null });\n        return !dup;\n      },\n      message: \"Name already exists\",\n    },\n  },\n  order: { type: Number, default: 0 },\n  status: { type: Boolean, default: 1 },\n  created_at: { type: Date, default: Date.now },\n  updated_at: { type: Date, default: Date.now },\n  deleted_at: { type: Date, default: null },\n});",
+        "output": "Validates format + active uniqueness + adds audit timestamps",
+        "narration": "अब पूरा Schema देखिए। हमने order, status, created_at, updated_at, और deleted_at: null जोड़ा। फिर match regex से check किया कि नाम में 2 से 15 अक्षर ही हों, और custom validator से active duplicate रोका!",
+        "narrationEnglish": "Look at the full Schema: we include the 5 standard audit and soft-delete fields, enforce letter-only names with a regex match rule, and run an async custom validator that only rejects duplicates among active records."
+      },
+      {
+        "badge": "SEO Slug Design",
+        "title": "Handling Duplicate Slugs with -1, -2",
+        "explanation": "URLs need unique slugs (like /category/cotton). If \"cotton\" already exists, a while-loop automatically tries \"cotton-1\", \"cotton-2\" until it finds an unused slug!",
+        "code": "// Base slug: \"cotton\" -> exists -> \"cotton-1\" -> free!",
+        "output": "Unique SEO-friendly URL slug",
+        "narration": "URL slugs को unique रखने के लिए अगर 'cotton' पहले से मौजूद है, तो while loop उसे 'cotton-1', 'cotton-2' बना देता है।",
+        "narrationEnglish": "To keep URLs unique, if 'cotton' is already taken, a while-loop appends -1, -2 until it finds a free slug."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nChecking findOne({ name: v }) WITHOUT deleted_at: null — deleted items block new ones forever!\n\nPractice Task:\nAdd the 5 standard fields, regex match rules, and custom async duplicate check to your Mongoose schemas.",
+        "code": "// Always include deleted_at: null in duplicate checks!",
+        "output": "Task: Upgrade schemas with soft-delete & validations",
+        "narration": "Duplicate check में हमेशा deleted_at: null ज़रूर लगाइए! आज का task: अपने schemas में 5 standard fields, regex, और custom validator जोड़िए।",
+        "narrationEnglish": "Always include deleted_at: null in duplicate checks! For your task, add the 5 standard fields, regex match rules, and custom async duplicate validation to your schemas."
+      }
+    ]
   },
   {
     "id": "lms-class-24",
     "number": 24,
     "title": "Class 3-Nov-2026 | Unique Slugs, Error Formatting & Sorting",
     "moduleRef": "Class 3-Nov-2026",
-    "narration": "हेलो चैंपियंस! Class 24 यानी 3 November 2026 में हमने तीन सुपर उपयोगी techniques सीखीं। पहली: slugify और while loop से generateUniqueSlug helper बनाया जो wooden, wooden-1, wooden-2 जैसे unique SEO slugs तैयार करता है। दूसरी: soft delete वाले schema में कभी भी index: true या unique: true मत लगाना, वरना delete किया हुआ record भी नया record बनने से रोक देगा! तीसरी: error.errors पर for-in loop चलाकर clean error object बनाया, और Admin vs Website के लिए अलग view APIs बनाकर req.body?.sorting से dynamic sorting जोड़ दी!",
+    "narration": "हेलो चैंपियंस! Class 24 यानी 3 November 2026 में हम unique slug helper, clean error formatting, और Admin vs Website view APIs सीखेंगे।",
     "codeSnippet": "async function generateUniqueSlug(model, baseSlug) {\n  let slug = baseSlug, count = 0;\n  while (await model.findOne({ slug, deleted_at: null })) {\n    count++;\n    slug = `${baseSlug}-${count}`;\n  }\n  return slug;\n}",
     "expectedOutput": "Generates 'wooden', then 'wooden-1', 'wooden-2' if active slug exists",
     "keyTakeaways": [
@@ -381,14 +685,43 @@
       "Support dynamic sorting options via req.body?.sorting."
     ],
     "commonMistake": "Setting unique: true on a field when using soft deletes, blocking reuse of deleted names.",
-    "task": "Build separate Admin and Website view APIs with unique slug generation and dynamic sorting."
+    "task": "Build separate Admin and Website view APIs with unique slug generation and dynamic sorting.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Unique Slugs & Why index:true Breaks Soft Delete",
+        "explanation": "Think of a slug like a website username: /product/wooden-chair.\n\nIf two products share the name \"Wooden Chair\", the second gets \"wooden-chair-1\".\n\nImportant: NEVER put Mongoose unique: true on a soft-delete schema! If an old \"wooden\" is in the Recycle Bin (deleted_at != null), unique: true still blocks creating a new \"wooden\"!",
+        "code": "const slugify = require(\"slugify\");\nasync function generateUniqueSlug(model, text) {\n  const base = slugify(text, { lower: true, strict: true, trim: true });\n  let slug = base, count = 0;\n  while (await model.findOne({ slug, deleted_at: null })) {\n    count++;\n    slug = `${base}-${count}`;\n  }\n  return slug;\n}",
+        "output": "\"Wooden\" -> \"wooden\" (next one -> \"wooden-1\")",
+        "narration": "नमस्ते दोस्तों! Slug बिल्कुल website के username जैसा होता है — अगर 'wooden' पहले से मौजूद है, तो while loop नया slug 'wooden-1' बना देता है। और याद रखिए: soft delete वाले schema में कभी unique: true मत लगाइए, वरना delete किया हुआ record भी नया record बनने से रोक देगा!",
+        "narrationEnglish": "Hello! A slug works like a unique URL username. If 'wooden' already exists, our while-loop automatically tries 'wooden-1', 'wooden-2'. And never set unique: true on a schema that uses soft deletes, because soft-deleted rows would still block new records!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Clean Error Formatting & Admin vs Website Views",
+        "explanation": "1. Loop over error.errors with for..in to send clean { field: message } errors to React.\n2. Admin View: .select('name slug status order'), filter { deleted_at: null }, sort { _id: 'desc' }.\n3. Website View: .select('name slug'), filter { deleted_at: null, status: true }, sort { order: 'asc', _id: 'desc' }.",
+        "code": "// Clean validation error object\nconst errorMessages = {};\nfor (let field in error.errors) {\n  errorMessages[field] = error.errors[field].message;\n}\n\n// Dynamic sorting switch\nlet sort = { _id: \"desc\" };\nif (req.body?.sorting == 1) sort = { name: \"asc\" };\nif (req.body?.sorting == 2) sort = { name: \"desc\" };",
+        "output": "{ name: 'Name is required' }",
+        "narration": "जब Mongoose validation fail होती है, तो error.errors में बहुत सारा extra data होता है। for-in loop से हम सिर्फ { field: message } निकालकर frontend को भेजते हैं। साथ ही req.body?.sorting से 1, 2, 3, 4 के हिसाब से dynamic sorting भी जोड़ देते हैं!",
+        "narrationEnglish": "When Mongoose validation fails, a for-in loop extracts a clean { field: message } object for your frontend. We also separate Admin views (newest first) from Website views (status: true, sorted by order), and switch sort rules dynamically via req.body?.sorting."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nAdding unique: true on schema fields when soft delete is enabled.\n\nPractice Task:\nBuild separate Admin and Website view APIs with unique slug generation and dynamic sorting.",
+        "code": "// Check active duplicates in custom validator, NOT unique: true!",
+        "output": "Task: Build Admin + Website view APIs with unique slugs",
+        "narration": "Soft delete के साथ कभी unique: true मत लगाइए! आज का task: Admin और Website के लिए अलग view APIs और unique slug helper बनाइए।",
+        "narrationEnglish": "Never combine unique: true with soft deletes! For your task, build separate Admin and Website view APIs with unique slug generation."
+      }
+    ]
   },
   {
     "id": "lms-class-25",
     "number": 25,
     "title": "Class 4-Nov-2026 | Pagination Metadata & Query Operators",
     "moduleRef": "Class 4-Nov-2026",
-    "narration": "स्वागत है Class 25 यानी 4 November 2026 में! आज हमने pagination को complete किया। Frontend को सिर्फ data नहीं, totalPages और totalRecords भी चाहिए होते हैं, इसलिए हमने .countDocuments() और Math.ceil(totalRecords / limit) से _paginate object भेजा। याद रखना, Math.round मत लगाना वरना 1.33 pages को वह 1 बना देगा! इसके बाद हमने MongoDB के comparison operators — dollar gt, gte, lt, lte — और logical operators dollar and और dollar or को live test किया!",
+    "narration": "स्वागत है Class 25 यानी 4 November 2026 में! आज हम _paginate metadata, .countDocuments(), और $gte / $or query operators सीखेंगे।",
     "codeSnippet": "const totalRecords = await MaterialModel.find(condition).countDocuments();\nconst totalPages = Math.ceil(totalRecords / limit);\nconst data = await MaterialModel.find(condition)\n  .select(\"name slug status order\")\n  .sort(sorting).limit(limit).skip(skip);",
     "expectedOutput": "_paginate: { currentPage: 1, totalPages: 3, totalRecords: 34 }",
     "keyTakeaways": [
@@ -397,14 +730,43 @@
       "Combine $gt/$gte/$lt/$lte with $or for flexible filtering."
     ],
     "commonMistake": "Using Math.round() instead of Math.ceil() for totalPages, dropping the last partial page.",
-    "task": "Add _paginate metadata with .countDocuments() and test $gte and $or filters in Postman."
+    "task": "Add _paginate metadata with .countDocuments() and test $gte and $or filters in Postman.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why Math.ceil & .countDocuments()? (Bus Seats Analogy)",
+        "explanation": "Suppose 20 students need buses, and each bus holds 15 students.\n\n20 / 15 = 1.33 buses. If you used Math.round(1.33), it would say 1 bus — leaving 5 students stranded!\n\nMath.ceil(1.33) rounds UP to 2 buses! And .countDocuments() counts rows directly in MongoDB without loading all documents into RAM.",
+        "code": "const totalRecords = await MaterialModel.find(condition).countDocuments();\nconst totalPages = Math.ceil(totalRecords / limit);",
+        "output": "20 records / 15 per page -> totalPages = 2",
+        "narration": "नमस्ते दोस्तों! सोचिए 20 बच्चों को ले जाने के लिए 15-सीट वाली बस चाहिए। 20 को 15 से divide करने पर 1.33 आता है — अगर आप Math.round लगाएंगे तो वह 1 बस बताएगा और 5 बच्चे छूट जाएंगे! इसलिए हमेशा Math.ceil लगाइए ताकि आखिरी page कभी न छूटे!",
+        "narrationEnglish": "Hello! Suppose 20 students need buses that hold 15 each: 20 divided by 15 is 1.33. Math.round would give 1 bus, stranding 5 students! Always use Math.ceil so the last partial page is never dropped, and use dot countDocuments() for fast counting."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Pagination Metadata + Comparison & Logical Operators",
+        "explanation": "1. Return _paginate: { currentPage, totalPages, totalRecords } for React pagination.\n2. Comparison operators: $gt, $gte, $lt, $lte.\n3. Logical $or matches if ANY condition inside the array is true!",
+        "code": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst filter = { $or: [{ order: { $gte: 6 } }, { status: 0 }] };\nconst totalRecords = await MaterialModel.find(filter).countDocuments();\nconst data = await MaterialModel.find(filter).limit(limit).skip(skip);\n\nreturn res.send({\n  _status: true,\n  _data: data,\n  _paginate: { currentPage: page, totalPages: Math.ceil(totalRecords / limit), totalRecords },\n});",
+        "output": "_paginate: { currentPage: 1, totalPages: 2, totalRecords: 20 }",
+        "narration": "यहाँ पूरा code देखिए। हमने countDocuments() से कुल records गिने, Math.ceil से totalPages निकाला, और $gte व $or operators लगाकर Postman में filter test किया!",
+        "narrationEnglish": "Look at the full code: we count matching documents with countDocuments(), calculate totalPages using Math.ceil, and combine comparison operators like dollar-gte with dollar-or for flexible queries."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nUsing Math.round() for totalPages or loading all rows just to read .length.\n\nPractice Task:\nAdd _paginate metadata with .countDocuments() and test $gte and $or filters in Postman.",
+        "code": "// Always: Math.ceil(totalRecords / limit)",
+        "output": "Task: Add _paginate & test $gte / $or in Postman",
+        "narration": "हमेशा Math.ceil और countDocuments() ही इस्तेमाल करें! आज का task: अपनी view API में _paginate object जोड़िए।",
+        "narrationEnglish": "Always use Math.ceil and countDocuments()! For your task, add _paginate metadata to your view API and test $gte and $or filters."
+      }
+    ]
   },
   {
     "id": "lms-class-26",
     "number": 26,
     "title": "Class 5-Nov-2026 | Dynamic $and + $or Query Builder",
     "moduleRef": "Class 5-Nov-2026",
-    "narration": "नमस्ते दोस्तों! Class 26 यानी 5 November 2026 में हमने एक बहुत बड़ी query trap solve की। अगर आप deleted_at: null को सीधे $or के साथ रख दें, तो delete किए हुए records भी result में आ सकते हैं! इसका सही इलाज है: दो arrays बनाओ — andCondition जिसमें हमेशा deleted_at: null रहेगा, और orCondition जिसमें optional filters push होंगे। फिर length check करके condition.$and और condition.$or attach कर दो। यही clean pattern आप Category, Brand, Product, और Slider जैसे सभी modules में reuse कर सकते हैं!",
+    "narration": "नमस्ते दोस्तों! Class 26 यानी 5 November 2026 में हम सीखेंगे कि $and और $or को एक साथ सुरक्षित तरीके से कैसे जोड़ते हैं।",
     "codeSnippet": "const andCondition = [{ deleted_at: null }];\nconst orCondition = [];\nconst condition = {};\nif (req.body?.order) andCondition.push({ order: req.body.order });\nif (req.body?.status !== undefined) orCondition.push({ status: req.body.status });\nif (andCondition.length > 0) condition.$and = andCondition;\nif (orCondition.length > 0) condition.$or = orCondition;",
     "expectedOutput": "Safely combines mandatory deleted_at: null with optional $or filters",
     "keyTakeaways": [
@@ -413,14 +775,43 @@
       "Reuse one standardized CRUD + filter flow across catalog modules."
     ],
     "commonMistake": "Overwriting condition = { $and: ... } with condition = { $or: ... } instead of assigning both keys.",
-    "task": "Refactor your view API filter builder to use andCondition and orCondition arrays."
+    "task": "Refactor your view API filter builder to use andCondition and orCondition arrays.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why Wrap $or Inside $and? (VIP Gate Analogy)",
+        "explanation": "Imagine a club gate:\n• Mandatory rule ($and): Must have a valid ticket (deleted_at: null).\n• Optional preference ($or): Likes Coffee OR Tea.\n\nIf you put 'valid ticket' inside $or, anyone who likes Tea gets in WITHOUT a ticket! Keeping deleted_at: null in $and guarantees soft-deleted items NEVER leak out.",
+        "code": "// andCondition = mandatory rules (ALWAYS true)\n// orCondition  = optional filters (ANY can be true)\nconst andCondition = [{ deleted_at: null }];\nconst orCondition = [];",
+        "output": "Soft-deleted rows never leak even when $or is active",
+        "narration": "नमस्ते दोस्तों! अगर आपने deleted_at: null को $or के अंदर डाल दिया, तो दूसरी शर्त पूरी होते ही delete किया हुआ record भी बाहर आ जाएगा! इसलिए mandatory शर्तें हमेशा $and array में और optional शर्तें $or array में रखिए।",
+        "narrationEnglish": "Hello! If you put deleted_at: null inside $or, any matching $or filter will leak soft-deleted records! Keep mandatory rules inside $and and optional filters inside $or."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Dynamic $and + $or Builder Pattern",
+        "explanation": "1. Push filters into andCondition and orCondition using .push({ ... }).\n2. Attach condition.$and and condition.$or ONLY when their array length > 0 (never overwrite condition!).\n3. Reuse this exact pattern across Category, Brand, Product, and Slider!",
+        "code": "const andCondition = [{ deleted_at: null }];\nconst orCondition = [];\nconst condition = {};\n\nif (req.body?.order) andCondition.push({ order: Number(req.body.order) });\nif (req.body?.status !== undefined) orCondition.push({ status: req.body.status });\n\nif (andCondition.length > 0) condition.$and = andCondition;\nif (orCondition.length > 0) condition.$or = orCondition;\n\nconst records = await MaterialModel.find(condition);",
+        "output": "Clean combined MongoDB query",
+        "narration": "इस code में हमने दोनों arrays में .push() से filters जोड़े और length check करके condition.$and व condition.$or पर लगा दिया। यही pattern आप लगभग हर e-commerce module में reuse कर सकते हैं!",
+        "narrationEnglish": "Here we push dynamic filters into andCondition and orCondition, then attach condition.$and and condition.$or only when non-empty. You can reuse this exact builder across all catalog modules!"
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nWriting condition = { $and: ... } and then condition = { $or: ... }, which wipes out $and!\n\nPractice Task:\nRefactor your view API filter builder to use andCondition and orCondition arrays.",
+        "code": "// RIGHT: condition.$and = andCondition; condition.$or = orCondition;",
+        "output": "Task: Refactor view filters with andCondition + orCondition",
+        "narration": "condition को दोबारा assign करके $and को overwrite मत कीजिए! आज का task: अपनी view API में andCondition और orCondition arrays लगाइए।",
+        "narrationEnglish": "Never overwrite condition and erase $and! For your task, refactor your view API filter builder to use andCondition and orCondition arrays."
+      }
+    ]
   },
   {
     "id": "lms-class-27",
     "number": 27,
     "title": "Class 6-Nov-2026 | Regex Search & Full MVC Structure",
     "moduleRef": "Class 6-Nov-2026",
-    "narration": "हेलो दोस्तों! Class 27 यानी 6 November 2026 में हमने search box और Git + MVC architecture पर काम किया। Partial और case-insensitive search के लिए हमने लगाया new RegExp(req.body.name, 'i')। फिर हमने समझा कि edit mode में अगर कोई पुरानी category inactive हो गई हो, तो dropdown में active items OR वह selected ID कैसे दिखाते हैं। और आखिर में हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ 6 standard APIs: create, view, details, update, change-status, और delete!",
+    "narration": "हेलो दोस्तों! Class 27 यानी 6 November 2026 में हम case-insensitive Regex search और पूरा e-commerce MVC folder structure सीखेंगे।",
     "codeSnippet": "if (req.body?.name) {\n  andCondition.push({ name: new RegExp(req.body.name, \"i\") });\n}\nconst rows = await MaterialModel.find({ deleted_at: null }, \"name slug status\");",
     "expectedOutput": "Case-insensitive partial search across matching records",
     "keyTakeaways": [
@@ -429,14 +820,43 @@
       "Standardize 6 APIs per module: create, view, details, update, change-status, delete."
     ],
     "commonMistake": "Using exact string equality for search bars instead of case-insensitive RegExp.",
-    "task": "Set up the full src/ MVC folder structure with 6 standard APIs per module."
+    "task": "Set up the full src/ MVC folder structure with 6 standard APIs per module.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Smart Search with RegExp ('i' Flag)",
+        "explanation": "If a user types \"cot\" in a search bar, exact match { name: \"cot\" } finds NOTHING for \"Cotton\"!\n\nnew RegExp(req.body.name, \"i\") searches for \"cot\" anywhere inside the name, ignoring uppercase/lowercase ('i' = case-insensitive)!",
+        "code": "// Exact match: \"cot\" === \"Cotton\" -> false\n// Regex 'i':   new RegExp(\"cot\", \"i\") -> matches \"Cotton\"!",
+        "output": "Finds 'Cotton', 'Organic Cotton', 'COTTON BLEND'",
+        "narration": "नमस्ते दोस्तों! Search bar में कोई पूरा नाम नहीं लिखता — अगर user 'cot' लिखे, तो 'Cotton' भी दिखना चाहिए! इसके लिए new RegExp(req.body.name, 'i') लगाते हैं, जहाँ 'i' का मतलब है case-insensitive।",
+        "narrationEnglish": "Hello! Users rarely type exact full names in a search box. Using new RegExp(req.body.name, 'i') matches partial words anywhere in the string and ignores uppercase/lowercase differences."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Edit-Mode Dropdowns & 6-API MVC Architecture",
+        "explanation": "1. Every module gets 6 standard APIs: create, view, details, update, change-status, delete.\n2. Organize src/ into controllers, routes, and middleware (each split into admin, website, application), plus models/ and config/.\n3. Use Git commands: git status, git add ., git commit, git pull, git push.",
+        "code": "if (req.body?.name) {\n  andCondition.push({ name: new RegExp(req.body.name, \"i\") });\n}\nconst rows = await MaterialModel.find(\n  { $and: andCondition },\n  \"name slug status order\"\n);",
+        "output": "Clean search + full MVC folder architecture",
+        "narration": "आज हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ हर module में 6 standard APIs: create, view, details, update, change-status, और delete!",
+        "narrationEnglish": "We also designed the full e-commerce src/ architecture, splitting controllers, routes, and middleware into admin, website, and application folders with 6 standard APIs per module."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nUsing exact equality condition.name = req.body.name for search inputs.\n\nPractice Task:\nSet up the full src/ MVC folder structure with the 6 standard module APIs.",
+        "code": "// Use new RegExp(req.body.name, 'i') for search inputs!",
+        "output": "Task: Build src/ MVC folder structure + 6 APIs",
+        "narration": "Search के लिए exact string की जगह RegExp लगाइए! आज का task: पूरा src/ MVC folder structure तैयार कीजिए।",
+        "narrationEnglish": "Use RegExp instead of exact string matching for search inputs! For your task, set up the full src/ MVC folder structure."
+      }
+    ]
   },
   {
     "id": "lms-class-28",
     "number": 28,
     "title": "Class 10-Nov-2026 | E-Commerce API Setup & 6 Admin Routes",
     "moduleRef": "Class 10-Nov-2026",
-    "narration": "स्वागत है Class 28 यानी 10 November 2026 में! आज हमने अपना असली e-commerce project workspace — admin, api, और website folders — तैयार किया। api folder में हमने express, cors, mongoose, slugify, और dotenv install किए, .env में PORT और DATABASE_NAME रखा, और material.routes.js में 6 routes mount किए। ध्यान दीजिए: details और update में /:id URL में आता है, लेकिन change-status और delete में /:id नहीं रखते ताकि एक click में single या bulk array IDs एक साथ handle हो सकें!",
+    "narration": "स्वागत है Class 28 यानी 10 November 2026 में! आज हम e-commerce api workspace, .env config, और 6 modular Admin routes बनाना सीखेंगे।",
     "codeSnippet": "router.post(\"/create\", controller.create);\nrouter.post(\"/view\", controller.view);\nrouter.post(\"/details/:id\", controller.details);\nrouter.put(\"/update/:id\", controller.update);\nrouter.post(\"/change-status\", controller.changeStatus);\nrouter.post(\"/delete\", controller.destroy);",
     "expectedOutput": "Mounted at /api/admin-panel/materials with all 6 endpoints ready",
     "keyTakeaways": [
@@ -445,14 +865,43 @@
       "Mount modular routers cleanly with app.use('/api/admin-panel/materials', router)."
     ],
     "commonMistake": "Hardcoding /:id on bulk delete/change-status routes, preventing multi-row selection.",
-    "task": "Initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes."
+    "task": "Initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why /:id on Update, But NOT on Delete/Status?",
+        "explanation": "• Edit/Details happens on ONE item at a time -> /details/:id and /update/:id.\n• Delete & Change-Status can happen on 1 OR 20 checked boxes at once -> keep /delete and /change-status WITHOUT /:id and pass an array of IDs in req.body!",
+        "code": "// Single item:  PUT  /update/:id\n// Bulk-capable: POST /delete         (body: { id: ['id1', 'id2'] })\n// Bulk-capable: POST /change-status  (body: { id: ['id1', 'id2'] })",
+        "output": "Supports both single and multi-select checkboxes!",
+        "narration": "नमस्ते दोस्तों! Edit एक बार में एक ही record का होता है, इसलिए /update/:id रखते हैं। लेकिन delete या status change कई checkboxes चुनकर एक साथ भी हो सकता है, इसलिए /delete और /change-status में /:id नहीं रखते!",
+        "narrationEnglish": "Hello! You only edit one record at a time, so details and update take /:id in the URL. But delete and change-status often act on multiple checked rows at once — so omit /:id and accept an ID array in req.body!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": ".env Config, Database Connection & Router Mounting",
+        "explanation": "1. npm i express body-parser cors mongodb mongoose slugify dotenv.\n2. Store PORT=8000, CONNECTION_URL, and DATABASE_NAME in .env.\n3. Mount all 6 routes cleanly under /api/admin-panel/materials.",
+        "code": "const express = require(\"express\");\nconst router = express.Router();\nconst controller = require(\"../../controllers/admin/material.controller\");\n\nrouter.post(\"/create\", controller.create);\nrouter.post(\"/view\", controller.view);\nrouter.post(\"/details/:id\", controller.details);\nrouter.put(\"/update/:id\", controller.update);\nrouter.post(\"/change-status\", controller.changeStatus);\nrouter.post(\"/delete\", controller.destroy);\n\nmodule.exports = (app) => app.use(\"/api/admin-panel/materials\", router);",
+        "output": "All 6 Admin Material endpoints mounted cleanly",
+        "narration": "यहाँ material.routes.js में हमने सभी 6 routes mount किए और .env में PORT और DATABASE_NAME रखा ताकि settings एक जगह रहें।",
+        "narrationEnglish": "In material.routes.js, we define all 6 admin routes and mount them cleanly under /api/admin-panel/materials, while keeping PORT and DATABASE_NAME in .env."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nAdding /:id to /delete or /change-status, blocking multi-row bulk actions.\n\nPractice Task:\nInitialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.",
+        "code": "// Keep bulk routes /:id-free and read req.body.id!",
+        "output": "Task: Set up api/ workspace + 6 stubbed admin routes",
+        "narration": "Bulk routes पर /:id मत लगाइए! आज का task: अपना api/ workspace और 6 admin routes तैयार कीजिए।",
+        "narrationEnglish": "Keep bulk routes free of /:id! For your task, initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes."
+      }
+    ]
   },
   {
     "id": "lms-class-29",
     "number": 29,
     "title": "Class 11-Nov-2026 | Material Create/View & Common Helpers",
     "moduleRef": "Class 11-Nov-2026",
-    "narration": "नमस्ते दोस्तों! Class 29 यानी 11 November 2026 में हमने एक classic dotenv bug पकड़ा: require('dotenv').config() हमेशा database.js require करने से पहले call होना चाहिए! फिर हमने generate_unique_slug को src/config/common_functions.js में निकाला ताकि हर module उसे reuse कर सके, और Material के create और view APIs को countDocuments(), pagination, RegExp search, और dynamic $and/$or filters के साथ पूरा करके GitHub पर push किया!",
+    "narration": "नमस्ते दोस्तों! Class 29 यानी 11 November 2026 में हम dotenv load order bug, common_functions.js, और Material Create/View APIs सीखेंगे।",
     "codeSnippet": "require(\"dotenv\").config();\nconst connectDB = require(\"./src/config/database\");\nconst { generate_unique_slug } = require(\"./src/config/common_functions\");",
     "expectedOutput": "Environment variables loaded before DB connection; reusable slug helper active",
     "keyTakeaways": [
@@ -461,14 +910,43 @@
       "Combine countDocuments, pagination, and RegExp search in view APIs."
     ],
     "commonMistake": "Requiring database.js before dotenv.config(), leaving process.env values undefined.",
-    "task": "Build a fresh setup with Create and View APIs for color, why_choose_us, and country modules."
+    "task": "Build a fresh setup with Create and View APIs for color, why_choose_us, and country modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why dotenv.config() Must Be Line 1!",
+        "explanation": "If you require database.js BEFORE calling require('dotenv').config(), database.js tries to read process.env.CONNECTION_URL while it is still undefined — like trying to read a locked diary before unlocking it!",
+        "code": "// Line 1 MUST load .env first!\nrequire(\"dotenv\").config();\nconst connectDB = require(\"./src/config/database\");",
+        "output": "process.env.CONNECTION_URL loaded before DB connects!",
+        "narration": "नमस्ते दोस्तों! एक बहुत common bug: अगर आपने dotenv.config() से पहले database.js require कर लिया, तो process.env खाली मिलेगा! इसलिए require('dotenv').config() हमेशा server.js की पहली line होनी चाहिए।",
+        "narrationEnglish": "Hello! A classic bug: requiring database.js BEFORE calling dotenv.config() leaves process.env undefined! Always put require('dotenv').config() on line 1 of server.js."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Shared common_functions.js + Create & View APIs",
+        "explanation": "1. Put generate_unique_slug(model, text) inside src/config/common_functions.js so every module can reuse it.\n2. Material Create saves data + unique slug in try/catch.\n3. Material View combines .find(filter), .select(), .sort(), .limit(), .skip(), .countDocuments(), and RegExp search!",
+        "code": "// src/config/common_functions.js\nconst slugify = require(\"slugify\");\nasync function generate_unique_slug(model, text) {\n  const base = slugify(text, { lower: true, strict: true });\n  let slug = base, count = 0;\n  while (await model.findOne({ slug, deleted_at: null })) {\n    count++;\n    slug = `${base}-${count}`;\n  }\n  return slug;\n}\nmodule.exports = { generate_unique_slug };",
+        "output": "Reusable slug helper shared across all modules",
+        "narration": "फिर हमने generate_unique_slug को common_functions.js में निकाला ताकि Material, Category, Brand सब इसे reuse कर सकें, और Material Create + View APIs पूरी कीं!",
+        "narrationEnglish": "Next we extracted generate_unique_slug into src/config/common_functions.js so every module can share it, and wired up the Material Create and View APIs."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nPutting require('dotenv').config() below database imports.\n\nPractice Task:\nBuild a fresh setup from scratch with Create and View APIs for color, why_choose_us, and country.",
+        "code": "// Line 1: require('dotenv').config();",
+        "output": "Task: Build Create & View APIs for 3 new modules",
+        "narration": "dotenv.config() को हमेशा सबसे ऊपर रखिए! आज का task: color, why_choose_us, और country के लिए Create और View APIs बनाइए।",
+        "narrationEnglish": "Keep dotenv.config() at the very top! For your task, build Create and View APIs for color, why_choose_us, and country."
+      }
+    ]
   },
   {
     "id": "lms-class-30",
     "number": 30,
     "title": "Class 13-Nov-2026 | Bulk Soft-Delete & Pipeline Status Toggle",
     "moduleRef": "Class 13-Nov-2026",
-    "narration": "हेलो चैंपियंस! Class 30 यानी 13 November 2026 में हमने चारों बची हुई APIs पूरी कीं: details, update, destroy, और changeStatus! Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे। Destroy में updateMany से bulk soft-delete किया। और सबसे शानदार trick: बिना किसी loop के एक ही query में multiple rows का status toggle करने के लिए हमने updateMany में aggregation pipeline dollar not status और updatePipeline: true का इस्तेमाल किया!",
+    "narration": "हेलो चैंपियंस! Class 30 यानी 13 November 2026 में हम details, update, bulk soft-delete, और single-query pipeline changeStatus सीखेंगे।",
     "codeSnippet": "await materialModel.updateMany(\n  { _id: req.body.id },\n  [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n  { updatePipeline: true }\n);",
     "expectedOutput": "Toggles boolean status across single or multiple IDs in one MongoDB query",
     "keyTakeaways": [
@@ -477,14 +955,43 @@
       "Toggle status in bulk using updateMany + $not pipeline with { updatePipeline: true }."
     ],
     "commonMistake": "Passing an empty/undefined filter to updateMany, which accidentally updates every document in the collection.",
-    "task": "Implement all 6 APIs (create, view, details, update, changeStatus, destroy) across your modules."
+    "task": "Implement all 6 APIs (create, view, details, update, changeStatus, destroy) across your modules.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Toggle 20 Light Switches in 1 Click (Pipeline Analogy)",
+        "explanation": "Normally, flipping 20 active/inactive statuses would need a slow loop: fetch item 1 -> flip -> save -> repeat 20 times!\n\nMongoDB's aggregation pipeline update flips ALL selected items in ONE single database call using { $not: \"$status\" }!",
+        "code": "// One query flips true->false and false->true simultaneously!\nawait materialModel.updateMany(\n  { _id: req.body.id },\n  [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n  { updatePipeline: true }\n);",
+        "output": "20 statuses toggled in 1 DB round-trip!",
+        "narration": "नमस्ते दोस्तों! मान लीजिए 20 rows का status एक साथ पलटना है (true को false और false को true)। Loop चलाने की जगह updateMany में $not pipeline और updatePipeline: true लगाने से एक ही query में सारा काम हो जाता है!",
+        "narrationEnglish": "Hello! Instead of running a slow loop to flip 20 statuses one by one, MongoDB's aggregation pipeline inside updateMany flips every selected row's boolean status in a single database call!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Details (findOne), Update & Bulk Soft-Delete",
+        "explanation": "1. Details uses findOne({ _id: req.params.id, deleted_at: null }) so deleted items stay hidden.\n2. Update sets updated_at: Date.now() with $set.\n3. Destroy uses updateMany({ _id: req.body.id }, { $set: { deleted_at: Date.now() } }) for single or id[] arrays!",
+        "code": "// Details (hides soft-deleted)\nconst item = await materialModel.findOne({ _id: req.params.id, deleted_at: null });\n\n// Bulk Soft-Delete\nconst del = await materialModel.updateMany(\n  { _id: req.body.id },\n  { $set: { deleted_at: Date.now() } }\n);",
+        "output": "Single details + bulk soft-delete working cleanly",
+        "narration": "Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे, और destroy में updateMany से single या array IDs दोनों एक साथ soft-delete हो गए!",
+        "narrationEnglish": "In details we use findOne with deleted_at: null so deleted items stay hidden, and in destroy we use updateMany to soft-delete single IDs or id[] arrays."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nPassing an undefined req.body.id to updateMany — MongoDB can match and wipe EVERY row!\n\nPractice Task:\nImplement all 6 APIs (create, view, details, update, changeStatus, destroy) across your modules.",
+        "code": "// Always guard: if (!req.body?.id) return res.send({ _status: false });",
+        "output": "Task: Complete all 6 CRUD/status APIs per module",
+        "narration": "कभी भी बिना req.body.id check किए updateMany मत चलाइए! आज का task: सभी 6 APIs अपने modules में लगाइए।",
+        "narrationEnglish": "Always guard req.body.id before calling updateMany! For your task, complete all 6 APIs across your modules."
+      }
+    ]
   },
   {
     "id": "lms-class-31",
     "number": 31,
     "title": "Class 14-Nov-2026 | Image Uploads with Multer & diskStorage",
     "moduleRef": "Class 14-Nov-2026",
-    "narration": "स्वागत है Class 31 यानी 14 November 2026 में! आज हमने e-commerce admin panel में image upload जोड़ना सीखा! जब React से FormData आता है, तो normal express.json() काम नहीं करता — वहाँ आता है Multer! याद रखने वाली सबसे बड़ी rule: database में कभी भी पूरा URL या localhost मत save करो, सिर्फ filename save करो और base URL को .env में रखो ताकि server बदलने पर सिर्फ .env बदलना पड़े। और default multer extensions गायब कर देता है, इसलिए हमने multer.diskStorage के साथ crypto.randomBytes और path.extname से clean unique filenames बनाए!",
+    "narration": "स्वागत है Class 31 यानी 14 November 2026 में! आज हम Multer, diskStorage, crypto + path, और .env image URL best practices सीखेंगे।",
     "codeSnippet": "const storage = multer.diskStorage({\n  destination: (req, file, cb) => cb(null, \"uploads/why-choose-us\"),\n  filename: (req, file, cb) => cb(null, crypto.randomBytes(8).toString(\"hex\") + path.extname(file.originalname))\n});\nconst upload = multer({ storage });",
     "expectedOutput": "Saves e.g. 'a3f9c12b8e4d102a.png' on disk and stores only the filename in MongoDB",
     "keyTakeaways": [
@@ -493,15 +1000,44 @@
       "Use multer.diskStorage + crypto + path.extname() to preserve file extensions."
     ],
     "commonMistake": "Saving full http://localhost:8000/... URLs in MongoDB, which breaks on deployment.",
-    "task": "Build complete MVC modules with Multer image uploads for Category, Why Choose Us, Product, and Testimonial."
+    "task": "Build complete MVC modules with Multer image uploads for Category, Why Choose Us, Product, and Testimonial.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why Store Only the Filename in MongoDB?",
+        "explanation": "Suppose you save http://localhost:8000/uploads/shoe.png in 5,000 database records.\n\nWhen you deploy to https://myshop.com, ALL 5,000 image links break!\n\nInstead, store ONLY 'shoe.png' in MongoDB and keep the base URL in .env — changing domains takes 1 line in .env!",
+        "code": "// .env\nWHY_CHOOSE_US_IMAGE=http://localhost:8000/uploads/why-choose-us/\n\n// MongoDB stores ONLY: \"a3f9c12b.png\"\n// API returns: image_url + data.image",
+        "output": "Zero broken image links when deploying!",
+        "narration": "नमस्ते दोस्तों! अगर आपने MongoDB में पूरा localhost URL save कर दिया, तो site live होते ही सारी images टूट जाएंगी! इसलिए database में सिर्फ filename save कीजिए और base URL हमेशा .env में रखिए।",
+        "narrationEnglish": "Hello! If you store full http://localhost URLs inside MongoDB, every image breaks when you deploy! Store ONLY the filename in MongoDB and keep the base URL in .env."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Multer diskStorage + crypto + path.extname()",
+        "explanation": "1. Basic multer({ dest }) strips file extensions (.png/.jpg).\n2. diskStorage lets us generate a random hex name with crypto.randomBytes(8) and keep the original extension via path.extname(file.originalname)!\n3. Use upload.single('image') on routes; read req.file.filename in the controller.",
+        "code": "const multer = require(\"multer\");\nconst path = require(\"path\");\nconst crypto = require(\"crypto\");\n\nconst storage = multer.diskStorage({\n  destination: (req, file, cb) => cb(null, \"uploads/why-choose-us\"),\n  filename: (req, file, cb) => {\n    const name = crypto.randomBytes(8).toString(\"hex\");\n    cb(null, name + path.extname(file.originalname));\n  },\n});\n\nconst upload = multer({ storage });\n// Route: router.post(\"/create\", upload.single(\"image\"), controller.create);",
+        "output": "Saved file: '7c4e91a0b2f3d812.png'",
+        "narration": "Default multer file की extension गायब कर देता है, इसलिए हम diskStorage में crypto से unique नाम और path.extname से .jpg या .png extension जोड़ते हैं!",
+        "narrationEnglish": "Default multer strips file extensions, so we use diskStorage with crypto.randomBytes for unique names and path.extname to preserve .jpg or .png extensions!"
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Practice Task",
+        "explanation": "Common Mistake:\nSaving full URLs in MongoDB or forgetting to create the destination folder first.\n\nPractice Task:\nBuild complete MVC modules with Multer image uploads for Category, Why Choose Us, Product, and Testimonial.",
+        "code": "// Make sure 'uploads/why-choose-us' folder exists before uploading!",
+        "output": "Task: Add Multer image upload to 4 e-commerce modules",
+        "narration": "Database में सिर्फ filename save कीजिए और uploads folder पहले से बना रखिए! आज का task: Category, Why Choose Us, Product, और Testimonial में image upload लगाइए।",
+        "narrationEnglish": "Store only filenames in MongoDB and ensure your upload folder exists! For your task, add Multer image uploads to Category, Why Choose Us, Product, and Testimonial."
+      }
+    ]
   },
   {
     "id": "lms-class-32",
     "number": 32,
     "title": "Class 7-Dec-2026 | Backend Revision, .env Safety & Bulk Destroy",
     "moduleRef": "Class 7-Dec-2026",
-    "narration": "नमस्ते दोस्तों! Class 32 यानी 7 December 2026 में हमने पूरे Backend MVC architecture का super-fast revision किया! सबसे पहले एक ज़रूरी Multer trap समझिए: Multer middleware controller से पहले चलता है, इसलिए अगर database में insert fail हो जाए, तो uploaded file folder में अनाथ पड़ी रह जाती है — जिसे fs.unlink से साफ करना चाहिए! इसके बाद हमने .env को GitHub से दूर रखने का rule समझा, slugify में strict: true लगाकर special characters हटाए, और updateMany में dollar in और deleted_at: Date.now() से single और bulk दोनों soft-delete एक साथ handle किए!",
-    "codeSnippet": "const cleanSlug = slugify(baseSlug, { lower: true, strict: true });\nawait MaterialModel.updateMany(\n  { _id: { $in: req.body.id } },\n  { $set: { deleted_at: Date.now() } }\n);",
+    "narration": "नमस्ते दोस्तों! Class 32 यानी 7 December 2026 में हम Backend MVC architecture, .env safety, uniqueSlug, और bulk soft-delete को बिल्कुल zero से समझेंगे।",
+    "codeSnippet": "const slugify = require(\"slugify\");\nasync function uniqueSlug(model, baseSlug) {\n  const clean = slugify(baseSlug, { lower: true, strict: true });\n  let slug = clean, count = 0;\n  while (await model.findOne({ slug })) {\n    count++;\n    slug = `${clean}-${count}`;\n  }\n  return slug;\n}\n\nawait MaterialModel.updateMany(\n  { _id: { $in: req.body.id } },\n  { $set: { deleted_at: Date.now() } }\n);",
     "expectedOutput": "Generates clean strict slug and soft-deletes all matching IDs in one query",
     "keyTakeaways": [
       "Clean up orphan Multer uploads with fs.unlink if the DB query fails.",
@@ -509,22 +1045,98 @@
       "Use updateMany({ _id: { $in: req.body.id } }) for single or bulk soft-deletes."
     ],
     "commonMistake": "Pushing .env with live database credentials to a public GitHub repository.",
-    "task": "Revise backend MVC folders/APIs and finish pending Admin Panel UI pages like Color."
+    "task": "Revise backend MVC folders/APIs and finish pending Admin Panel UI pages like Color.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why MVC + Soft Delete? (Restaurant & Recycle Bin Analogy)",
+        "explanation": "Think of MVC like a restaurant:\n• Route = Waiter taking the order\n• Controller = Chef deciding what to cook\n• Model = Pantry/Storekeeper fetching ingredients from MongoDB\n\nAnd Soft Delete (deleted_at) is like your computer's Recycle Bin: instead of burning a document forever, we just stamp deleted_at with today's time so we can recover it if needed!",
+        "code": "// Standard MVC Folder Map\n// server.js  -> entry point\n// src/routes/admin/material.routes.js\n// src/controllers/admin/material.controller.js\n// src/models/material.js  (has deleted_at: null)",
+        "output": "Clean separation: Routes -> Controllers -> Models",
+        "narration": "नमस्ते दोस्तों! चलिए आज के पूरे backend revision को एक simple example से समझते हैं। किसी भी restaurant में waiter सिर्फ order लेता है, chef उसे बनाता है, और storekeeper सामान लाता है। बिल्कुल वैसे ही Node.js में Route order लेता है, Controller logic चलाता है, और Model MongoDB से data लाता है! और Soft Delete आपके laptop के Recycle Bin जैसा है — data को हमेशा के लिए मिटाने की जगह हम बस deleted_at में time डाल देते हैं!",
+        "narrationEnglish": "Hello! Let's understand today's entire backend revision with a simple everyday example. In a restaurant, the waiter only takes the order, the chef cooks it, and the storekeeper fetches ingredients. In Node.js MVC, Routes take the request, Controllers run the logic, and Models talk to MongoDB! And Soft Delete works just like your computer's Recycle Bin: instead of erasing a record forever, we simply set deleted_at to the current timestamp."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Strict Unique Slug Helper + Bulk Soft-Delete",
+        "explanation": "1. slugify(text, { lower: true, strict: true }) turns \"Wood & Steel!\" into \"wood-steel\" (strict removes @, !, &).\n2. The while loop checks MongoDB: if \"wood-steel\" exists, it tries \"wood-steel-1\", \"wood-steel-2\".\n3. In destroy(), updateMany with { _id: { $in: req.body.id } } soft-deletes 1 or 50 selected rows in a single database call!",
+        "code": "const slugify = require(\"slugify\");\n\nasync function uniqueSlug(model, baseSlug) {\n  const clean = slugify(baseSlug, { lower: true, strict: true });\n  let slug = clean;\n  let count = 0;\n  while (await model.findOne({ slug })) {\n    count++;\n    slug = `${clean}-${count}`;\n  }\n  return slug;\n}\n\nexports.destroy = async (req, res) => {\n  const result = await MaterialModel.updateMany(\n    { _id: { $in: req.body.id } },\n    { $set: { deleted_at: Date.now() } }\n  );\n  return res.send({ _status: true, _data: result });\n};",
+        "output": "\"Wood & Steel!\" -> \"wood-steel\" (or \"wood-steel-1\")\nmodifiedCount: 3",
+        "narration": "अब पूरा code ध्यान से देखिए। पहले uniqueSlug function में slugify के साथ strict: true लगाने से सारे special characters जैसे @ या ! साफ हो जाते हैं। फिर while loop check करता है कि क्या यह slug पहले से मौजूद है — अगर हाँ, तो यह उसके आगे -1, -2 जोड़ देता है। और destroy API में updateMany के अंदर dollar in लगाने से आप एक या दस IDs एक ही बार में soft delete कर सकते हैं!",
+        "narrationEnglish": "Now let's read the complete code step by step. First, uniqueSlug uses slugify with strict set to true, which strips special symbols like at-signs or exclamation marks. Then the while loop checks if that slug already exists in MongoDB; if it does, it appends dash-1, dash-2 until it finds a free one. Finally, in destroy, updateMany with dollar-in lets you soft-delete one or many IDs in a single query!"
+      },
+      {
+        "badge": "Orphan File Cleanup",
+        "title": "Cleaning Up Multer Files When Validation Fails",
+        "explanation": "Multer middleware runs BEFORE your controller saves to MongoDB.\n\nIf a user uploads photo.png, Multer saves it to uploads/ right away. If MongoDB then rejects the form (for example, duplicate name), that photo sits in uploads/ unused forever!\n\nFix: call fs.unlink(req.file.path, ...) inside your catch block to delete the orphan file.",
+        "code": "const fs = require(\"fs\");\n\ntry {\n  const saved = await new MaterialModel(dataSave).save();\n  return res.send({ _status: true, _data: saved });\n} catch (err) {\n  if (req.file) {\n    fs.unlink(req.file.path, () => {}); // remove orphan upload\n  }\n  return res.send({ _status: false, _message: \"Validation failed\" });\n}",
+        "output": "Validation failed -> orphan file removed from uploads/",
+        "narration": "एक बहुत ज़रूरी बात: Multer हमेशा controller के database query से पहले चलता है। मान लीजिए user ने image upload की और बाद में नाम duplicate होने से database में save fail हो गया — तो वो image folder में बेकार पड़ी रहेगी! इसलिए catch block में if req.file check करके fs.unlink से उस file को delete कर देना चाहिए।",
+        "narrationEnglish": "Here is an important real-world detail: Multer runs before your controller's database query. If a user uploads an image and MongoDB rejects the insert due to a duplicate name, that uploaded file stays stranded in your uploads folder! Always check if req dot file exists inside your catch block and delete it with fs dot unlink."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake: .env on GitHub & Practice Task",
+        "explanation": "Common Mistake:\nPushing your .env file (with live MongoDB passwords or API keys) to a public GitHub repo!\nAlways add .env to .gitignore and share only a .env.example with dummy values.\n\nPractice Task:\nRevise your backend MVC folders/APIs and complete pending Admin Panel UI pages (like Color) before frontend integration.",
+        "code": "# .gitignore\nnode_modules/\n.env\n\n# .env.example (safe to push!)\nPORT=8000\nCONNECTION_URL=mongodb://127.0.0.1:27017\nDATABASE_NAME=ecommerce_demo",
+        "output": "Task: Add .env to .gitignore + finish Admin Color UI pages",
+        "narration": "आखिर में सबसे बड़ी security गलती: कभी भी अपनी .env file को GitHub पर push मत कीजिए, वरना आपके database का password सबको दिख जाएगा! हमेशा .env को .gitignore में डालिए। और आज का task: अपने सभी backend MVC folders revise कीजिए और Admin Panel के बाकी UI pages जैसे Color पूरा कीजिए!",
+        "narrationEnglish": "Finally, never make this security mistake: pushing your dot-env file with live database passwords to GitHub! Always list dot-env inside dot-gitignore and share only dummy keys in dot-env-dot-example. For your practice task, review your backend MVC folders and finish your pending Admin Panel UI pages like Color."
+      }
+    ]
   },
   {
     "id": "lms-class-33",
     "number": 33,
     "title": "Class 8-Dec-2026 | upload.none(), Image Guard & Color Module",
     "moduleRef": "Class 8-Dec-2026",
-    "narration": "स्वागत है Class 33 यानी 8 December 2026 में! आज हमने दो कमाल की production tricks के साथ पूरा Color module तैयार किया। पहली trick: non-image routes पर upload.none() लगाने से आपकी API JSON, urlencoded, और Postman form-data तीनों को बिना अटके पढ़ लेती है! दूसरी trick: update API में हमेशा if (req.file) check लगाइए, वरना बिना नई image भेजे update करने पर पुरानी image गायब हो जाएगी! इसके साथ ही हमने updateMany में dollar not pipeline और updatePipeline: true से bulk status toggle किया और Color schema में name और hex code जोड़कर सभी 6 APIs पूरी कीं!",
-    "codeSnippet": "// Non-image route accepting form-data\nrouter.post(\"/create\", upload.none(), colorController.create);\n\n// Safe image update guard\nif (req.file) {\n  dataSave.image = req.file.filename;\n}",
-    "expectedOutput": "Accepts form-data on Color routes and preserves existing images on partial updates",
+    "narration": "स्वागत है Class 33 यानी 8 December 2026 में! आज हम upload.none(), safe image updates, pipeline status toggle, और पूरा Color MVC module बिल्कुल beginner style में सीखेंगे।",
+    "codeSnippet": "router.post(\"/create\", upload.none(), colorController.create);\n\n// Safe image update guard\nif (req.file) {\n  dataSave.image = req.file.filename;\n}\n\n// Single-query bulk status toggle\nawait ColorModel.updateMany(\n  { _id: req.body.id },\n  [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n  { updatePipeline: true }\n);",
+    "expectedOutput": "Parses form-data on Color routes, preserves old images on update, and toggles status in 1 query",
     "keyTakeaways": [
       "Use upload.none() on non-image routes so form-data requests parse cleanly.",
       "Guard dataSave.image with if (req.file) during updates to preserve existing images.",
       "Pass { updatePipeline: true } when toggling status via $not in updateMany."
     ],
     "commonMistake": "Overwriting dataSave.image unconditionally on update, wiping out the old image when req.file is undefined.",
-    "task": "Prepare React Admin Panel for material & category integration, build the Color module, and add if (req.file) guards."
+    "task": "Prepare React Admin Panel for material & category integration, build the Color module, and add if (req.file) guards.",
+    "steps": [
+      {
+        "badge": "Real-Life Analogy",
+        "title": "Why upload.none()? (Parcel Scanner Analogy)",
+        "explanation": "express.json() only understands JSON boxes, and express.urlencoded() only understands simple form envelopes.\n\nWhen React or Postman sends FormData (form-data), Express says \"I can't open this!\" and leaves req.body empty.\n\nAdding upload.none() on text-only routes (like Color) acts like a universal scanner so your API accepts JSON, urlencoded, AND form-data!",
+        "code": "// Without upload.none(): Postman form-data -> req.body is undefined!\n// With upload.none(): Postman form-data -> req.body works!\nconst multer = require(\"multer\");\nconst upload = multer();\n\nrouter.post(\"/create\", upload.none(), colorController.create);",
+        "output": "req.body -> { name: 'Ocean Blue', code: '#0284c7' }",
+        "narration": "नमस्ते दोस्तों! सोचिए आपका API तीन तरह के parcel receive करता है: JSON, urlencoded, और Postman का form-data। Normal express.json सिर्फ JSON पढ़ सकता है, form-data नहीं! इसलिए बिना image वाले routes जैसे Color पर अगर आप upload.none() middleware लगा दें, तो वह तीनों formats को आराम से पढ़ लेगा और req.body कभी खाली नहीं रहेगा!",
+        "narrationEnglish": "Welcome! Think of Express middleware like a parcel scanner. express dot json only opens JSON boxes, so when React or Postman sends form-data, req dot body comes out empty! By adding Multer's upload dot none middleware on text-only routes like Color, your API can cleanly read JSON, urlencoded, AND form-data."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Complete Color Model, Route & Pipeline Status Toggle",
+        "explanation": "1. Color Schema stores name, hex code (e.g. #0284c7), slug, order, status, and soft-delete deleted_at.\n2. changeStatus uses ONE updateMany query with an aggregation pipeline [$not: \"$status\"] and { updatePipeline: true } — no slow for-loops needed!",
+        "code": "const colorSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  code: { type: String, required: true },\n  slug: String,\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null },\n});\n\nexports.changeStatus = async (req, res) => {\n  const result = await ColorModel.updateMany(\n    { _id: req.body.id },\n    [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n    { updatePipeline: true }\n  );\n  return res.send({ _status: true, _data: result });\n};",
+        "output": "Active -> Inactive (or Inactive -> Active) in 1 DB query!",
+        "narration": "अब Color module का पूरा code देखिए। Schema में हमने name के साथ hex code जोड़ा है ताकि frontend पर color swatch दिख सके। और changeStatus API में बिना कोई loop लगाए सिर्फ एक ही updateMany query में dollar not status और updatePipeline: true लिखकर हम एक साथ कई rows का status flip कर सकते हैं!",
+        "narrationEnglish": "Now let's look at the complete Color module code. The schema adds a hex code field alongside name so the frontend can display color swatches. In changeStatus, instead of looping through IDs one by one, we pass an aggregation pipeline using dollar-not status and updatePipeline true to flip every selected record in a single database call!"
+      },
+      {
+        "badge": "Safe Image Update",
+        "title": "Preserving Old Images on Partial Update (if req.file)",
+        "explanation": "Suppose you edit a Category's name from \"Mens\" to \"Men's Wear\" without uploading a new photo.\n\nIf you don't check if (req.file), req.file.filename crashes or overwrites the old image with null!\n\nWrapping it in if (req.file) keeps the existing photo safe.",
+        "code": "exports.update = async (req, res) => {\n  const dataSave = {\n    name: req.body.name,\n    updated_at: Date.now(),\n  };\n  // Only replace image if user actually uploaded a new one!\n  if (req.file) {\n    dataSave.image = req.file.filename;\n  }\n  await CategoryModel.updateOne({ _id: req.params.id }, { $set: dataSave });\n  return res.send({ _status: true, _message: \"Updated!\" });\n};",
+        "output": "Updated name while keeping existing category image intact!",
+        "narration": "अब एक बहुत common real-world case देखिए: मान लीजिए admin सिर्फ category का नाम edit करता है और नई photo नहीं भेजता। अगर आपने सीधा dataSave.image = req.file.filename लिख दिया, तो app crash हो जाएगी! इसलिए हमेशा if req.file के अंदर ही image update करें ताकि पुरानी photo सुरक्षित रहे।",
+        "narrationEnglish": "Here is a very common real-world case: suppose the admin edits only a category's name without uploading a new photo. If you assign req dot file dot filename without checking, your server crashes! Always wrap it inside if req dot file so the existing image stays untouched when no new file is sent."
+      },
+      {
+        "badge": "Mistake & Task",
+        "title": "Common Mistake & Integration Task",
+        "explanation": "Common Mistake:\nUsing findById(req.params.id) in details APIs — findById ignores deleted_at: null and returns soft-deleted items! Always use findOne({ _id: req.params.id, deleted_at: null }).\n\nPractice Task:\nBuild the Color MVC module, add if (req.file) guards to Category & WhyChooseUs updates, and prepare the React Admin Panel for integration.",
+        "code": "// WRONG: returns soft-deleted items too!\nawait ColorModel.findById(req.params.id);\n\n// RIGHT: hides soft-deleted records\nawait ColorModel.findOne({ _id: req.params.id, deleted_at: null });",
+        "output": "Task: Finish Color module + if (req.file) image guards",
+        "narration": "एक आखिरी tip: details API में कभी भी findById मत लगाइए क्योंकि वह delete किए हुए records भी लौटा देता है — हमेशा findOne के साथ deleted_at: null लगाइए। और आज का task: Color module बनाइए और अपनी update APIs में if req.file guard जोड़िए!",
+        "narrationEnglish": "One final tip: never use findById in your details API because it still returns soft-deleted records! Always use findOne with deleted_at set to null. For your task, complete the Color module, add if req dot file guards to your update APIs, and get your React Admin Panel ready for integration."
+      }
+    ]
   }
 ]

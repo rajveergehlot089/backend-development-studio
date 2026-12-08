@@ -8,6 +8,7 @@ import hinglishManifestJson from "./timing-manifest-hinglish.json";
 import hinglishScenesJson from "./scenes-hinglish.json";
 import { SceneData, TimingManifest } from "./types";
 import { SceneTemplate } from "./scenes/SceneTemplate";
+import { BeginnerLessonTemplate } from "./scenes/BeginnerLessonTemplate";
 
 const manifest = timingManifestJson as TimingManifest;
 const scenesData = scenesJson as SceneData[];
@@ -80,12 +81,16 @@ export const RemotionRoot: React.FC = () => {
 
       {lmsManifest.scenes.map((timing) => {
         const scene =
-          lmsClassesData.find((s) => s.id === timing.id) ?? lmsClassesData[0];
+          lmsClassesData.find((s) => s.id === (timing.baseId ?? timing.id)) ?? lmsClassesData[0];
+        const comp =
+          timing.stepsTiming && timing.stepsTiming.length > 0
+            ? BeginnerLessonTemplate
+            : SceneTemplate;
         return (
           <Composition
             key={timing.id}
             id={timing.id}
-            component={SceneTemplate as unknown as React.ComponentType<Record<string, unknown>>}
+            component={comp as unknown as React.ComponentType<Record<string, unknown>>}
             durationInFrames={timing.durationFrames}
             fps={lmsManifest.fps}
             width={1920}

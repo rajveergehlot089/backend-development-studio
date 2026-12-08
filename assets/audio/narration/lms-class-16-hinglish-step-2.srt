@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:15,024
+इस dynamic limit का सबसे बड़ा फायदा यह है कि एक ही API से आप Admin table में 15 rows, Homepage पर 12 featured products, और Related section में 4 products दिखा सकते हैं!
+

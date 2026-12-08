@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,829
+Never write page times limit, because that skips page 1 entirely!
+
+2
+00:00:05,779 --> 00:00:09,971
+Always write (page - 1) times limit.
+
+3
+00:00:09,971 --> 00:00:16,000
+For your task, add sorting and pagination to all 5 module view APIs.
+

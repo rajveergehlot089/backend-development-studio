@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why Pagination? (Book Pages Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Imagine buying a 500-page book where every word is printed on one giant 50-meter scroll — impossible to read!\n\nInstead, books split content into pages. In Backend APIs, if your database has 100,000 products, sending all of them at once crashes the browser.\n\nPagination sends 15 items at a time using .limit(15) and .skip(skip)!",
+    "code": "// Page 1: skip 0, take 5  -> items 1 to 5\n// Page 2: skip 5, take 5  -> items 6 to 10\n// Page 3: skip 10, take 5 -> items 11 to 15\nconst skip = (page - 1) * limit;",
+    "output": "Page 1 -> items 1..5 | Page 2 -> items 6..10",
+    "narration": "नमस्ते दोस्तों! सोचिए अगर किसी किताब के 500 पन्नों को एक ही लंबे कागज़ पर छाप दिया जाए, तो क्या आप उसे पढ़ पाएंगे? बिल्कुल नहीं! वैसे ही अगर आपकी website में एक लाख products हैं और API सारा data एक साथ भेज दे, तो browser hang हो जाएगा! इसलिए हम .limit() और .skip() से एक बार में सिर्फ 15 records भेजते हैं!",
+    "startFrame": 0,
+    "durationFrames": 923
+  },
+  {
+    "title": "Safe Pagination + Multi-Field Sorting",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Always check if (req.body) first so missing bodies don't crash.\n2. Formula: skip = (page - 1) * limit.\n3. .sort({ order: 'asc', _id: 'desc' }) sorts by display order first, and puts newly added items first when two items share the same order number!",
+    "code": "exports.view = async (req, res) => {\n  let limit = 15, page = 1, skip = 0;\n  if (req.body) {\n    if (req.body.limit) limit = Number(req.body.limit);\n    if (req.body.page) {\n      page = Number(req.body.page);\n      skip = (page - 1) * limit;\n    }\n  }\n  const data = await Category.find({ deleted_at: null })\n    .sort({ order: \"asc\", _id: \"desc\" })\n    .limit(limit)\n    .skip(skip);\n  return res.send({ _status: true, _data: data });\n};",
+    "output": "Returns up to 15 sorted records for the requested page",
+    "narration": "अब पूरा code देखिए। सबसे पहले हमने default limit 15 और page 1 रखा। फिर if req.body check लगाया ताकि खाली request पर error न आए। जब user page 2 भेजता है, तो (2 - 1) * 15 यानी skip 15 हो जाता है। और sort में order ascending के साथ _id descending लगाने से एक ही order वाले नए records सबसे ऊपर दिखते हैं!",
+    "startFrame": 923,
+    "durationFrames": 955
+  },
+  {
+    "title": "One API for Admin Tables & Website Sections",
+    "badge": "Reusable API",
+    "explanation": "By passing req.body.limit dynamically, one single API serves:\n• Admin table -> default 15 rows\n• Homepage Trending -> limit: 24\n• Featured Section -> limit: 12\n• Related Products -> limit: 4",
+    "code": "// Same API, different limits from React:\n// Trending: { limit: 24, page: 1 }\n// Related:  { limit: 4, page: 1 }",
+    "output": "4 related products returned without writing a second API!",
+    "narration": "इस dynamic limit का सबसे बड़ा फायदा यह है कि एक ही API से आप Admin table में 15 rows, Homepage पर 12 featured products, और Related section में 4 products दिखा सकते हैं!",
+    "startFrame": 1878,
+    "durationFrames": 451
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nUsing page * limit instead of (page - 1) * limit — that skips Page 1 completely!\n\nPractice Task:\nBuild paginated view APIs with .sort(), .limit(), and .skip() for your 5 e-commerce modules.",
+    "code": "// WRONG: page=1 -> skip = 1 * 15 = 15 (skips page 1!)\n// RIGHT:\nconst skip = (page - 1) * limit;",
+    "output": "Task: Add sort, limit & skip to 5 view APIs",
+    "narration": "कभी भी page * limit मत लिखिए वरना page 1 के सारे records skip हो जाएंगे! हमेशा (page - 1) * limit लिखें। और आज का task: अपने 5 modules में pagination जोड़िए!",
+    "startFrame": 2329,
+    "durationFrames": 504
+  }
+]

@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:08,188
+Imagine printing a 500-page book onto one giant scroll — nobody could read it!
+
+3
+00:00:08,188 --> 00:00:17,497
+Similarly, if your database has 100,000 products and your API sends all of them at once, the browser freezes.
+
+4
+00:00:17,497 --> 00:00:25,857
+Pagination solves this by sending small slices like 15 items per page using dot limit and dot skip!
+

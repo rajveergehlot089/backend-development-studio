@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:03,251
+Now let's read the complete code.
+
+2
+00:00:03,201 --> 00:00:09,333
+First we set safe defaults: limit 15, page 1, skip 0.
+
+3
+00:00:09,333 --> 00:00:14,320
+Then we guard if req dot body before reading limit or page.
+
+4
+00:00:14,320 --> 00:00:22,875
+When the user requests page 2, skip becomes 2 minus 1 times 15, skipping the first 15 items.
+
+5
+00:00:22,875 --> 00:00:28,891
+And sorting by order ascending then underscore-id descending breaks ties cleanly!
+
