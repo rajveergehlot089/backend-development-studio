@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Toggle 20 Light Switches in 1 Click (Pipeline Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Normally, flipping 20 active/inactive statuses would need a slow loop: fetch item 1 -> flip -> save -> repeat 20 times!\n\nMongoDB's aggregation pipeline update flips ALL selected items in ONE single database call using { $not: \"$status\" }!",
+    "code": "// One query flips true->false and false->true simultaneously!\nawait materialModel.updateMany(\n  { _id: req.body.id },\n  [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n  { updatePipeline: true }\n);",
+    "output": "20 statuses toggled in 1 DB round-trip!",
+    "narration": "नमस्ते दोस्तों! मान लीजिए 20 rows का status एक साथ पलटना है (true को false और false को true)। Loop चलाने की जगह updateMany में $not pipeline और updatePipeline: true लगाने से एक ही query में सारा काम हो जाता है!",
+    "startFrame": 0,
+    "durationFrames": 608
+  },
+  {
+    "title": "Details (findOne), Update & Bulk Soft-Delete",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Details uses findOne({ _id: req.params.id, deleted_at: null }) so deleted items stay hidden.\n2. Update sets updated_at: Date.now() with $set.\n3. Destroy uses updateMany({ _id: req.body.id }, { $set: { deleted_at: Date.now() } }) for single or id[] arrays!",
+    "code": "// Details (hides soft-deleted)\nconst item = await materialModel.findOne({ _id: req.params.id, deleted_at: null });\n\n// Bulk Soft-Delete\nconst del = await materialModel.updateMany(\n  { _id: req.body.id },\n  { $set: { deleted_at: Date.now() } }\n);",
+    "output": "Single details + bulk soft-delete working cleanly",
+    "narration": "Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे, और destroy में updateMany से single या array IDs दोनों एक साथ soft-delete हो गए!",
+    "startFrame": 608,
+    "durationFrames": 476
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nPassing an undefined req.body.id to updateMany — MongoDB can match and wipe EVERY row!\n\nPractice Task:\nImplement all 6 APIs (create, view, details, update, changeStatus, destroy) across your modules.",
+    "code": "// Always guard: if (!req.body?.id) return res.send({ _status: false });",
+    "output": "Task: Complete all 6 CRUD/status APIs per module",
+    "narration": "कभी भी बिना req.body.id check किए updateMany मत चलाइए! आज का task: सभी 6 APIs अपने modules में लगाइए।",
+    "startFrame": 1084,
+    "durationFrames": 386
+  }
+]

@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,792
+Welcome!
+
+2
+00:00:01,742 --> 00:00:05,961
+Think of Express middleware like a parcel scanner.
+
+3
+00:00:05,961 --> 00:00:16,026
+express dot json only opens JSON boxes, so when React or Postman sends form-data, req dot body comes out empty!
+
+4
+00:00:16,026 --> 00:00:27,237
+By adding Multer's upload dot none middleware on text-only routes like Color, your API can cleanly read JSON, urlencoded, AND form-data.
+

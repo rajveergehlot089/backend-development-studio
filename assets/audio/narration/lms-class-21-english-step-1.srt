@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:20,152
+Look at the complete code: we define a Schema with name and category_id, bind it to the materials collection, save a document using new MaterialModel(data).save(), and call dot populate('category_id', 'name') to include the category name when querying.
+

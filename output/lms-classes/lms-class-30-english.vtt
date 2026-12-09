@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:15.245
+Instead of running a slow loop to flip 20 statuses one by one, MongoDB's aggregation pipeline inside updateMany flips every selected row's boolean status in a single database call!
+
+04:14:24.100 --> 04:14:36.860
+In details we use findOne with deleted_at: null so deleted items stay hidden, and in destroy we use updateMany to soft-delete single IDs or id[] arrays.
+
+07:48:00.100 --> 07:48:05.360
+Always guard req.body.id before calling updateMany!
+
+07:48:05.310 --> 07:48:10.635
+For your task, complete all 6 APIs across your modules.

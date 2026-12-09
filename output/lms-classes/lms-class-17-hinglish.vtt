@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:26.185
+किसी बड़े office में जैसे receptionist आपको सही department भेजती है, security guard ID check करता है, officer काम करता है, और store room से file आती है — बिल्कुल वैसे ही Express में request server.js से routes, फिर middleware, फिर controller, और आखिर में model से होते हुए MongoDB तक जाती है!
+
+07:17:36.100 --> 07:17:43.227
+एक असली e-commerce backend में Admin और Website दो अलग portals होते हैं।
+
+07:17:43.177 --> 07:17:54.247
+इसलिए server.js में /api/admin और /api/website अलग-अलग mount करने से code बिल्कुल साफ और सुरक्षित रहता है!
+
+12:22:48.100 --> 12:23:02.714
+जब भी कोई API न चले, तो घबराइए नहीं — बस इसी क्रम में check कीजिए: पहले server.js path, फिर route का GET या POST, फिर controller में req.body, और आखिर में model!
+
+16:28:24.100 --> 16:28:31.137
+सारा code कभी भी server.js में मत भरिए — हर layer का काम अलग रखिए।
+
+16:28:31.087 --> 16:28:37.878
+आज का task: अपने सभी pending add और view MVC APIs पूरे कीजिए!

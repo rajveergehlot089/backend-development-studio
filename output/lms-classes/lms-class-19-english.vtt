@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.560
+Your Express server and MongoDB are two separate programs.
+
+00:00:06.560 --> 00:00:11.286
+database dot js builds the bridge using MongoClient.
+
+00:00:11.286 --> 00:00:22.146
+Meanwhile, cors() allows your React app to call your API, and express dot json() parses incoming JSON into request dot body.
+
+06:09:12.100 --> 06:09:14.573
+Now read the full code.
+
+06:09:14.523 --> 06:09:20.669
+First we register cors, express dot json, and urlencoded middleware.
+
+06:09:20.669 --> 06:09:35.175
+Inside the create route, we await database(), call insertOne on the categories collection, and handle success in dot-then and failures in dot-catch using _status, _message, and _data.
+
+12:35:36.100 --> 12:35:49.042
+GET requests expose parameters right in the URL, whereas POST hides them safely inside the request body — which is why POST is preferred for create and view APIs.
+
+16:12:24.100 --> 16:12:31.860
+If request dot body is undefined, check that you added express dot json() before your routes!
+
+16:12:31.810 --> 16:12:39.141
+For your task, build 5 native MongoDB create APIs using dot-then and dot-catch.

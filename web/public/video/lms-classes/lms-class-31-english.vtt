@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:11.690
+If you store full http://localhost URLs inside MongoDB, every image breaks when you deploy!
+
+00:00:11.690 --> 00:00:17.849
+Store ONLY the filename in MongoDB and keep the base URL in .env.
+
+04:57:36.100 --> 04:57:49.433
+Default multer strips file extensions, so we use diskStorage with crypto.randomBytes for unique names and path.extname to preserve .jpg or .png extensions!
+
+08:40:48.100 --> 08:40:54.480
+Store only filenames in MongoDB and ensure your upload folder exists!
+
+08:40:54.430 --> 08:41:02.099
+For your task, add Multer image uploads to Category, Why Choose Us, Product, and Testimonial.

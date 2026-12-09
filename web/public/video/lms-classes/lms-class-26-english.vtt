@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:10.167
+If you put deleted_at: null inside $or, any matching $or filter will leak soft-deleted records!
+
+00:00:10.167 --> 00:00:15.935
+Keep mandatory rules inside $and and optional filters inside $or.
+
+04:25:36.100 --> 04:25:46.516
+Here we push dynamic filters into andCondition and orCondition, then attach condition.$and and condition.$or only when non-empty.
+
+04:25:46.466 --> 04:25:51.948
+You can reuse this exact builder across all catalog modules!
+
+08:51:36.100 --> 08:51:40.058
+Never overwrite condition and erase $and!
+
+08:51:40.008 --> 08:51:47.352
+For your task, refactor your view API filter builder to use andCondition and orCondition arrays.

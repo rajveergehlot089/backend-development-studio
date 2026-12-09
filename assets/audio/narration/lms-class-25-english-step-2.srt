@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,448
+Always use Math.ceil and countDocuments()!
+
+2
+00:00:04,398 --> 00:00:12,901
+For your task, add _paginate metadata to your view API and test $gte and $or filters.
+

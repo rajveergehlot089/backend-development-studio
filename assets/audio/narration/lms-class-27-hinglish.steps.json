@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Smart Search with RegExp ('i' Flag)",
+    "badge": "Real-Life Analogy",
+    "explanation": "If a user types \"cot\" in a search bar, exact match { name: \"cot\" } finds NOTHING for \"Cotton\"!\n\nnew RegExp(req.body.name, \"i\") searches for \"cot\" anywhere inside the name, ignoring uppercase/lowercase ('i' = case-insensitive)!",
+    "code": "// Exact match: \"cot\" === \"Cotton\" -> false\n// Regex 'i':   new RegExp(\"cot\", \"i\") -> matches \"Cotton\"!",
+    "output": "Finds 'Cotton', 'Organic Cotton', 'COTTON BLEND'",
+    "narration": "नमस्ते दोस्तों! Search bar में कोई पूरा नाम नहीं लिखता — अगर user 'cot' लिखे, तो 'Cotton' भी दिखना चाहिए! इसके लिए new RegExp(req.body.name, 'i') लगाते हैं, जहाँ 'i' का मतलब है case-insensitive।",
+    "startFrame": 0,
+    "durationFrames": 563
+  },
+  {
+    "title": "Edit-Mode Dropdowns & 6-API MVC Architecture",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Every module gets 6 standard APIs: create, view, details, update, change-status, delete.\n2. Organize src/ into controllers, routes, and middleware (each split into admin, website, application), plus models/ and config/.\n3. Use Git commands: git status, git add ., git commit, git pull, git push.",
+    "code": "if (req.body?.name) {\n  andCondition.push({ name: new RegExp(req.body.name, \"i\") });\n}\nconst rows = await MaterialModel.find(\n  { $and: andCondition },\n  \"name slug status order\"\n);",
+    "output": "Clean search + full MVC folder architecture",
+    "narration": "आज हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ हर module में 6 standard APIs: create, view, details, update, change-status, और delete!",
+    "startFrame": 563,
+    "durationFrames": 498
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nUsing exact equality condition.name = req.body.name for search inputs.\n\nPractice Task:\nSet up the full src/ MVC folder structure with the 6 standard module APIs.",
+    "code": "// Use new RegExp(req.body.name, 'i') for search inputs!",
+    "output": "Task: Build src/ MVC folder structure + 6 APIs",
+    "narration": "Search के लिए exact string की जगह RegExp लगाइए! आज का task: पूरा src/ MVC folder structure तैयार कीजिए।",
+    "startFrame": 1061,
+    "durationFrames": 377
+  }
+]

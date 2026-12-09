@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:07,497
+Let's understand today's entire backend revision with a simple everyday example.
+
+3
+00:00:07,497 --> 00:00:15,531
+In a restaurant, the waiter only takes the order, the chef cooks it, and the storekeeper fetches ingredients.
+
+4
+00:00:15,531 --> 00:00:24,346
+In Node.js MVC, Routes take the request, Controllers run the logic, and Models talk to MongoDB!
+
+5
+00:00:24,346 --> 00:00:36,104
+And Soft Delete works just like your computer's Recycle Bin: instead of erasing a record forever, we simply set deleted_at to the current timestamp.
+

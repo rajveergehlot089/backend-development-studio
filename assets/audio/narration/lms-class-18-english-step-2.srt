@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,743
+Another common surprise for beginners: typing a URL into your browser always sends a GET request.
+
+2
+00:00:07,693 --> 00:00:14,359
+If your route uses app dot post, test it in Postman, not the browser address bar!
+

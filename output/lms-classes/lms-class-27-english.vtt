@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.352
+Users rarely type exact full names in a search box.
+
+00:00:06.352 --> 00:00:17.471
+Using new RegExp(req.body.name, 'i') matches partial words anywhere in the string and ignores uppercase/lowercase differences.
+
+04:51:12.100 --> 04:51:26.396
+We also designed the full e-commerce src/ architecture, splitting controllers, routes, and middleware into admin, website, and application folders with 6 standard APIs per module.
+
+08:50:24.100 --> 08:50:29.594
+Use RegExp instead of exact string matching for search inputs!
+
+08:50:29.544 --> 08:50:35.065
+For your task, set up the full src/ MVC folder structure.

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:15,816
+Look at the full Schema: we include the 5 standard audit and soft-delete fields, enforce letter-only names with a regex match rule, and run an async custom validator that only rejects duplicates among active records.
+

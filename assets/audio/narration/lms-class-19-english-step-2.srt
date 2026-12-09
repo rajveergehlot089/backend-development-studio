@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,042
+GET requests expose parameters right in the URL, whereas POST hides them safely inside the request body — which is why POST is preferred for create and view APIs.
+

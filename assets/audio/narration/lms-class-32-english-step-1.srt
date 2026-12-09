@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:04,149
+Now let's read the complete code step by step.
+
+2
+00:00:04,099 --> 00:00:13,865
+First, uniqueSlug uses slugify with strict set to true, which strips special symbols like at-signs or exclamation marks.
+
+3
+00:00:13,865 --> 00:00:24,880
+Then the while loop checks if that slug already exists in MongoDB; if it does, it appends dash-1, dash-2 until it finds a free one.
+
+4
+00:00:24,880 --> 00:00:33,357
+Finally, in destroy, updateMany with dollar-in lets you soft-delete one or many IDs in a single query!
+

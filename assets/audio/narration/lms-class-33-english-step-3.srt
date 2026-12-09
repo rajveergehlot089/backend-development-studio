@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:08,693
+One final tip: never use findById in your details API because it still returns soft-deleted records!
+
+2
+00:00:08,643 --> 00:00:13,253
+Always use findOne with deleted_at set to null.
+
+3
+00:00:13,253 --> 00:00:23,956
+For your task, complete the Color module, add if req dot file guards to your update APIs, and get your React Admin Panel ready for integration.
+

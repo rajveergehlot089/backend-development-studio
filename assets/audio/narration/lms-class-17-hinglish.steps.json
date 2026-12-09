@@ -1,0 +1,42 @@
+[
+  {
+    "title": "How an HTTP Request Travels (Office Desk Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of a request like visiting a big company:\n1. Receptionist (server.js) checks which department you need.\n2. Department Door (Routes) directs you to the right desk.\n3. Security Guard (Middleware) checks your ID or file upload.\n4. Officer (Controller) processes your request.\n5. Archive Room (Model) fetches records from MongoDB!",
+    "code": "// 1. server.js (Reception)\napp.use(\"/api/admin/category\", categoryRoutes);\n// 2. categoryRoutes.js (Door)\nrouter.post(\"/view\", categoryController.view);\n// 3. categoryController.js -> 4. categoryModel.js",
+    "output": "Clean 5-layer MVC flow",
+    "narration": "नमस्ते दोस्तों! किसी बड़े office में जैसे receptionist आपको सही department भेजती है, security guard ID check करता है, officer काम करता है, और store room से file आती है — बिल्कुल वैसे ही Express में request server.js से routes, फिर middleware, फिर controller, और आखिर में model से होते हुए MongoDB तक जाती है!",
+    "startFrame": 0,
+    "durationFrames": 788
+  },
+  {
+    "title": "Separating Admin vs Website Portals",
+    "badge": "Full Code Walkthrough",
+    "explanation": "A real e-commerce backend serves both an Admin Panel and a Public Website.\n\nMounting them under /api/admin/... and /api/website/... keeps admin actions (delete, edit) safely separated from public website endpoints!",
+    "code": "const express = require(\"express\");\nconst app = express();\napp.use(express.json());\n\n// Separate portals\napp.use(\"/api/admin/category\", require(\"./routes/admin/categoryRoutes\"));\napp.use(\"/api/website/category\", require(\"./routes/website/categoryRoutes\"));",
+    "output": "Admin and Website routes isolated cleanly",
+    "narration": "एक असली e-commerce backend में Admin और Website दो अलग portals होते हैं। इसलिए server.js में /api/admin और /api/website अलग-अलग mount करने से code बिल्कुल साफ और सुरक्षित रहता है!",
+    "startFrame": 788,
+    "durationFrames": 549
+  },
+  {
+    "title": "Tracing Bugs Layer by Layer",
+    "badge": "Debugging Tip",
+    "explanation": "When an API fails, trace it in order:\n1. Is server.js mounting the path?\n2. Does the route method (GET/POST) match Postman?\n3. Is controller receiving req.body?\n4. Is model querying the right collection?",
+    "code": "// Quick trace log inside controller\nconsole.log(\"Route hit -> body:\", req.body);",
+    "output": "Route hit -> body: { name: 'Shoes' }",
+    "narration": "जब भी कोई API न चले, तो घबराइए नहीं — बस इसी क्रम में check कीजिए: पहले server.js path, फिर route का GET या POST, फिर controller में req.body, और आखिर में model!",
+    "startFrame": 1337,
+    "durationFrames": 442
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nWriting all 500 lines of routes and database queries inside server.js!\n\nPractice Task:\nTrace and complete all pending add and view MVC APIs across your assigned modules.",
+    "code": "// Keep server.js small — delegate to routes & controllers!",
+    "output": "Task: Complete all pending add & view MVC APIs",
+    "narration": "सारा code कभी भी server.js में मत भरिए — हर layer का काम अलग रखिए। आज का task: अपने सभी pending add और view MVC APIs पूरे कीजिए!",
+    "startFrame": 1779,
+    "durationFrames": 454
+  }
+]

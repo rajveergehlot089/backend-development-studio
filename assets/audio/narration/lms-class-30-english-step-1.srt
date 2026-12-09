@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,860
+In details we use findOne with deleted_at: null so deleted items stay hidden, and in destroy we use updateMany to soft-delete single IDs or id[] arrays.
+

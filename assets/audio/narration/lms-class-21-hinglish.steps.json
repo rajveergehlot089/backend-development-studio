@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why Mongoose? (ID Card & Reference Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Native MongoDB is like a blank notebook — anyone can write anything.\n\nMongoose adds a strict form (Schema) so required fields are never missing, AND adds 'ref' + '.populate()': instead of writing a category's full name inside 1,000 products, you store just category_id and let .populate() look up the name automatically!",
+    "code": "// Without ref: categoryName duplicated in 1,000 products\n// With ref:    store category_id, resolve name on query!\ncategory_id: { type: mongoose.Schema.Types.ObjectId, ref: \"categories\" }",
+    "output": "Clean relational link like SQL joins!",
+    "narration": "नमस्ते दोस्तों! Native MongoDB में कोई भी कुछ भी insert कर सकता था, लेकिन Mongoose हमें strict Schema देता है। और इसकी सबसे कमाल की चीज़ है ref और .populate(): हर product में category का नाम बार-बार लिखने की जगह हम सिर्फ category_id save करते हैं, और query करते समय .populate() खुद उसका नाम निकाल लाता है!",
+    "startFrame": 0,
+    "durationFrames": 877
+  },
+  {
+    "title": "Creating a Mongoose Model, Saving & Populating",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Define fields with new mongoose.Schema({ ... }).\n2. Bind to a collection with mongoose.model('materials', schema).\n3. Save with new MaterialModel(data).save().then().catch().\n4. Query related names with .populate('category_id', 'name').",
+    "code": "const mongoose = require(\"mongoose\");\n\nconst materialSchema = new mongoose.Schema({\n  name: { type: String, required: [true, \"Name is required\"] },\n  category_id: { type: mongoose.Schema.Types.ObjectId, ref: \"categories\" },\n});\n\nconst MaterialModel = mongoose.model(\"materials\", materialSchema);\n\n// Save & Populate\nawait new MaterialModel({ name: \"Cotton\", category_id: catId }).save();\nconst items = await MaterialModel.find().populate(\"category_id\", \"name\");",
+    "output": "[{ name: 'Cotton', category_id: { _id: '...', name: 'Fabrics' } }]",
+    "narration": "यहाँ पूरा code देखिए। पहले Schema में name और category_id define किए, फिर mongoose.model से materials collection जोड़ा। नया record save करने के लिए new MaterialModel(data).save() लिखा, और पढ़ते समय .populate('category_id', 'name') लगाकर category का नाम भी साथ ले आए!",
+    "startFrame": 877,
+    "durationFrames": 772
+  },
+  {
+    "title": "Undeclared Fields Are Stripped Automatically",
+    "badge": "Strict Schema Rule",
+    "explanation": "If you send { name: 'Wood', order: 5 } when 'order' is NOT in the Schema, Mongoose silently ignores 'order' on save! Always declare every field you want stored.",
+    "code": "// If 'order' is missing from Schema:\nnew MaterialModel({ name: \"Wood\", order: 5 }).save();\n// Saved document has ONLY { name: \"Wood\" }!",
+    "output": "{ _id: '...', name: 'Wood' }",
+    "narration": "याद रखिए: जो field आपने Schema में नहीं लिखी, Mongoose उसे save करते समय अपने आप हटा देगा!",
+    "startFrame": 1649,
+    "durationFrames": 267
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nWondering why a field from req.body wasn't saved when you forgot to add it to the Mongoose Schema.\n\nPractice Task:\nBuild 10 Mongoose APIs across 10 different e-commerce modules.",
+    "code": "// Always add every new field to mongoose.Schema first!",
+    "output": "Task: Build 10 Mongoose APIs across 10 modules",
+    "narration": "अगर कोई field database में save न हो, तो सबसे पहले अपना Schema check कीजिए! आज का task: 10 अलग e-commerce modules के लिए Mongoose APIs बनाइए।",
+    "startFrame": 1916,
+    "durationFrames": 450
+  }
+]

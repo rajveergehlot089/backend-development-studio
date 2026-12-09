@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,310
+A real e-commerce backend serves both an Admin Panel and a Public Website.
+
+2
+00:00:06,260 --> 00:00:15,479
+Mounting them separately under /api/admin and /api/website keeps admin routes cleanly isolated from public routes.
+

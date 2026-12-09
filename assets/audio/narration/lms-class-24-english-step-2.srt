@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,331
+Never combine unique: true with soft deletes!
+
+2
+00:00:04,281 --> 00:00:11,430
+For your task, build separate Admin and Website view APIs with unique slug generation.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:07,547
+Here is an important real-world detail: Multer runs before your controller's database query.
+
+2
+00:00:07,497 --> 00:00:18,018
+If a user uploads an image and MongoDB rejects the insert due to a duplicate name, that uploaded file stays stranded in your uploads folder!
+
+3
+00:00:18,018 --> 00:00:25,362
+Always check if req dot file exists inside your catch block and delete it with fs dot unlink.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,493
+Never call dot toArray() on a Mongoose query — that's only for the native driver!
+
+2
+00:00:06,443 --> 00:00:14,333
+For your task, organize your models and controllers into src/models and src/controllers.
+

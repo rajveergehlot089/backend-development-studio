@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,178
+Always include deleted_at: null in duplicate checks!
+
+2
+00:00:05,128 --> 00:00:14,477
+For your task, add the 5 standard fields, regex match rules, and custom async duplicate validation to your schemas.
+

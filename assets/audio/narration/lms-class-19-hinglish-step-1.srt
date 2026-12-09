@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:02,704
+अब पूरा code देखिए।
+
+2
+00:00:02,654 --> 00:00:07,100
+पहले server.use से तीनों middleware लगाए।
+
+3
+00:00:07,100 --> 00:00:14,729
+फिर create route में database() को await किया और categories collection में insertOne चलाया।
+
+4
+00:00:14,729 --> 00:00:27,177
+Success होने पर .then() में _status: true भेजा — underscore लगाने से React के Axios में res.data.data लिखने का झंझट नहीं रहता!
+

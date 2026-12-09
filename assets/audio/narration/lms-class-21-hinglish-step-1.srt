@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,769
+यहाँ पूरा code देखिए।
+
+2
+00:00:02,719 --> 00:00:11,649
+पहले Schema में name और category_id define किए, फिर mongoose.model से materials collection जोड़ा।
+
+3
+00:00:11,649 --> 00:00:25,670
+नया record save करने के लिए new MaterialModel(data).save() लिखा, और पढ़ते समय .populate('category_id', 'name') लगाकर category का नाम भी साथ ले आए!
+

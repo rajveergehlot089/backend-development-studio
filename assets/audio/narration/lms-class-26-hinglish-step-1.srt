@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:11,583
+इस code में हमने दोनों arrays में .push() से filters जोड़े और length check करके condition.$and व condition.$or पर लगा दिया।
+
+2
+00:00:11,533 --> 00:00:17,783
+यही pattern आप लगभग हर e-commerce module में reuse कर सकते हैं!
+

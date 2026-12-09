@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:11,690
+If you store full http://localhost URLs inside MongoDB, every image breaks when you deploy!
+
+3
+00:00:11,690 --> 00:00:17,849
+Store ONLY the filename in MongoDB and keep the base URL in .env.
+

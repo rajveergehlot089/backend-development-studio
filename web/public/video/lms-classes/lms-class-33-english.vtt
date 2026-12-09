@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.792
+Welcome!
+
+00:00:01.742 --> 00:00:05.961
+Think of Express middleware like a parcel scanner.
+
+00:00:05.961 --> 00:00:16.026
+express dot json only opens JSON boxes, so when React or Postman sends form-data, req dot body comes out empty!
+
+00:00:16.026 --> 00:00:27.237
+By adding Multer's upload dot none middleware on text-only routes like Color, your API can cleanly read JSON, urlencoded, AND form-data.
+
+07:34:00.100 --> 07:34:04.227
+Now let's look at the complete Color module code.
+
+07:34:04.177 --> 07:34:11.156
+The schema adds a hex code field alongside name so the frontend can display color swatches.
+
+07:34:11.156 --> 07:34:25.544
+In changeStatus, instead of looping through IDs one by one, we pass an aggregation pipeline using dollar-not status and updatePipeline true to flip every selected record in a single database call!
+
+14:40:00.100 --> 14:40:08.836
+Here is a very common real-world case: suppose the admin edits only a category's name without uploading a new photo.
+
+14:40:08.786 --> 14:40:15.115
+If you assign req dot file dot filename without checking, your server crashes!
+
+14:40:15.115 --> 14:40:22.914
+Always wrap it inside if req dot file so the existing image stays untouched when no new file is sent.
+
+21:02:00.100 --> 21:02:08.693
+One final tip: never use findById in your details API because it still returns soft-deleted records!
+
+21:02:08.643 --> 21:02:13.253
+Always use findOne with deleted_at set to null.
+
+21:02:13.253 --> 21:02:23.956
+For your task, complete the Color module, add if req dot file guards to your update APIs, and get your React Admin Panel ready for integration.

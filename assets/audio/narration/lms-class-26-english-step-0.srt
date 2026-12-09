@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:10,167
+If you put deleted_at: null inside $or, any matching $or filter will leak soft-deleted records!
+
+3
+00:00:10,167 --> 00:00:15,935
+Keep mandatory rules inside $and and optional filters inside $or.
+

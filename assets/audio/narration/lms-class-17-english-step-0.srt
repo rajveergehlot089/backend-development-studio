@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:22,341
+Think of an MVC request like visiting a company office: the receptionist (server.js) sends you to the right department (routes), security (middleware) checks your pass, the officer (controller) handles the logic, and the archive room (model) reads from MongoDB!
+

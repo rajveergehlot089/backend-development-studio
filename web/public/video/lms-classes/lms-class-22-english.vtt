@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:10.896
+A dropdown only needs an item's id and name, while an admin table needs status, dates, sorting, and pagination.
+
+00:00:10.896 --> 00:00:18.096
+Keeping lightweight dropdown APIs separate from full table APIs keeps your frontend fast!
+
+05:02:00.100 --> 05:02:09.318
+Look at the MVC setup: src/models/material.js defines custom required messages and default status.
+
+05:02:09.268 --> 05:02:18.513
+Inside the controller, Mongoose's dot find() returns an array directly, and optional chaining req.body?
+
+05:02:18.513 --> 05:02:22.628
+slug safely handles empty request bodies.
+
+11:19:12.100 --> 11:19:24.066
+For daily practice, local MongoDB Compass avoids the 512MB Atlas free limit, and you can back up databases anytime using mongodump.
+
+14:39:36.100 --> 14:39:42.493
+Never call dot toArray() on a Mongoose query — that's only for the native driver!
+
+14:39:42.443 --> 14:39:50.333
+For your task, organize your models and controllers into src/models and src/controllers.

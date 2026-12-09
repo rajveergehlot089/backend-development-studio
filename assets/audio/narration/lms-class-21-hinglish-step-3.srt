@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,318
+अगर कोई field database में save न हो, तो सबसे पहले अपना Schema check कीजिए!
+
+2
+00:00:07,268 --> 00:00:13,737
+आज का task: 10 अलग e-commerce modules के लिए Mongoose APIs बनाइए।
+

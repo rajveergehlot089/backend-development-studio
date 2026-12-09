@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:05,648
+Suppose you soft-delete a category named 'Cotton'.
+
+3
+00:00:05,648 --> 00:00:11,977
+Later, if you want to create 'Cotton' again, the system shouldn't block you!
+
+4
+00:00:11,977 --> 00:00:19,516
+That's why our custom duplicate validator checks only active documents where deleted_at is null.
+

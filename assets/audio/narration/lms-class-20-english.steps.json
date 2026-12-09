@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why ObjectId & .toArray()? (Barcode Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "In native MongoDB:\n1. .find() returns a pointer (cursor), not a list — calling .toArray() unpacks all documents into a JavaScript array.\n2. MongoDB stores _id as a special ObjectId, NOT a plain string! Just like scanning a barcode needs a scanner, you must wrap the URL string ID in new mongodb.ObjectId(id).",
+    "code": "// 1. View all documents\nconst list = await db.collection(\"categories\").find().toArray();\n\n// 2. Convert URL string ID to MongoDB ObjectId\nconst id = new mongodb.ObjectId(request.params.id);",
+    "output": "Array of documents & valid ObjectId filter",
+    "narration": "Hello! In the native MongoDB driver, dot find() returns a cursor instead of a list, so you must call dot toArray(). Also, MongoDB stores underscore-id as a special ObjectId, not plain text — so always wrap URL IDs with new mongodb dot ObjectId().",
+    "startFrame": 0,
+    "durationFrames": 671
+  },
+  {
+    "title": "Update, Delete & Details + Controller Exports",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. updateOne({ _id }, { $set: request.body }) updates only the sent fields and returns modifiedCount.\n2. deleteOne({ _id }) removes a document.\n3. findOne({ _id }) fetches a single record for details.\n4. Move functions into categorycontroller.js and export together: module.exports = { create, view, update }.",
+    "code": "const mongodb = require(\"mongodb\");\n\nasync function update(request, response) {\n  const db = await database();\n  const result = await db.collection(\"categories\").updateOne(\n    { _id: new mongodb.ObjectId(request.params.id) },\n    { $set: request.body }\n  );\n  return response.send({\n    _status: result.modifiedCount > 0,\n    _message: result.modifiedCount > 0 ? \"Record updated\" : \"No record updated\",\n    _data: result,\n  });\n}\n\nmodule.exports = { update };",
+    "output": "{ _status: true, _message: 'Record updated', _data: { modifiedCount: 1 } }",
+    "narration": "Now look at the update API. We convert request dot params dot id into an ObjectId, pass dollar-set request dot body as the update, and check modifiedCount greater than zero to confirm a change occurred. DeleteOne and findOne follow the same pattern, and we export all functions cleanly from a controller file.",
+    "startFrame": 671,
+    "durationFrames": 737
+  },
+  {
+    "title": "Debugging 'Cannot PUT /api/...' in Postman",
+    "badge": "Unsaved File Trap",
+    "explanation": "If Postman says 'Cannot PUT /api/admin/category/update/...' right after you wrote the route, check Ctrl+S! An unsaved server.js file means Node/Nodemon is still running the old code.",
+    "code": "// Remember: Save (Ctrl+S) -> Nodemon restarts -> Test in Postman!",
+    "output": "200 OK after saving server.js",
+    "narration": "If Postman says Cannot PUT right after you add a route, check that you saved the file! Unsaved files keep Nodemon running old routes.",
+    "startFrame": 1408,
+    "durationFrames": 321
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nPassing { _id: request.params.id } without new mongodb.ObjectId(...) — MongoDB matches 0 documents!\n\nPractice Task:\nBuild all 5 native MongoDB APIs (add, view, update, delete, details) with controllers for testimonials and user modules.",
+    "code": "// WRONG: { _id: request.params.id } -> matchedCount: 0\n// RIGHT: { _id: new mongodb.ObjectId(request.params.id) }",
+    "output": "Task: Build 10 APIs across testimonials & user modules",
+    "narration": "Without new mongodb dot ObjectId(), updateOne and deleteOne will match zero documents! For your task, build all 5 APIs for both testimonials and user modules.",
+    "startFrame": 1729,
+    "durationFrames": 458
+  }
+]

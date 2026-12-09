@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:15,861
+Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे, और destroy में updateMany से single या array IDs दोनों एक साथ soft-delete हो गए!
+

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Dropdown API vs Table API (Menu Card Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "A dropdown only needs two things: _id and name (like a quick index).\n\nAn admin table needs everything: order, status, dates, pagination, and filters.\n\nKeeping dropdown APIs separate from table APIs keeps your app super fast!",
+    "code": "// Lightweight dropdown: MaterialModel.find({ status: true }).select('name')\n// Full admin table:     MaterialModel.find(filter).sort(...).limit(15)",
+    "output": "Fast dropdowns without heavy unused fields",
+    "narration": "नमस्ते दोस्तों! किसी dropdown को सिर्फ नाम और ID चाहिए, जबकि admin table को pagination, status, और dates सब चाहिए! इसलिए dropdown के लिए हल्की API और table के लिए पूरी API अलग बनाना हमेशा बेहतर होता है।",
+    "startFrame": 0,
+    "durationFrames": 605
+  },
+  {
+    "title": "MVC Model, Optional Chaining & Details API",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Put schemas in src/models/material.js with custom required messages & defaults.\n2. In Mongoose, Model.find() returns an array directly — NO .toArray() needed!\n3. Use req.body?.slug (optional chaining) so empty requests don't crash.\n4. Fetch a single item with findOne({ _id: req.params.id }) or findById(req.params.id).",
+    "code": "// src/models/material.js\nconst materialSchema = new mongoose.Schema({\n  name: { type: String, required: [true, \"Name is required\"] },\n  status: { type: Boolean, default: 1 },\n});\nmodule.exports = mongoose.model(\"materials\", materialSchema);\n\n// src/controllers/material.js\nexports.view = async (req, res) => {\n  const filter = req.body?.slug ? { slug: req.body.slug } : {};\n  const data = await MaterialModel.find(filter);\n  return res.send({ _status: true, _data: data });\n};\nexports.details = async (req, res) => {\n  const item = await MaterialModel.findById(req.params.id);\n  return res.send({ _status: Boolean(item), _data: item });\n};",
+    "output": "Returns matching array in view and single object in details",
+    "narration": "अब code देखिए। Model को src/models/material.js में रखकर default status 1 और custom required message दिया। Controller में Model.find() सीधे array दे देता है, यहाँ .toArray() नहीं लगाना! और req.body?.slug लिखने से खाली body पर भी error नहीं आता।",
+    "startFrame": 605,
+    "durationFrames": 760
+  },
+  {
+    "title": "Local MongoDB Compass vs Atlas 512MB Limit",
+    "badge": "Database Backup Tip",
+    "explanation": "MongoDB Atlas free tier gives 512MB storage. For big local practice, use local MongoDB Compass and back up or restore databases anytime with mongodump / mongorestore!",
+    "code": "# Local backup command:\n# mongodump --db ecommerce_project --out ./backup",
+    "output": "Database backed up locally!",
+    "narration": "Practice के लिए local MongoDB Compass बहुत बढ़िया है, और ज़रूरत पड़ने पर mongodump से आप अपना पूरा database backup भी ले सकते हैं।",
+    "startFrame": 1365,
+    "durationFrames": 348
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nCalling .toArray() on a Mongoose query — only the native MongoDB driver uses .toArray()!\n\nPractice Task:\nOrganize your models and controllers into src/models and src/controllers with view and details endpoints.",
+    "code": "// WRONG in Mongoose: await MaterialModel.find().toArray()\n// RIGHT in Mongoose: await MaterialModel.find()",
+    "output": "Task: Refactor models & controllers into MVC folders",
+    "narration": "Mongoose में कभी भी .toArray() मत लगाइए वरना error आ जाएगा! आज का task: अपने models और controllers को MVC folders में organize कीजिए।",
+    "startFrame": 1713,
+    "durationFrames": 432
+  }
+]

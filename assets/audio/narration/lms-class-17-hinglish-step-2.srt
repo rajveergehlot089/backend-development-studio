@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:14,714
+जब भी कोई API न चले, तो घबराइए नहीं — बस इसी क्रम में check कीजिए: पहले server.js path, फिर route का GET या POST, फिर controller में req.body, और आखिर में model!
+

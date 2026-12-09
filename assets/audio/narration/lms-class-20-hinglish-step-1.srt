@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:03,207
+अब update API देखिए।
+
+2
+00:00:03,157 --> 00:00:11,507
+URL से :id लेकर ObjectId बनाया और दूसरे object में $set: request.body लिख दिया।
+
+3
+00:00:11,507 --> 00:00:17,242
+फिर result.modifiedCount > 0 check करके साफ message भेज दिया!
+
+4
+00:00:17,242 --> 00:00:28,737
+इसी तरह deleteOne और findOne भी काम करते हैं, और सारे functions को controller file में रखकर module.exports से export कर देते हैं।
+

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Unique Slugs & Why index:true Breaks Soft Delete",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of a slug like a website username: /product/wooden-chair.\n\nIf two products share the name \"Wooden Chair\", the second gets \"wooden-chair-1\".\n\nImportant: NEVER put Mongoose unique: true on a soft-delete schema! If an old \"wooden\" is in the Recycle Bin (deleted_at != null), unique: true still blocks creating a new \"wooden\"!",
+    "code": "const slugify = require(\"slugify\");\nasync function generateUniqueSlug(model, text) {\n  const base = slugify(text, { lower: true, strict: true, trim: true });\n  let slug = base, count = 0;\n  while (await model.findOne({ slug, deleted_at: null })) {\n    count++;\n    slug = `${base}-${count}`;\n  }\n  return slug;\n}",
+    "output": "\"Wooden\" -> \"wooden\" (next one -> \"wooden-1\")",
+    "narration": "नमस्ते दोस्तों! Slug बिल्कुल website के username जैसा होता है — अगर 'wooden' पहले से मौजूद है, तो while loop नया slug 'wooden-1' बना देता है। और याद रखिए: soft delete वाले schema में कभी unique: true मत लगाइए, वरना delete किया हुआ record भी नया record बनने से रोक देगा!",
+    "startFrame": 0,
+    "durationFrames": 714
+  },
+  {
+    "title": "Clean Error Formatting & Admin vs Website Views",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Loop over error.errors with for..in to send clean { field: message } errors to React.\n2. Admin View: .select('name slug status order'), filter { deleted_at: null }, sort { _id: 'desc' }.\n3. Website View: .select('name slug'), filter { deleted_at: null, status: true }, sort { order: 'asc', _id: 'desc' }.",
+    "code": "// Clean validation error object\nconst errorMessages = {};\nfor (let field in error.errors) {\n  errorMessages[field] = error.errors[field].message;\n}\n\n// Dynamic sorting switch\nlet sort = { _id: \"desc\" };\nif (req.body?.sorting == 1) sort = { name: \"asc\" };\nif (req.body?.sorting == 2) sort = { name: \"desc\" };",
+    "output": "{ name: 'Name is required' }",
+    "narration": "जब Mongoose validation fail होती है, तो error.errors में बहुत सारा extra data होता है। for-in loop से हम सिर्फ { field: message } निकालकर frontend को भेजते हैं। साथ ही req.body?.sorting से 1, 2, 3, 4 के हिसाब से dynamic sorting भी जोड़ देते हैं!",
+    "startFrame": 714,
+    "durationFrames": 752
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nAdding unique: true on schema fields when soft delete is enabled.\n\nPractice Task:\nBuild separate Admin and Website view APIs with unique slug generation and dynamic sorting.",
+    "code": "// Check active duplicates in custom validator, NOT unique: true!",
+    "output": "Task: Build Admin + Website view APIs with unique slugs",
+    "narration": "Soft delete के साथ कभी unique: true मत लगाइए! आज का task: Admin और Website के लिए अलग view APIs और unique slug helper बनाइए।",
+    "startFrame": 1466,
+    "durationFrames": 411
+  }
+]

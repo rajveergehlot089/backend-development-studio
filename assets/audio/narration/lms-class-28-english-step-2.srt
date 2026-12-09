@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:03,667
+Keep bulk routes free of /:id!
+
+2
+00:00:03,617 --> 00:00:13,070
+For your task, initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.
+

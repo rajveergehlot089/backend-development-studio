@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,594
+Use RegExp instead of exact string matching for search inputs!
+
+2
+00:00:05,544 --> 00:00:11,065
+For your task, set up the full src/ MVC folder structure.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:09,318
+Look at the MVC setup: src/models/material.js defines custom required messages and default status.
+
+2
+00:00:09,268 --> 00:00:18,513
+Inside the controller, Mongoose's dot find() returns an array directly, and optional chaining req.body?
+
+3
+00:00:18,513 --> 00:00:22,628
+slug safely handles empty request bodies.
+

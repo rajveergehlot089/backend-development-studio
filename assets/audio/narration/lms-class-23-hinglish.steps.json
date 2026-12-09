@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Soft Delete & Duplicate Check (Recycle Bin Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Suppose you delete a category named \"Cotton\" (moving it to Recycle Bin: deleted_at = today).\n\nLater, if you want to create \"Cotton\" again, should the system block you? NO — because the old one is in the Recycle Bin!\n\nThat's why our custom duplicate validator checks ONLY active records where deleted_at: null.",
+    "code": "// Active record:       { name: \"Cotton\", deleted_at: null }\n// Soft-deleted record: { name: \"Cotton\", deleted_at: 2026-11-02 }\n// Query active only:   findOne({ name: v, deleted_at: null })",
+    "output": "Allows recreating a name if the old one was soft-deleted!",
+    "narration": "नमस्ते दोस्तों! मान लीजिए आपने 'Cotton' नाम की category delete करके Recycle Bin में डाल दी। अगर कल को आप फिर से 'Cotton' बनाना चाहें, तो system को रोकना नहीं चाहिए! इसलिए हम custom validator में deleted_at: null वाले सिर्फ active records ही check करते हैं।",
+    "startFrame": 0,
+    "durationFrames": 704
+  },
+  {
+    "title": "Audit Fields, Regex Match & Custom Async Validator",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Standard 5 fields: order, status, created_at, updated_at, deleted_at: null.\n2. match: [/^[a-zA-Z ]{2,15}$/, 'Invalid name'] blocks numbers/symbols in names.\n3. Custom async validator queries this.constructor.findOne({ name: v, deleted_at: null }).",
+    "code": "const schema = new mongoose.Schema({\n  name: {\n    type: String,\n    required: [true, \"Name is required\"],\n    match: [/^[a-zA-Z ]{2,15}$/, \"Only 2-15 letters allowed\"],\n    validate: {\n      validator: async function (v) {\n        const dup = await this.constructor.findOne({ name: v, deleted_at: null });\n        return !dup;\n      },\n      message: \"Name already exists\",\n    },\n  },\n  order: { type: Number, default: 0 },\n  status: { type: Boolean, default: 1 },\n  created_at: { type: Date, default: Date.now },\n  updated_at: { type: Date, default: Date.now },\n  deleted_at: { type: Date, default: null },\n});",
+    "output": "Validates format + active uniqueness + adds audit timestamps",
+    "narration": "अब पूरा Schema देखिए। हमने order, status, created_at, updated_at, और deleted_at: null जोड़ा। फिर match regex से check किया कि नाम में 2 से 15 अक्षर ही हों, और custom validator से active duplicate रोका!",
+    "startFrame": 704,
+    "durationFrames": 631
+  },
+  {
+    "title": "Handling Duplicate Slugs with -1, -2",
+    "badge": "SEO Slug Design",
+    "explanation": "URLs need unique slugs (like /category/cotton). If \"cotton\" already exists, a while-loop automatically tries \"cotton-1\", \"cotton-2\" until it finds an unused slug!",
+    "code": "// Base slug: \"cotton\" -> exists -> \"cotton-1\" -> free!",
+    "output": "Unique SEO-friendly URL slug",
+    "narration": "URL slugs को unique रखने के लिए अगर 'cotton' पहले से मौजूद है, तो while loop उसे 'cotton-1', 'cotton-2' बना देता है।",
+    "startFrame": 1335,
+    "durationFrames": 311
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nChecking findOne({ name: v }) WITHOUT deleted_at: null — deleted items block new ones forever!\n\nPractice Task:\nAdd the 5 standard fields, regex match rules, and custom async duplicate check to your Mongoose schemas.",
+    "code": "// Always include deleted_at: null in duplicate checks!",
+    "output": "Task: Upgrade schemas with soft-delete & validations",
+    "narration": "Duplicate check में हमेशा deleted_at: null ज़रूर लगाइए! आज का task: अपने schemas में 5 standard fields, regex, और custom validator जोड़िए।",
+    "startFrame": 1646,
+    "durationFrames": 440
+  }
+]

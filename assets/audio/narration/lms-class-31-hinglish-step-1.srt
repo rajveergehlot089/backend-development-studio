@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:14,882
+Default multer file की extension गायब कर देता है, इसलिए हम diskStorage में crypto से unique नाम और path.extname से .jpg या .png extension जोड़ते हैं!
+

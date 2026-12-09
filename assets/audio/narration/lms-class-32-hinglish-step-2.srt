@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:07,434
+एक बहुत ज़रूरी बात: Multer हमेशा controller के database query से पहले चलता है।
+
+2
+00:00:07,384 --> 00:00:19,162
+मान लीजिए user ने image upload की और बाद में नाम duplicate होने से database में save fail हो गया — तो वो image folder में बेकार पड़ी रहेगी!
+
+3
+00:00:19,162 --> 00:00:28,067
+इसलिए catch block में if req.file check करके fs.unlink से उस file को delete कर देना चाहिए।
+

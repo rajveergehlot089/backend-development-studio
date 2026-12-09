@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:11.249
+किसी dropdown को सिर्फ नाम और ID चाहिए, जबकि admin table को pagination, status, और dates सब चाहिए!
+
+00:00:11.249 --> 00:00:20.103
+इसलिए dropdown के लिए हल्की API और table के लिए पूरी API अलग बनाना हमेशा बेहतर होता है।
+
+05:36:00.100 --> 05:36:02.279
+अब code देखिए।
+
+05:36:02.229 --> 05:36:11.314
+Model को src/models/material.js में रखकर default status 1 और custom required message दिया।
+
+05:36:11.314 --> 05:36:18.479
+Controller में Model.find() सीधे array दे देता है, यहाँ .toArray() नहीं लगाना!
+
+05:36:18.479 --> 05:36:20.786
+और req.body?
+
+05:36:20.786 --> 05:36:25.283
+slug लिखने से खाली body पर भी error नहीं आता।
+
+12:38:24.100 --> 12:38:35.583
+Practice के लिए local MongoDB Compass बहुत बढ़िया है, और ज़रूरत पड़ने पर mongodump से आप अपना पूरा database backup भी ले सकते हैं।
+
+15:51:36.100 --> 15:51:41.861
+Mongoose में कभी भी .toArray() मत लगाइए वरना error आ जाएगा!
+
+15:51:41.811 --> 15:51:49.131
+आज का task: अपने models और controllers को MVC folders में organize कीजिए।

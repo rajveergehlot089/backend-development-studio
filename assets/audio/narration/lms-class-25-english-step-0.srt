@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:09,828
+Suppose 20 students need buses that hold 15 each: 20 divided by 15 is 1.33.
+
+3
+00:00:09,828 --> 00:00:15,076
+Math.round would give 1 bus, stranding 5 students!
+
+4
+00:00:15,076 --> 00:00:24,307
+Always use Math.ceil so the last partial page is never dropped, and use dot countDocuments() for fast counting.
+

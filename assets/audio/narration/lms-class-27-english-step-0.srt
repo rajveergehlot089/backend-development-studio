@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:06,352
+Users rarely type exact full names in a search box.
+
+3
+00:00:06,352 --> 00:00:17,471
+Using new RegExp(req.body.name, 'i') matches partial words anywhere in the string and ignores uppercase/lowercase differences.
+

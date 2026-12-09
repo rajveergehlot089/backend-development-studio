@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:10,896
+A dropdown only needs an item's id and name, while an admin table needs status, dates, sorting, and pagination.
+
+3
+00:00:10,896 --> 00:00:18,096
+Keeping lightweight dropdown APIs separate from full table APIs keeps your frontend fast!
+

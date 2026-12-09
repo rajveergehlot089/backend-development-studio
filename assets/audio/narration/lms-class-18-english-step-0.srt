@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:06,833
+Imagine a restaurant waiter bringing two separate bills for a single order!
+
+3
+00:00:06,833 --> 00:00:12,862
+In Express, you can only send ONE response per HTTP request.
+
+4
+00:00:12,862 --> 00:00:23,800
+If you call res dot send inside an if-block without 'return', JavaScript keeps going and calls res dot send a second time — crashing your server!
+

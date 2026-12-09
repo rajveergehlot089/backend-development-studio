@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:07.497
+Let's understand today's entire backend revision with a simple everyday example.
+
+00:00:07.497 --> 00:00:15.531
+In a restaurant, the waiter only takes the order, the chef cooks it, and the storekeeper fetches ingredients.
+
+00:00:15.531 --> 00:00:24.346
+In Node.js MVC, Routes take the request, Controllers run the logic, and Models talk to MongoDB!
+
+00:00:24.346 --> 00:00:36.104
+And Soft Delete works just like your computer's Recycle Bin: instead of erasing a record forever, we simply set deleted_at to the current timestamp.
+
+10:02:00.100 --> 10:02:04.149
+Now let's read the complete code step by step.
+
+10:02:04.099 --> 10:02:13.865
+First, uniqueSlug uses slugify with strict set to true, which strips special symbols like at-signs or exclamation marks.
+
+10:02:13.865 --> 10:02:24.880
+Then the while loop checks if that slug already exists in MongoDB; if it does, it appends dash-1, dash-2 until it finds a free one.
+
+10:02:24.880 --> 10:02:33.357
+Finally, in destroy, updateMany with dollar-in lets you soft-delete one or many IDs in a single query!
+
+19:18:00.100 --> 19:18:07.547
+Here is an important real-world detail: Multer runs before your controller's database query.
+
+19:18:07.497 --> 19:18:18.018
+If a user uploads an image and MongoDB rejects the insert due to a duplicate name, that uploaded file stays stranded in your uploads folder!
+
+19:18:18.018 --> 19:18:25.362
+Always check if req dot file exists inside your catch block and delete it with fs dot unlink.
+
+26:20:48.100 --> 26:20:56.368
+Finally, never make this security mistake: pushing your dot-env file with live database passwords to GitHub!
+
+26:20:56.318 --> 26:21:03.310
+Always list dot-env inside dot-gitignore and share only dummy keys in dot-env-dot-example.
+
+26:21:03.310 --> 26:21:11.930
+For your practice task, review your backend MVC folders and finish your pending Admin Panel UI pages like Color.

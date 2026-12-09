@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:14,650
+एक आखिरी tip: details API में कभी भी findById मत लगाइए क्योंकि वह delete किए हुए records भी लौटा देता है — हमेशा findOne के साथ deleted_at: null लगाइए।
+
+2
+00:00:14,600 --> 00:00:23,092
+और आज का task: Color module बनाइए और अपनी update APIs में if req.file guard जोड़िए!
+

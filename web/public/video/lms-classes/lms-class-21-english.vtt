@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:09.372
+Native MongoDB lets anyone insert any fields, whereas Mongoose enforces a strict Schema.
+
+00:00:09.372 --> 00:00:25.063
+Even better, Mongoose gives us relational references: instead of repeating a category's name inside 1,000 products, you store just category_id and use dot populate() to fetch its name automatically!
+
+06:58:00.100 --> 06:58:20.152
+Look at the complete code: we define a Schema with name and category_id, bind it to the materials collection, save a document using new MaterialModel(data).save(), and call dot populate('category_id', 'name') to include the category name when querying.
+
+12:33:12.100 --> 12:33:19.964
+Remember: Mongoose automatically strips any field that is not declared in your Schema when saving!
+
+14:45:12.100 --> 14:45:17.829
+If a field from req dot body isn't saving, check your Schema first!
+
+14:45:17.779 --> 14:45:23.990
+For your task, build 10 Mongoose APIs across 10 e-commerce modules.

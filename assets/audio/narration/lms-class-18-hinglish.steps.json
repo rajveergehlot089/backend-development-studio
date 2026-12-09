@@ -1,0 +1,42 @@
+[
+  {
+    "title": "One Request, One Response (Waiter Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of a restaurant waiter: for one order, the waiter can bring ONE bill.\n\nIn Express, if you call res.send() inside an if-block WITHOUT 'return', JavaScript keeps running and calls res.send() a second time below — crashing your server with 'Cannot set headers after they are sent'!",
+    "code": "// WRONG: calls res.send() TWICE!\nif (!req.body) {\n  res.send({ status: false }); // forgot return!\n}\nres.send({ status: true });    // CRASH!",
+    "output": "Error: Cannot set headers after they are sent to the client",
+    "narration": "नमस्ते दोस्तों! सोचिए एक restaurant का waiter एक ही table पर एक order के दो-दो bill ले आए तो क्या होगा? Express में भी एक request पर सिर्फ एक बार res.send() चल सकता है! अगर आपने if के अंदर return नहीं लगाया, तो नीचे वाला res.send() भी चल जाएगा और server crash हो जाएगा!",
+    "startFrame": 0,
+    "durationFrames": 765
+  },
+  {
+    "title": "Fixing Early Exits with return res.send()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Always write 'return res.send(...)' inside validation guards so the function exits immediately.\n2. Never redeclare 'const data' twice in the same block.\n3. Mongoose models need mongoose.Schema(...) + mongoose.model('collection', schema) + module.exports.",
+    "code": "app.post(\"/about\", (req, res) => {\n  if (!req.body) {\n    return res.send({ status: false, message: \"Body missing\", data: null });\n  }\n  const data = [{ name: \"WsCube\" }];\n  return res.send({ status: true, message: \"Success\", data });\n});",
+    "output": "{ status: true, message: 'Success', data: [{ name: 'WsCube' }] }",
+    "narration": "अब सही तरीका देखिए। जैसे ही if block में !req.body true होता है, return res.send() तुरंत function को वहीं रोक देता है, तो नीचे वाला code चलता ही नहीं! और कभी भी एक ही scope में const data दो बार declare मत कीजिए।",
+    "startFrame": 765,
+    "durationFrames": 606
+  },
+  {
+    "title": "Why Browser Shows 'Cannot GET /about'",
+    "badge": "GET vs POST Testing",
+    "explanation": "When you type localhost:5000/about in Chrome, the browser ALWAYS sends a GET request.\n\nIf your route is app.post('/about', ...), Chrome says 'Cannot GET /about' — test POST, PUT, and DELETE routes in Postman!",
+    "code": "// Browser URL bar -> sends GET\n// Postman -> lets you pick POST, PUT, DELETE + JSON body!",
+    "output": "Postman POST http://localhost:5000/about -> 200 OK",
+    "narration": "एक और आम confusion: Chrome के address bar में URL डालने पर हमेशा GET request जाती है! अगर आपका route app.post है, तो browser में 'Cannot GET' दिखेगा — POST routes को हमेशा Postman में test करें।",
+    "startFrame": 1371,
+    "durationFrames": 515
+  },
+  {
+    "title": "Common Mistake & Revision Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nForgetting 'return' before res.send() in error checks.\n\nPractice Task:\nRevise native MongoDB queries (insertOne, find().toArray(), updateOne, deleteOne) using db.collection().",
+    "code": "// Always: return res.send({ status: false, message: 'Error' });",
+    "output": "Task: Revise native MongoDB CRUD queries",
+    "narration": "याद रखिए: हर early res.send() के आगे return ज़रूर लगाइए! आज का task: native MongoDB के insertOne, find, updateOne, और deleteOne queries revise कीजिए।",
+    "startFrame": 1886,
+    "durationFrames": 490
+  }
+]

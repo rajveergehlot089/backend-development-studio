@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:11.121
+अगर आपने MongoDB में पूरा localhost URL save कर दिया, तो site live होते ही सारी images टूट जाएंगी!
+
+00:00:11.121 --> 00:00:19.033
+इसलिए database में सिर्फ filename save कीजिए और base URL हमेशा .env में रखिए।
+
+05:18:24.100 --> 05:18:38.882
+Default multer file की extension गायब कर देता है, इसलिए हम diskStorage में crypto से unique नाम और path.extname से .jpg या .png extension जोड़ते हैं!
+
+09:26:48.100 --> 09:26:55.098
+Database में सिर्फ filename save कीजिए और uploads folder पहले से बना रखिए!
+
+09:26:55.048 --> 09:27:02.677
+आज का task: Category, Why Choose Us, Product, और Testimonial में image upload लगाइए।

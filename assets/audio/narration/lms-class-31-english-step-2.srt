@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,480
+Store only filenames in MongoDB and ensure your upload folder exists!
+
+2
+00:00:06,430 --> 00:00:14,099
+For your task, add Multer image uploads to Category, Why Choose Us, Product, and Testimonial.
+

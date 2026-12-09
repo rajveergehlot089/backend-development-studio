@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,650
+Soft delete के साथ कभी unique: true मत लगाइए!
+
+2
+00:00:04,600 --> 00:00:12,435
+आज का task: Admin और Website के लिए अलग view APIs और unique slug helper बनाइए।
+

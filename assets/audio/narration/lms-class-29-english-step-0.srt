@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:10,896
+A classic bug: requiring database.js BEFORE calling dotenv.config() leaves process.env undefined!
+
+3
+00:00:10,896 --> 00:00:17,940
+Always put require('dotenv').config() on line 1 of server.js.
+

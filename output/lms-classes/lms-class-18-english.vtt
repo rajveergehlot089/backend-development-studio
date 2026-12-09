@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.833
+Imagine a restaurant waiter bringing two separate bills for a single order!
+
+00:00:06.833 --> 00:00:12.862
+In Express, you can only send ONE response per HTTP request.
+
+00:00:12.862 --> 00:00:23.800
+If you call res dot send inside an if-block without 'return', JavaScript keeps going and calls res dot send a second time — crashing your server!
+
+06:36:48.100 --> 06:36:59.792
+Here is the clean fix: putting 'return' before res dot send inside the if-block immediately stops the function, so the second response below never runs!
+
+06:36:59.742 --> 06:37:05.159
+Also make sure you never redeclare const data twice in the same scope.
+
+11:22:48.100 --> 11:22:55.743
+Another common surprise for beginners: typing a URL into your browser always sends a GET request.
+
+11:22:55.693 --> 11:23:02.359
+If your route uses app dot post, test it in Postman, not the browser address bar!
+
+15:22:24.100 --> 15:22:29.178
+Always put 'return' before early res dot send calls!
+
+15:22:29.128 --> 15:22:37.969
+For your practice task, review native MongoDB queries: insertOne, find, updateOne, and deleteOne.

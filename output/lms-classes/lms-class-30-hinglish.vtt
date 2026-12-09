@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:09.394
+मान लीजिए 20 rows का status एक साथ पलटना है (true को false और false को true)।
+
+00:00:09.394 --> 00:00:20.193
+Loop चलाने की जगह updateMany में $not pipeline और updatePipeline: true लगाने से एक ही query में सारा काम हो जाता है!
+
+05:37:36.100 --> 05:37:51.861
+Details में findById की जगह findOne with deleted_at: null लगाया ताकि deleted record न दिखे, और destroy में updateMany से single या array IDs दोनों एक साथ soft-delete हो गए!
+
+10:02:00.100 --> 10:02:06.287
+कभी भी बिना req.body.id check किए updateMany मत चलाइए!
+
+10:02:06.237 --> 10:02:11.610
+आज का task: सभी 6 APIs अपने modules में लगाइए।

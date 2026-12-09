@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:11,792
+Here is the clean fix: putting 'return' before res dot send inside the if-block immediately stops the function, so the second response below never runs!
+
+2
+00:00:11,742 --> 00:00:17,159
+Also make sure you never redeclare const data twice in the same scope.
+

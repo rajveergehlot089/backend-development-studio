@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,583
+Practice के लिए local MongoDB Compass बहुत बढ़िया है, और ज़रूरत पड़ने पर mongodump से आप अपना पूरा database backup भी ले सकते हैं।
+

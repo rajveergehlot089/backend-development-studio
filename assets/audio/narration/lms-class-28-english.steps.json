@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why /:id on Update, But NOT on Delete/Status?",
+    "badge": "Real-Life Analogy",
+    "explanation": "• Edit/Details happens on ONE item at a time -> /details/:id and /update/:id.\n• Delete & Change-Status can happen on 1 OR 20 checked boxes at once -> keep /delete and /change-status WITHOUT /:id and pass an array of IDs in req.body!",
+    "code": "// Single item:  PUT  /update/:id\n// Bulk-capable: POST /delete         (body: { id: ['id1', 'id2'] })\n// Bulk-capable: POST /change-status  (body: { id: ['id1', 'id2'] })",
+    "output": "Supports both single and multi-select checkboxes!",
+    "narration": "Hello! You only edit one record at a time, so details and update take /:id in the URL. But delete and change-status often act on multiple checked rows at once — so omit /:id and accept an ID array in req.body!",
+    "startFrame": 0,
+    "durationFrames": 590
+  },
+  {
+    "title": ".env Config, Database Connection & Router Mounting",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. npm i express body-parser cors mongodb mongoose slugify dotenv.\n2. Store PORT=8000, CONNECTION_URL, and DATABASE_NAME in .env.\n3. Mount all 6 routes cleanly under /api/admin-panel/materials.",
+    "code": "const express = require(\"express\");\nconst router = express.Router();\nconst controller = require(\"../../controllers/admin/material.controller\");\n\nrouter.post(\"/create\", controller.create);\nrouter.post(\"/view\", controller.view);\nrouter.post(\"/details/:id\", controller.details);\nrouter.put(\"/update/:id\", controller.update);\nrouter.post(\"/change-status\", controller.changeStatus);\nrouter.post(\"/delete\", controller.destroy);\n\nmodule.exports = (app) => app.use(\"/api/admin-panel/materials\", router);",
+    "output": "All 6 Admin Material endpoints mounted cleanly",
+    "narration": "In material.routes.js, we define all 6 admin routes and mount them cleanly under /api/admin-panel/materials, while keeping PORT and DATABASE_NAME in .env.",
+    "startFrame": 590,
+    "durationFrames": 412
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nAdding /:id to /delete or /change-status, blocking multi-row bulk actions.\n\nPractice Task:\nInitialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.",
+    "code": "// Keep bulk routes /:id-free and read req.body.id!",
+    "output": "Task: Set up api/ workspace + 6 stubbed admin routes",
+    "narration": "Keep bulk routes free of /:id! For your task, initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.",
+    "startFrame": 1002,
+    "durationFrames": 428
+  }
+]

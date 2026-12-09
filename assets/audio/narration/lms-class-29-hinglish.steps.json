@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why dotenv.config() Must Be Line 1!",
+    "badge": "Real-Life Analogy",
+    "explanation": "If you require database.js BEFORE calling require('dotenv').config(), database.js tries to read process.env.CONNECTION_URL while it is still undefined — like trying to read a locked diary before unlocking it!",
+    "code": "// Line 1 MUST load .env first!\nrequire(\"dotenv\").config();\nconst connectDB = require(\"./src/config/database\");",
+    "output": "process.env.CONNECTION_URL loaded before DB connects!",
+    "narration": "नमस्ते दोस्तों! एक बहुत common bug: अगर आपने dotenv.config() से पहले database.js require कर लिया, तो process.env खाली मिलेगा! इसलिए require('dotenv').config() हमेशा server.js की पहली line होनी चाहिए।",
+    "startFrame": 0,
+    "durationFrames": 634
+  },
+  {
+    "title": "Shared common_functions.js + Create & View APIs",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Put generate_unique_slug(model, text) inside src/config/common_functions.js so every module can reuse it.\n2. Material Create saves data + unique slug in try/catch.\n3. Material View combines .find(filter), .select(), .sort(), .limit(), .skip(), .countDocuments(), and RegExp search!",
+    "code": "// src/config/common_functions.js\nconst slugify = require(\"slugify\");\nasync function generate_unique_slug(model, text) {\n  const base = slugify(text, { lower: true, strict: true });\n  let slug = base, count = 0;\n  while (await model.findOne({ slug, deleted_at: null })) {\n    count++;\n    slug = `${base}-${count}`;\n  }\n  return slug;\n}\nmodule.exports = { generate_unique_slug };",
+    "output": "Reusable slug helper shared across all modules",
+    "narration": "फिर हमने generate_unique_slug को common_functions.js में निकाला ताकि Material, Category, Brand सब इसे reuse कर सकें, और Material Create + View APIs पूरी कीं!",
+    "startFrame": 634,
+    "durationFrames": 476
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nPutting require('dotenv').config() below database imports.\n\nPractice Task:\nBuild a fresh setup from scratch with Create and View APIs for color, why_choose_us, and country.",
+    "code": "// Line 1: require('dotenv').config();",
+    "output": "Task: Build Create & View APIs for 3 new modules",
+    "narration": "dotenv.config() को हमेशा सबसे ऊपर रखिए! आज का task: color, why_choose_us, और country के लिए Create और View APIs बनाइए।",
+    "startFrame": 1110,
+    "durationFrames": 437
+  }
+]

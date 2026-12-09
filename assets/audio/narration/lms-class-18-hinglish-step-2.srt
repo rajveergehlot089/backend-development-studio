@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:08,001
+एक और आम confusion: Chrome के address bar में URL डालने पर हमेशा GET request जाती है!
+
+2
+00:00:07,951 --> 00:00:17,100
+अगर आपका route app.post है, तो browser में 'Cannot GET' दिखेगा — POST routes को हमेशा Postman में test करें।
+

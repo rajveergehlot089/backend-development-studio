@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:14,396
+We also designed the full e-commerce src/ architecture, splitting controllers, routes, and middleware into admin, website, and application folders with 6 standard APIs per module.
+

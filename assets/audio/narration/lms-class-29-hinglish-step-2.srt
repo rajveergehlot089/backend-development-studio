@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,766
+dotenv.config() को हमेशा सबसे ऊपर रखिए!
+
+2
+00:00:04,716 --> 00:00:13,298
+आज का task: color, why_choose_us, और country के लिए Create और View APIs बनाइए।
+

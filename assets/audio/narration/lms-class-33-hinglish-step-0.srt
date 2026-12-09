@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:11,185
+सोचिए आपका API तीन तरह के parcel receive करता है: JSON, urlencoded, और Postman का form-data।
+
+3
+00:00:11,185 --> 00:00:17,203
+Normal express.json सिर्फ JSON पढ़ सकता है, form-data नहीं!
+
+4
+00:00:17,203 --> 00:00:31,134
+इसलिए बिना image वाले routes जैसे Color पर अगर आप upload.none() middleware लगा दें, तो वह तीनों formats को आराम से पढ़ लेगा और req.body कभी खाली नहीं रहेगा!
+

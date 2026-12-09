@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:13.054
+Slug बिल्कुल website के username जैसा होता है — अगर 'wooden' पहले से मौजूद है, तो while loop नया slug 'wooden-1' बना देता है।
+
+00:00:13.054 --> 00:00:23.749
+और याद रखिए: soft delete वाले schema में कभी unique: true मत लगाइए, वरना delete किया हुआ record भी नया record बनने से रोक देगा!
+
+06:36:48.100 --> 06:36:56.400
+जब Mongoose validation fail होती है, तो error.errors में बहुत सारा extra data होता है।
+
+06:36:56.350 --> 06:37:03.219
+for-in loop से हम सिर्फ { field: message } निकालकर frontend को भेजते हैं।
+
+06:37:03.219 --> 06:37:05.873
+साथ ही req.body?
+
+06:37:05.873 --> 06:37:12.987
+sorting से 1, 2, 3, 4 के हिसाब से dynamic sorting भी जोड़ देते हैं!
+
+13:34:24.100 --> 13:34:28.650
+Soft delete के साथ कभी unique: true मत लगाइए!
+
+13:34:28.600 --> 13:34:36.435
+आज का task: Admin और Website के लिए अलग view APIs और unique slug helper बनाइए।

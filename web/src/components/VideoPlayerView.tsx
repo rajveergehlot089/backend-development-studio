@@ -216,7 +216,7 @@ export function VideoPlayerView({
             >
               <AlertCircle size={32} color="var(--accent-amber)" />
               <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-                Video stream not found at /video/backend-masterclass-1080p.mp4
+                Video stream not found at {activeVideoSrc}
               </div>
               <div style={{ fontSize: '0.85rem', maxWidth: 460 }}>
                 You can still browse all 17 chapters, narration transcripts, and code snippets on
@@ -241,7 +241,6 @@ export function VideoPlayerView({
                 src={activeVttSrc}
                 srcLang="en"
                 label="English"
-                default
               />
             </video>
           )}

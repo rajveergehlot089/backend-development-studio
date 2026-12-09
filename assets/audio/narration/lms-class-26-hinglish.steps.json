@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Wrap $or Inside $and? (VIP Gate Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Imagine a club gate:\n• Mandatory rule ($and): Must have a valid ticket (deleted_at: null).\n• Optional preference ($or): Likes Coffee OR Tea.\n\nIf you put 'valid ticket' inside $or, anyone who likes Tea gets in WITHOUT a ticket! Keeping deleted_at: null in $and guarantees soft-deleted items NEVER leak out.",
+    "code": "// andCondition = mandatory rules (ALWAYS true)\n// orCondition  = optional filters (ANY can be true)\nconst andCondition = [{ deleted_at: null }];\nconst orCondition = [];",
+    "output": "Soft-deleted rows never leak even when $or is active",
+    "narration": "नमस्ते दोस्तों! अगर आपने deleted_at: null को $or के अंदर डाल दिया, तो दूसरी शर्त पूरी होते ही delete किया हुआ record भी बाहर आ जाएगा! इसलिए mandatory शर्तें हमेशा $and array में और optional शर्तें $or array में रखिए।",
+    "startFrame": 0,
+    "durationFrames": 626
+  },
+  {
+    "title": "Dynamic $and + $or Builder Pattern",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Push filters into andCondition and orCondition using .push({ ... }).\n2. Attach condition.$and and condition.$or ONLY when their array length > 0 (never overwrite condition!).\n3. Reuse this exact pattern across Category, Brand, Product, and Slider!",
+    "code": "const andCondition = [{ deleted_at: null }];\nconst orCondition = [];\nconst condition = {};\n\nif (req.body?.order) andCondition.push({ order: Number(req.body.order) });\nif (req.body?.status !== undefined) orCondition.push({ status: req.body.status });\n\nif (andCondition.length > 0) condition.$and = andCondition;\nif (orCondition.length > 0) condition.$or = orCondition;\n\nconst records = await MaterialModel.find(condition);",
+    "output": "Clean combined MongoDB query",
+    "narration": "इस code में हमने दोनों arrays में .push() से filters जोड़े और length check करके condition.$and व condition.$or पर लगा दिया। यही pattern आप लगभग हर e-commerce module में reuse कर सकते हैं!",
+    "startFrame": 626,
+    "durationFrames": 536
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nWriting condition = { $and: ... } and then condition = { $or: ... }, which wipes out $and!\n\nPractice Task:\nRefactor your view API filter builder to use andCondition and orCondition arrays.",
+    "code": "// RIGHT: condition.$and = andCondition; condition.$or = orCondition;",
+    "output": "Task: Refactor view filters with andCondition + orCondition",
+    "narration": "condition को दोबारा assign करके $and को overwrite मत कीजिए! आज का task: अपनी view API में andCondition और orCondition arrays लगाइए।",
+    "startFrame": 1162,
+    "durationFrames": 423
+  }
+]

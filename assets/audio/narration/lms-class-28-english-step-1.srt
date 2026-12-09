@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,758
+In material.routes.js, we define all 6 admin routes and mount them cleanly under /api/admin-panel/materials, while keeping PORT and DATABASE_NAME in .env.
+

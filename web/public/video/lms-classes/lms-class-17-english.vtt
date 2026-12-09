@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:22.341
+Think of an MVC request like visiting a company office: the receptionist (server.js) sends you to the right department (routes), security (middleware) checks your pass, the officer (controller) handles the logic, and the archive room (model) reads from MongoDB!
+
+06:12:24.100 --> 06:12:30.310
+A real e-commerce backend serves both an Admin Panel and a Public Website.
+
+06:12:30.260 --> 06:12:39.479
+Mounting them separately under /api/admin and /api/website keeps admin routes cleanly isolated from public routes.
+
+10:30:24.100 --> 10:30:39.777
+Whenever an API fails, trace it layer by layer: check the mount path in server.js, verify GET vs POST in routes, log req.body inside the controller, and check the model query.
+
+14:52:48.100 --> 14:52:53.308
+Never dump all your database queries inside server.js!
+
+14:52:53.258 --> 14:52:56.409
+Keep each MVC layer modular.
+
+14:52:56.409 --> 14:53:03.310
+For your task, complete all pending add and view MVC APIs across your modules.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:05.648
+Suppose you soft-delete a category named 'Cotton'.
+
+00:00:05.648 --> 00:00:11.977
+Later, if you want to create 'Cotton' again, the system shouldn't block you!
+
+00:00:11.977 --> 00:00:19.516
+That's why our custom duplicate validator checks only active documents where deleted_at is null.
+
+05:25:36.100 --> 05:25:51.816
+Look at the full Schema: we include the 5 standard audit and soft-delete fields, enforce letter-only names with a regex match rule, and run an async custom validator that only rejects duplicates among active records.
+
+09:48:24.100 --> 09:48:34.126
+To keep URLs unique, if 'cotton' is already taken, a while-loop appends -1, -2 until it finds a free slug.
+
+12:36:24.100 --> 12:36:29.178
+Always include deleted_at: null in duplicate checks!
+
+12:36:29.128 --> 12:36:38.477
+For your task, add the 5 standard fields, regex match rules, and custom async duplicate validation to your schemas.

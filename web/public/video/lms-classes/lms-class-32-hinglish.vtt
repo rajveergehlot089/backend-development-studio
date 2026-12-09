@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.659
+चलिए आज के पूरे backend revision को एक simple example से समझते हैं।
+
+00:00:08.659 --> 00:00:17.422
+किसी भी restaurant में waiter सिर्फ order लेता है, chef उसे बनाता है, और storekeeper सामान लाता है।
+
+00:00:17.422 --> 00:00:27.938
+बिल्कुल वैसे ही Node.js में Route order लेता है, Controller logic चलाता है, और Model MongoDB से data लाता है!
+
+00:00:27.938 --> 00:00:39.935
+और Soft Delete आपके laptop के Recycle Bin जैसा है — data को हमेशा के लिए मिटाने की जगह हम बस deleted_at में time डाल देते हैं!
+
+11:06:48.100 --> 11:06:51.245
+अब पूरा code ध्यान से देखिए।
+
+11:06:51.195 --> 11:06:59.649
+पहले uniqueSlug function में slugify के साथ strict: true लगाने से सारे special characters जैसे @ या !
+
+11:06:59.649 --> 11:07:02.471
+साफ हो जाते हैं।
+
+11:07:02.471 --> 11:07:13.167
+फिर while loop check करता है कि क्या यह slug पहले से मौजूद है — अगर हाँ, तो यह उसके आगे -1, -2 जोड़ देता है।
+
+11:07:13.167 --> 11:07:24.043
+और destroy API में updateMany के अंदर dollar in लगाने से आप एक या दस IDs एक ही बार में soft delete कर सकते हैं!
+
+21:08:24.100 --> 21:08:31.434
+एक बहुत ज़रूरी बात: Multer हमेशा controller के database query से पहले चलता है।
+
+21:08:31.384 --> 21:08:43.162
+मान लीजिए user ने image upload की और बाद में नाम duplicate होने से database में save fail हो गया — तो वो image folder में बेकार पड़ी रहेगी!
+
+21:08:43.162 --> 21:08:52.067
+इसलिए catch block में if req.file check करके fs.unlink से उस file को delete कर देना चाहिए।
+
+28:57:12.100 --> 28:57:24.021
+आखिर में सबसे बड़ी security गलती: कभी भी अपनी .env file को GitHub पर push मत कीजिए, वरना आपके database का password सबको दिख जाएगा!
+
+28:57:23.971 --> 28:57:28.262
+हमेशा .env को .gitignore में डालिए।
+
+28:57:28.262 --> 28:57:39.358
+और आज का task: अपने सभी backend MVC folders revise कीजिए और Admin Panel के बाकी UI pages जैसे Color पूरा कीजिए!

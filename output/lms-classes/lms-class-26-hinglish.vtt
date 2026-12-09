@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:13.028
+अगर आपने deleted_at: null को $or के अंदर डाल दिया, तो दूसरी शर्त पूरी होते ही delete किया हुआ record भी बाहर आ जाएगा!
+
+00:00:13.028 --> 00:00:20.811
+इसलिए mandatory शर्तें हमेशा $and array में और optional शर्तें $or array में रखिए।
+
+05:48:00.100 --> 05:48:11.583
+इस code में हमने दोनों arrays में .push() से filters जोड़े और length check करके condition.$and व condition.$or पर लगा दिया।
+
+05:48:11.533 --> 05:48:17.783
+यही pattern आप लगभग हर e-commerce module में reuse कर सकते हैं!
+
+10:45:36.100 --> 10:45:41.900
+condition को दोबारा assign करके $and को overwrite मत कीजिए!
+
+10:45:41.850 --> 10:45:48.860
+आज का task: अपनी view API में andCondition और orCondition arrays लगाइए।

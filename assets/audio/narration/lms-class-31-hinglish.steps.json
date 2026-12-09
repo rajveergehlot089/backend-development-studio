@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Store Only the Filename in MongoDB?",
+    "badge": "Real-Life Analogy",
+    "explanation": "Suppose you save http://localhost:8000/uploads/shoe.png in 5,000 database records.\n\nWhen you deploy to https://myshop.com, ALL 5,000 image links break!\n\nInstead, store ONLY 'shoe.png' in MongoDB and keep the base URL in .env — changing domains takes 1 line in .env!",
+    "code": "// .env\nWHY_CHOOSE_US_IMAGE=http://localhost:8000/uploads/why-choose-us/\n\n// MongoDB stores ONLY: \"a3f9c12b.png\"\n// API returns: image_url + data.image",
+    "output": "Zero broken image links when deploying!",
+    "narration": "नमस्ते दोस्तों! अगर आपने MongoDB में पूरा localhost URL save कर दिया, तो site live होते ही सारी images टूट जाएंगी! इसलिए database में सिर्फ filename save कीजिए और base URL हमेशा .env में रखिए।",
+    "startFrame": 0,
+    "durationFrames": 573
+  },
+  {
+    "title": "Multer diskStorage + crypto + path.extname()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Basic multer({ dest }) strips file extensions (.png/.jpg).\n2. diskStorage lets us generate a random hex name with crypto.randomBytes(8) and keep the original extension via path.extname(file.originalname)!\n3. Use upload.single('image') on routes; read req.file.filename in the controller.",
+    "code": "const multer = require(\"multer\");\nconst path = require(\"path\");\nconst crypto = require(\"crypto\");\n\nconst storage = multer.diskStorage({\n  destination: (req, file, cb) => cb(null, \"uploads/why-choose-us\"),\n  filename: (req, file, cb) => {\n    const name = crypto.randomBytes(8).toString(\"hex\");\n    cb(null, name + path.extname(file.originalname));\n  },\n});\n\nconst upload = multer({ storage });\n// Route: router.post(\"/create\", upload.single(\"image\"), controller.create);",
+    "output": "Saved file: '7c4e91a0b2f3d812.png'",
+    "narration": "Default multer file की extension गायब कर देता है, इसलिए हम diskStorage में crypto से unique नाम और path.extname से .jpg या .png extension जोड़ते हैं!",
+    "startFrame": 573,
+    "durationFrames": 447
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nSaving full URLs in MongoDB or forgetting to create the destination folder first.\n\nPractice Task:\nBuild complete MVC modules with Multer image uploads for Category, Why Choose Us, Product, and Testimonial.",
+    "code": "// Make sure 'uploads/why-choose-us' folder exists before uploading!",
+    "output": "Task: Add Multer image upload to 4 e-commerce modules",
+    "narration": "Database में सिर्फ filename save कीजिए और uploads folder पहले से बना रखिए! आज का task: Category, Why Choose Us, Product, और Testimonial में image upload लगाइए।",
+    "startFrame": 1020,
+    "durationFrames": 478
+  }
+]

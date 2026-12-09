@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:08,368
+Finally, never make this security mistake: pushing your dot-env file with live database passwords to GitHub!
+
+2
+00:00:08,318 --> 00:00:15,310
+Always list dot-env inside dot-gitignore and share only dummy keys in dot-env-dot-example.
+
+3
+00:00:15,310 --> 00:00:23,930
+For your practice task, review your backend MVC folders and finish your pending Admin Panel UI pages like Color.
+

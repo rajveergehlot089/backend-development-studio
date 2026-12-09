@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:16,570
+आज हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ हर module में 6 standard APIs: create, view, details, update, change-status, और delete!
+

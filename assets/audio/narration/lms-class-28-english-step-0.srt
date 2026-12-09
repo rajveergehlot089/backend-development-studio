@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:08,617
+You only edit one record at a time, so details and update take /:id in the URL.
+
+3
+00:00:08,617 --> 00:00:19,646
+But delete and change-status often act on multiple checked rows at once — so omit /:id and accept an ID array in req.body!
+

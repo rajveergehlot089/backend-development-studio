@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:12,021
+आखिर में सबसे बड़ी security गलती: कभी भी अपनी .env file को GitHub पर push मत कीजिए, वरना आपके database का password सबको दिख जाएगा!
+
+2
+00:00:11,971 --> 00:00:16,262
+हमेशा .env को .gitignore में डालिए।
+
+3
+00:00:16,262 --> 00:00:27,358
+और आज का task: अपने सभी backend MVC folders revise कीजिए और Admin Panel के बाकी UI pages जैसे Color पूरा कीजिए!
+

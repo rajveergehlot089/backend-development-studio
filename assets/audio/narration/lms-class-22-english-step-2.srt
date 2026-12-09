@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,066
+For daily practice, local MongoDB Compass avoids the 512MB Atlas free limit, and you can back up databases anytime using mongodump.
+

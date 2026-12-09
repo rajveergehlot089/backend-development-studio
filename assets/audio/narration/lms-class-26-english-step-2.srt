@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,058
+Never overwrite condition and erase $and!
+
+2
+00:00:04,008 --> 00:00:11,352
+For your task, refactor your view API filter builder to use andCondition and orCondition arrays.
+

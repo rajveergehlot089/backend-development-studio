@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,136
+Keep dotenv.config() at the very top!
+
+2
+00:00:04,086 --> 00:00:11,768
+For your task, build Create and View APIs for color, why_choose_us, and country.
+

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why MVC + Soft Delete? (Restaurant & Recycle Bin Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of MVC like a restaurant:\n• Route = Waiter taking the order\n• Controller = Chef deciding what to cook\n• Model = Pantry/Storekeeper fetching ingredients from MongoDB\n\nAnd Soft Delete (deleted_at) is like your computer's Recycle Bin: instead of burning a document forever, we just stamp deleted_at with today's time so we can recover it if needed!",
+    "code": "// Standard MVC Folder Map\n// server.js  -> entry point\n// src/routes/admin/material.routes.js\n// src/controllers/admin/material.controller.js\n// src/models/material.js  (has deleted_at: null)",
+    "output": "Clean separation: Routes -> Controllers -> Models",
+    "narration": "Hello! Let's understand today's entire backend revision with a simple everyday example. In a restaurant, the waiter only takes the order, the chef cooks it, and the storekeeper fetches ingredients. In Node.js MVC, Routes take the request, Controllers run the logic, and Models talk to MongoDB! And Soft Delete works just like your computer's Recycle Bin: instead of erasing a record forever, we simply set deleted_at to the current timestamp.",
+    "startFrame": 0,
+    "durationFrames": 1084
+  },
+  {
+    "title": "Strict Unique Slug Helper + Bulk Soft-Delete",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. slugify(text, { lower: true, strict: true }) turns \"Wood & Steel!\" into \"wood-steel\" (strict removes @, !, &).\n2. The while loop checks MongoDB: if \"wood-steel\" exists, it tries \"wood-steel-1\", \"wood-steel-2\".\n3. In destroy(), updateMany with { _id: { $in: req.body.id } } soft-deletes 1 or 50 selected rows in a single database call!",
+    "code": "const slugify = require(\"slugify\");\n\nasync function uniqueSlug(model, baseSlug) {\n  const clean = slugify(baseSlug, { lower: true, strict: true });\n  let slug = clean;\n  let count = 0;\n  while (await model.findOne({ slug })) {\n    count++;\n    slug = `${clean}-${count}`;\n  }\n  return slug;\n}\n\nexports.destroy = async (req, res) => {\n  const result = await MaterialModel.updateMany(\n    { _id: { $in: req.body.id } },\n    { $set: { deleted_at: Date.now() } }\n  );\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "\"Wood & Steel!\" -> \"wood-steel\" (or \"wood-steel-1\")\nmodifiedCount: 3",
+    "narration": "Now let's read the complete code step by step. First, uniqueSlug uses slugify with strict set to true, which strips special symbols like at-signs or exclamation marks. Then the while loop checks if that slug already exists in MongoDB; if it does, it appends dash-1, dash-2 until it finds a free one. Finally, in destroy, updateMany with dollar-in lets you soft-delete one or many IDs in a single query!",
+    "startFrame": 1084,
+    "durationFrames": 1001
+  },
+  {
+    "title": "Cleaning Up Multer Files When Validation Fails",
+    "badge": "Orphan File Cleanup",
+    "explanation": "Multer middleware runs BEFORE your controller saves to MongoDB.\n\nIf a user uploads photo.png, Multer saves it to uploads/ right away. If MongoDB then rejects the form (for example, duplicate name), that photo sits in uploads/ unused forever!\n\nFix: call fs.unlink(req.file.path, ...) inside your catch block to delete the orphan file.",
+    "code": "const fs = require(\"fs\");\n\ntry {\n  const saved = await new MaterialModel(dataSave).save();\n  return res.send({ _status: true, _data: saved });\n} catch (err) {\n  if (req.file) {\n    fs.unlink(req.file.path, () => {}); // remove orphan upload\n  }\n  return res.send({ _status: false, _message: \"Validation failed\" });\n}",
+    "output": "Validation failed -> orphan file removed from uploads/",
+    "narration": "Here is an important real-world detail: Multer runs before your controller's database query. If a user uploads an image and MongoDB rejects the insert due to a duplicate name, that uploaded file stays stranded in your uploads folder! Always check if req dot file exists inside your catch block and delete it with fs dot unlink.",
+    "startFrame": 2085,
+    "durationFrames": 761
+  },
+  {
+    "title": "Common Mistake: .env on GitHub & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nPushing your .env file (with live MongoDB passwords or API keys) to a public GitHub repo!\nAlways add .env to .gitignore and share only a .env.example with dummy values.\n\nPractice Task:\nRevise your backend MVC folders/APIs and complete pending Admin Panel UI pages (like Color) before frontend integration.",
+    "code": "# .gitignore\nnode_modules/\n.env\n\n# .env.example (safe to push!)\nPORT=8000\nCONNECTION_URL=mongodb://127.0.0.1:27017\nDATABASE_NAME=ecommerce_demo",
+    "output": "Task: Add .env to .gitignore + finish Admin Color UI pages",
+    "narration": "Finally, never make this security mistake: pushing your dot-env file with live database passwords to GitHub! Always list dot-env inside dot-gitignore and share only dummy keys in dot-env-dot-example. For your practice task, review your backend MVC folders and finish your pending Admin Panel UI pages like Color.",
+    "startFrame": 2846,
+    "durationFrames": 755
+  }
+]

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:15,777
+Whenever an API fails, trace it layer by layer: check the mount path in server.js, verify GET vs POST in routes, log req.body inside the controller, and check the model query.
+

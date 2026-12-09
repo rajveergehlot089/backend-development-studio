@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:09.278
+Edit एक बार में एक ही record का होता है, इसलिए /update/:id रखते हैं।
+
+00:00:09.278 --> 00:00:19.961
+लेकिन delete या status change कई checkboxes चुनकर एक साथ भी हो सकता है, इसलिए /delete और /change-status में /:id नहीं रखते!
+
+05:33:36.100 --> 05:33:48.330
+यहाँ material.routes.js में हमने सभी 6 routes mount किए और .env में PORT और DATABASE_NAME रखा ताकि settings एक जगह रहें।
+
+08:59:12.100 --> 08:59:15.580
+Bulk routes पर /:id मत लगाइए!
+
+08:59:15.530 --> 08:59:22.193
+आज का task: अपना api/ workspace और 6 admin routes तैयार कीजिए।

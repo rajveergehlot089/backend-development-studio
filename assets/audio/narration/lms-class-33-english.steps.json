@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why upload.none()? (Parcel Scanner Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "express.json() only understands JSON boxes, and express.urlencoded() only understands simple form envelopes.\n\nWhen React or Postman sends FormData (form-data), Express says \"I can't open this!\" and leaves req.body empty.\n\nAdding upload.none() on text-only routes (like Color) acts like a universal scanner so your API accepts JSON, urlencoded, AND form-data!",
+    "code": "// Without upload.none(): Postman form-data -> req.body is undefined!\n// With upload.none(): Postman form-data -> req.body works!\nconst multer = require(\"multer\");\nconst upload = multer();\n\nrouter.post(\"/create\", upload.none(), colorController.create);",
+    "output": "req.body -> { name: 'Ocean Blue', code: '#0284c7' }",
+    "narration": "Welcome! Think of Express middleware like a parcel scanner. express dot json only opens JSON boxes, so when React or Postman sends form-data, req dot body comes out empty! By adding Multer's upload dot none middleware on text-only routes like Color, your API can cleanly read JSON, urlencoded, AND form-data.",
+    "startFrame": 0,
+    "durationFrames": 817
+  },
+  {
+    "title": "Complete Color Model, Route & Pipeline Status Toggle",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Color Schema stores name, hex code (e.g. #0284c7), slug, order, status, and soft-delete deleted_at.\n2. changeStatus uses ONE updateMany query with an aggregation pipeline [$not: \"$status\"] and { updatePipeline: true } — no slow for-loops needed!",
+    "code": "const colorSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  code: { type: String, required: true },\n  slug: String,\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null },\n});\n\nexports.changeStatus = async (req, res) => {\n  const result = await ColorModel.updateMany(\n    { _id: req.body.id },\n    [{ $set: { status: { $not: \"$status\" }, updated_at: Date.now() } }],\n    { updatePipeline: true }\n  );\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "Active -> Inactive (or Inactive -> Active) in 1 DB query!",
+    "narration": "Now let's look at the complete Color module code. The schema adds a hex code field alongside name so the frontend can display color swatches. In changeStatus, instead of looping through IDs one by one, we pass an aggregation pipeline using dollar-not status and updatePipeline true to flip every selected record in a single database call!",
+    "startFrame": 817,
+    "durationFrames": 767
+  },
+  {
+    "title": "Preserving Old Images on Partial Update (if req.file)",
+    "badge": "Safe Image Update",
+    "explanation": "Suppose you edit a Category's name from \"Mens\" to \"Men's Wear\" without uploading a new photo.\n\nIf you don't check if (req.file), req.file.filename crashes or overwrites the old image with null!\n\nWrapping it in if (req.file) keeps the existing photo safe.",
+    "code": "exports.update = async (req, res) => {\n  const dataSave = {\n    name: req.body.name,\n    updated_at: Date.now(),\n  };\n  // Only replace image if user actually uploaded a new one!\n  if (req.file) {\n    dataSave.image = req.file.filename;\n  }\n  await CategoryModel.updateOne({ _id: req.params.id }, { $set: dataSave });\n  return res.send({ _status: true, _message: \"Updated!\" });\n};",
+    "output": "Updated name while keeping existing category image intact!",
+    "narration": "Here is a very common real-world case: suppose the admin edits only a category's name without uploading a new photo. If you assign req dot file dot filename without checking, your server crashes! Always wrap it inside if req dot file so the existing image stays untouched when no new file is sent.",
+    "startFrame": 1584,
+    "durationFrames": 688
+  },
+  {
+    "title": "Common Mistake & Integration Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nUsing findById(req.params.id) in details APIs — findById ignores deleted_at: null and returns soft-deleted items! Always use findOne({ _id: req.params.id, deleted_at: null }).\n\nPractice Task:\nBuild the Color MVC module, add if (req.file) guards to Category & WhyChooseUs updates, and prepare the React Admin Panel for integration.",
+    "code": "// WRONG: returns soft-deleted items too!\nawait ColorModel.findById(req.params.id);\n\n// RIGHT: hides soft-deleted records\nawait ColorModel.findOne({ _id: req.params.id, deleted_at: null });",
+    "output": "Task: Finish Color module + if (req.file) image guards",
+    "narration": "One final tip: never use findById in your details API because it still returns soft-deleted records! Always use findOne with deleted_at set to null. For your task, complete the Color module, add if req dot file guards to your update APIs, and get your React Admin Panel ready for integration.",
+    "startFrame": 2272,
+    "durationFrames": 755
+  }
+]

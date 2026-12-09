@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:10.193
+Native MongoDB में find() सीधे array नहीं देता — इसलिए .toArray() लगाना पड़ता है।
+
+00:00:10.193 --> 00:00:18.556
+और दूसरी बात: MongoDB में _id एक special ObjectId होता है, normal string नहीं!
+
+00:00:18.556 --> 00:00:26.636
+इसलिए URL से आई ID को हमेशा new mongodb.ObjectId() में बदलना ज़रूरी है।
+
+07:24:48.100 --> 07:24:51.207
+अब update API देखिए।
+
+07:24:51.157 --> 07:24:59.507
+URL से :id लेकर ObjectId बनाया और दूसरे object में $set: request.body लिख दिया।
+
+07:24:59.507 --> 07:25:05.242
+फिर result.modifiedCount > 0 check करके साफ message भेज दिया!
+
+07:25:05.242 --> 07:25:16.737
+इसी तरह deleteOne और findOne भी काम करते हैं, और सारे functions को controller file में रखकर module.exports से export कर देते हैं।
+
+15:24:48.100 --> 15:24:59.093
+अगर नया PUT route लिखने के बाद भी Postman 'Cannot PUT' दिखाए, तो पहले check कीजिए कि आपने Ctrl+S से file save की है या नहीं!
+
+18:30:00.100 --> 18:30:06.274
+बिना ObjectId लगाए updateOne या deleteOne कभी match नहीं करेगा!
+
+18:30:06.224 --> 18:30:14.149
+आज का task: testimonials और user दोनों modules के लिए सभी 5 CRUD APIs बनाइए।

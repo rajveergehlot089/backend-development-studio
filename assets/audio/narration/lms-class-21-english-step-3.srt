@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,829
+If a field from req dot body isn't saving, check your Schema first!
+
+2
+00:00:05,779 --> 00:00:11,990
+For your task, build 10 Mongoose APIs across 10 e-commerce modules.
+

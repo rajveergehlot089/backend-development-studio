@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,433
+Default multer strips file extensions, so we use diskStorage with crypto.randomBytes for unique names and path.extname to preserve .jpg or .png extensions!
+

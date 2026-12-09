@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:05,727
+A slug works like a unique URL username.
+
+3
+00:00:05,727 --> 00:00:13,122
+If 'wooden' already exists, our while-loop automatically tries 'wooden-1', 'wooden-2'.
+
+4
+00:00:13,122 --> 00:00:22,029
+And never set unique: true on a schema that uses soft deletes, because soft-deleted rows would still block new records!
+

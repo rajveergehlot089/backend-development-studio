@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Connecting Express to MongoDB (Bridge & Translator Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Your Express server (port 8000) and MongoDB (port 27017) are two separate programs.\n\n1. dbconfig/database.js builds the bridge using new MongoClient(url).\n2. cors() lets your React frontend (port 5173) talk to Express.\n3. express.json() translates incoming Postman/React JSON into request.body!",
+    "code": "// dbconfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://127.0.0.1:27017\");\n\nasync function main() {\n  await client.connect();\n  return client.db(\"Offline_Batches\");\n}\nmodule.exports = main;",
+    "output": "Connected to MongoDB database: Offline_Batches",
+    "narration": "नमस्ते दोस्तों! आपका Express server और MongoDB दो अलग programs हैं। dbconfig/database.js उन दोनों के बीच पुल बनाता है! वहीं cors() React को अनुमति देता है, और express.json() आने वाले JSON को request.body में बदल देता है।",
+    "startFrame": 0,
+    "durationFrames": 738
+  },
+  {
+    "title": "Native insertOne API with .then() & .catch()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Await database() to get the db object.\n2. Call db.collection('categories').insertOne(data).\n3. Use .then() for success and .catch() for errors.\n4. Return _status, _message, _data (leading underscores prevent Axios res.data.data confusion!).",
+    "code": "server.use(cors());\nserver.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/api/admin/category/create\", async (request, response) => {\n  const db = await database();\n  db.collection(\"categories\")\n    .insertOne({ name: \"mens\", slug: \"mens\" })\n    .then((result) =>\n      response.send({ _status: true, _message: \"Record created\", _data: result })\n    )\n    .catch(() =>\n      response.send({ _status: false, _message: \"Something went wrong\", _data: null })\n    );\n});",
+    "output": "{ _status: true, _message: 'Record created', _data: { insertedId: '...' } }",
+    "narration": "अब पूरा code देखिए। पहले server.use से तीनों middleware लगाए। फिर create route में database() को await किया और categories collection में insertOne चलाया। Success होने पर .then() में _status: true भेजा — underscore लगाने से React के Axios में res.data.data लिखने का झंझट नहीं रहता!",
+    "startFrame": 738,
+    "durationFrames": 817
+  },
+  {
+    "title": "Query String (GET) vs Request Body (POST)",
+    "badge": "GET vs POST Payloads",
+    "explanation": "• GET puts data in the URL (?name=mens), which is visible to everyone.\n• POST hides data inside the request body, making it safer and cleaner for create and view APIs.",
+    "code": "// GET:  /api/search?name=mens  -> request.query.name\n// POST: /api/create            -> request.body.name",
+    "output": "POST hides payload inside request body",
+    "narration": "GET request में data URL में दिखता है, जबकि POST में data body के अंदर छिपा रहता है — इसलिए company projects में create और view के लिए ज़्यादातर POST इस्तेमाल होता है।",
+    "startFrame": 1555,
+    "durationFrames": 412
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nForgetting server.use(express.json()) — request.body stays undefined!\n\nPractice Task:\nBuild 5 native MongoDB create APIs using .then().catch() for 5 different modules.",
+    "code": "// Always include both body parsers before your routes:\nserver.use(express.json());\nserver.use(express.urlencoded({ extended: true }));",
+    "output": "Task: Build 5 native insertOne create APIs",
+    "narration": "अगर request.body undefined आ रहा है, तो पक्का आपने express.json() नहीं लगाया! आज का task: 5 अलग modules के लिए native insertOne create APIs बनाइए।",
+    "startFrame": 1967,
+    "durationFrames": 485
+  }
+]

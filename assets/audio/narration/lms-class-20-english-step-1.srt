@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,251
+Now look at the update API.
+
+2
+00:00:03,201 --> 00:00:16,742
+We convert request dot params dot id into an ObjectId, pass dollar-set request dot body as the update, and check modifiedCount greater than zero to confirm a change occurred.
+
+3
+00:00:16,742 --> 00:00:24,568
+DeleteOne and findOne follow the same pattern, and we export all functions cleanly from a controller file.
+

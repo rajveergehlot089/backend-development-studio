@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,158
+याद रखिए: हर early res.send() के आगे return ज़रूर लगाइए!
+
+2
+00:00:06,108 --> 00:00:15,077
+आज का task: native MongoDB के insertOne, find, updateOne, और deleteOne queries revise कीजिए।
+

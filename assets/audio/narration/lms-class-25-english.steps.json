@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Math.ceil & .countDocuments()? (Bus Seats Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Suppose 20 students need buses, and each bus holds 15 students.\n\n20 / 15 = 1.33 buses. If you used Math.round(1.33), it would say 1 bus — leaving 5 students stranded!\n\nMath.ceil(1.33) rounds UP to 2 buses! And .countDocuments() counts rows directly in MongoDB without loading all documents into RAM.",
+    "code": "const totalRecords = await MaterialModel.find(condition).countDocuments();\nconst totalPages = Math.ceil(totalRecords / limit);",
+    "output": "20 records / 15 per page -> totalPages = 2",
+    "narration": "Hello! Suppose 20 students need buses that hold 15 each: 20 divided by 15 is 1.33. Math.round would give 1 bus, stranding 5 students! Always use Math.ceil so the last partial page is never dropped, and use dot countDocuments() for fast counting.",
+    "startFrame": 0,
+    "durationFrames": 729
+  },
+  {
+    "title": "Pagination Metadata + Comparison & Logical Operators",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Return _paginate: { currentPage, totalPages, totalRecords } for React pagination.\n2. Comparison operators: $gt, $gte, $lt, $lte.\n3. Logical $or matches if ANY condition inside the array is true!",
+    "code": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst filter = { $or: [{ order: { $gte: 6 } }, { status: 0 }] };\nconst totalRecords = await MaterialModel.find(filter).countDocuments();\nconst data = await MaterialModel.find(filter).limit(limit).skip(skip);\n\nreturn res.send({\n  _status: true,\n  _data: data,\n  _paginate: { currentPage: page, totalPages: Math.ceil(totalRecords / limit), totalRecords },\n});",
+    "output": "_paginate: { currentPage: 1, totalPages: 2, totalRecords: 20 }",
+    "narration": "Look at the full code: we count matching documents with countDocuments(), calculate totalPages using Math.ceil, and combine comparison operators like dollar-gte with dollar-or for flexible queries.",
+    "startFrame": 729,
+    "durationFrames": 443
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nUsing Math.round() for totalPages or loading all rows just to read .length.\n\nPractice Task:\nAdd _paginate metadata with .countDocuments() and test $gte and $or filters in Postman.",
+    "code": "// Always: Math.ceil(totalRecords / limit)",
+    "output": "Task: Add _paginate & test $gte / $or in Postman",
+    "narration": "Always use Math.ceil and countDocuments()! For your task, add _paginate metadata to your view API and test $gte and $or filters.",
+    "startFrame": 1172,
+    "durationFrames": 423
+  }
+]

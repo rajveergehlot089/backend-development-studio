@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,717
+अगर request.body undefined आ रहा है, तो पक्का आपने express.json() नहीं लगाया!
+
+2
+00:00:07,667 --> 00:00:14,884
+आज का task: 5 अलग modules के लिए native insertOne create APIs बनाइए।
+

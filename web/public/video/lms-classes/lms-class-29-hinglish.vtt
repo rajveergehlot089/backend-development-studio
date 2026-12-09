@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:13.131
+एक बहुत common bug: अगर आपने dotenv.config() से पहले database.js require कर लिया, तो process.env खाली मिलेगा!
+
+00:00:13.131 --> 00:00:21.069
+इसलिए require('dotenv').config() हमेशा server.js की पहली line होनी चाहिए।
+
+05:52:00.100 --> 05:52:15.861
+फिर हमने generate_unique_slug को common_functions.js में निकाला ताकि Material, Category, Brand सब इसे reuse कर सकें, और Material Create + View APIs पूरी कीं!
+
+10:16:24.100 --> 10:16:28.766
+dotenv.config() को हमेशा सबसे ऊपर रखिए!
+
+10:16:28.716 --> 10:16:37.298
+आज का task: color, why_choose_us, और country के लिए Create और View APIs बनाइए।

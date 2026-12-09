@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:09.342
+सोचिए एक restaurant का waiter एक ही table पर एक order के दो-दो bill ले आए तो क्या होगा?
+
+00:00:09.342 --> 00:00:16.146
+Express में भी एक request पर सिर्फ एक बार res.send() चल सकता है!
+
+00:00:16.146 --> 00:00:25.425
+अगर आपने if के अंदर return नहीं लगाया, तो नीचे वाला res.send() भी चल जाएगा और server crash हो जाएगा!
+
+07:04:48.100 --> 07:04:50.743
+अब सही तरीका देखिए।
+
+07:04:50.693 --> 07:05:02.175
+जैसे ही if block में !req.body true होता है, return res.send() तुरंत function को वहीं रोक देता है, तो नीचे वाला code चलता ही नहीं!
+
+07:05:02.175 --> 07:05:08.128
+और कभी भी एक ही scope में const data दो बार declare मत कीजिए।
+
+12:41:12.100 --> 12:41:20.001
+एक और आम confusion: Chrome के address bar में URL डालने पर हमेशा GET request जाती है!
+
+12:41:19.951 --> 12:41:29.100
+अगर आपका route app.post है, तो browser में 'Cannot GET' दिखेगा — POST routes को हमेशा Postman में test करें।
+
+17:27:12.100 --> 17:27:18.158
+याद रखिए: हर early res.send() के आगे return ज़रूर लगाइए!
+
+17:27:18.108 --> 17:27:27.077
+आज का task: native MongoDB के insertOne, find, updateOne, और deleteOne queries revise कीजिए।

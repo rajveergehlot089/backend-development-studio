@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.840
+मान लीजिए आपने 'Cotton' नाम की category delete करके Recycle Bin में डाल दी।
+
+00:00:08.840 --> 00:00:14.896
+अगर कल को आप फिर से 'Cotton' बनाना चाहें, तो system को रोकना नहीं चाहिए!
+
+00:00:14.896 --> 00:00:23.402
+इसलिए हम custom validator में deleted_at: null वाले सिर्फ active records ही check करते हैं।
+
+06:31:12.100 --> 06:31:14.781
+अब पूरा Schema देखिए।
+
+06:31:14.731 --> 06:31:23.842
+हमने order, status, created_at, updated_at, और deleted_at: null जोड़ा।
+
+06:31:23.842 --> 06:31:32.966
+फिर match regex से check किया कि नाम में 2 से 15 अक्षर ही हों, और custom validator से active duplicate रोका!
+
+12:21:36.100 --> 12:21:46.359
+URL slugs को unique रखने के लिए अगर 'cotton' पहले से मौजूद है, तो while loop उसे 'cotton-1', 'cotton-2' बना देता है।
+
+15:14:24.100 --> 15:14:29.642
+Duplicate check में हमेशा deleted_at: null ज़रूर लगाइए!
+
+15:14:29.592 --> 15:14:37.402
+आज का task: अपने schemas में 5 standard fields, regex, और custom validator जोड़िए।

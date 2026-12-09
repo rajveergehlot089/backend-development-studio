@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Why MVC + Soft Delete? (Restaurant & Recycle Bin Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of MVC like a restaurant:\n• Route = Waiter taking the order\n• Controller = Chef deciding what to cook\n• Model = Pantry/Storekeeper fetching ingredients from MongoDB\n\nAnd Soft Delete (deleted_at) is like your computer's Recycle Bin: instead of burning a document forever, we just stamp deleted_at with today's time so we can recover it if needed!",
+    "code": "// Standard MVC Folder Map\n// server.js  -> entry point\n// src/routes/admin/material.routes.js\n// src/controllers/admin/material.controller.js\n// src/models/material.js  (has deleted_at: null)",
+    "output": "Clean separation: Routes -> Controllers -> Models",
+    "narration": "नमस्ते दोस्तों! चलिए आज के पूरे backend revision को एक simple example से समझते हैं। किसी भी restaurant में waiter सिर्फ order लेता है, chef उसे बनाता है, और storekeeper सामान लाता है। बिल्कुल वैसे ही Node.js में Route order लेता है, Controller logic चलाता है, और Model MongoDB से data लाता है! और Soft Delete आपके laptop के Recycle Bin जैसा है — data को हमेशा के लिए मिटाने की जगह हम बस deleted_at में time डाल देते हैं!",
+    "startFrame": 0,
+    "durationFrames": 1200
+  },
+  {
+    "title": "Strict Unique Slug Helper + Bulk Soft-Delete",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. slugify(text, { lower: true, strict: true }) turns \"Wood & Steel!\" into \"wood-steel\" (strict removes @, !, &).\n2. The while loop checks MongoDB: if \"wood-steel\" exists, it tries \"wood-steel-1\", \"wood-steel-2\".\n3. In destroy(), updateMany with { _id: { $in: req.body.id } } soft-deletes 1 or 50 selected rows in a single database call!",
+    "code": "const slugify = require(\"slugify\");\n\nasync function uniqueSlug(model, baseSlug) {\n  const clean = slugify(baseSlug, { lower: true, strict: true });\n  let slug = clean;\n  let count = 0;\n  while (await model.findOne({ slug })) {\n    count++;\n    slug = `${clean}-${count}`;\n  }\n  return slug;\n}\n\nexports.destroy = async (req, res) => {\n  const result = await MaterialModel.updateMany(\n    { _id: { $in: req.body.id } },\n    { $set: { deleted_at: Date.now() } }\n  );\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "\"Wood & Steel!\" -> \"wood-steel\" (or \"wood-steel-1\")\nmodifiedCount: 3",
+    "narration": "अब पूरा code ध्यान से देखिए। पहले uniqueSlug function में slugify के साथ strict: true लगाने से सारे special characters जैसे @ या ! साफ हो जाते हैं। फिर while loop check करता है कि क्या यह slug पहले से मौजूद है — अगर हाँ, तो यह उसके आगे -1, -2 जोड़ देता है। और destroy API में updateMany के अंदर dollar in लगाने से आप एक या दस IDs एक ही बार में soft delete कर सकते हैं!",
+    "startFrame": 1200,
+    "durationFrames": 1083
+  },
+  {
+    "title": "Cleaning Up Multer Files When Validation Fails",
+    "badge": "Orphan File Cleanup",
+    "explanation": "Multer middleware runs BEFORE your controller saves to MongoDB.\n\nIf a user uploads photo.png, Multer saves it to uploads/ right away. If MongoDB then rejects the form (for example, duplicate name), that photo sits in uploads/ unused forever!\n\nFix: call fs.unlink(req.file.path, ...) inside your catch block to delete the orphan file.",
+    "code": "const fs = require(\"fs\");\n\ntry {\n  const saved = await new MaterialModel(dataSave).save();\n  return res.send({ _status: true, _data: saved });\n} catch (err) {\n  if (req.file) {\n    fs.unlink(req.file.path, () => {}); // remove orphan upload\n  }\n  return res.send({ _status: false, _message: \"Validation failed\" });\n}",
+    "output": "Validation failed -> orphan file removed from uploads/",
+    "narration": "एक बहुत ज़रूरी बात: Multer हमेशा controller के database query से पहले चलता है। मान लीजिए user ने image upload की और बाद में नाम duplicate होने से database में save fail हो गया — तो वो image folder में बेकार पड़ी रहेगी! इसलिए catch block में if req.file check करके fs.unlink से उस file को delete कर देना चाहिए।",
+    "startFrame": 2283,
+    "durationFrames": 844
+  },
+  {
+    "title": "Common Mistake: .env on GitHub & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nPushing your .env file (with live MongoDB passwords or API keys) to a public GitHub repo!\nAlways add .env to .gitignore and share only a .env.example with dummy values.\n\nPractice Task:\nRevise your backend MVC folders/APIs and complete pending Admin Panel UI pages (like Color) before frontend integration.",
+    "code": "# .gitignore\nnode_modules/\n.env\n\n# .env.example (safe to push!)\nPORT=8000\nCONNECTION_URL=mongodb://127.0.0.1:27017\nDATABASE_NAME=ecommerce_demo",
+    "output": "Task: Add .env to .gitignore + finish Admin Color UI pages",
+    "narration": "आखिर में सबसे बड़ी security गलती: कभी भी अपनी .env file को GitHub पर push मत कीजिए, वरना आपके database का password सबको दिख जाएगा! हमेशा .env को .gitignore में डालिए। और आज का task: अपने सभी backend MVC folders revise कीजिए और Admin Panel के बाकी UI pages जैसे Color पूरा कीजिए!",
+    "startFrame": 3127,
+    "durationFrames": 859
+  }
+]

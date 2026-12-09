@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,861
+Mongoose में कभी भी .toArray() मत लगाइए वरना error आ जाएगा!
+
+2
+00:00:05,811 --> 00:00:13,131
+आज का task: अपने models और controllers को MVC folders में organize कीजिए।
+

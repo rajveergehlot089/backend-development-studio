@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,227
+एक असली e-commerce backend में Admin और Website दो अलग portals होते हैं।
+
+2
+00:00:07,177 --> 00:00:18,247
+इसलिए server.js में /api/admin और /api/website अलग-अलग mount करने से code बिल्कुल साफ और सुरक्षित रहता है!
+

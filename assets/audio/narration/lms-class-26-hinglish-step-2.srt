@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:05,900
+condition को दोबारा assign करके $and को overwrite मत कीजिए!
+
+2
+00:00:05,850 --> 00:00:12,860
+आज का task: अपनी view API में andCondition और orCondition arrays लगाइए।
+

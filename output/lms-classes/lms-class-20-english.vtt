@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:10.050
+In the native MongoDB driver, dot find() returns a cursor instead of a list, so you must call dot toArray().
+
+00:00:10.050 --> 00:00:22.354
+Also, MongoDB stores underscore-id as a special ObjectId, not plain text — so always wrap URL IDs with new mongodb dot ObjectId().
+
+06:12:48.100 --> 06:12:51.251
+Now look at the update API.
+
+06:12:51.201 --> 06:13:04.742
+We convert request dot params dot id into an ObjectId, pass dollar-set request dot body as the update, and check modifiedCount greater than zero to confirm a change occurred.
+
+06:13:04.742 --> 06:13:12.568
+DeleteOne and findOne follow the same pattern, and we export all functions cleanly from a controller file.
+
+13:02:24.100 --> 13:02:30.571
+If Postman says Cannot PUT right after you add a route, check that you saved the file!
+
+13:02:30.521 --> 13:02:34.701
+Unsaved files keep Nodemon running old routes.
+
+16:00:48.100 --> 16:00:55.547
+Without new mongodb dot ObjectId(), updateOne and deleteOne will match zero documents!
+
+16:00:55.497 --> 16:01:02.047
+For your task, build all 5 APIs for both testimonials and user modules.

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,781
+अब पूरा Schema देखिए।
+
+2
+00:00:02,731 --> 00:00:11,842
+हमने order, status, created_at, updated_at, और deleted_at: null जोड़ा।
+
+3
+00:00:11,842 --> 00:00:20,966
+फिर match regex से check किया कि नाम में 2 से 15 अक्षर ही हों, और custom validator से active duplicate रोका!
+

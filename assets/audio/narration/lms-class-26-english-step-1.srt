@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:10,516
+Here we push dynamic filters into andCondition and orCondition, then attach condition.$and and condition.$or only when non-empty.
+
+2
+00:00:10,466 --> 00:00:15,948
+You can reuse this exact builder across all catalog modules!
+

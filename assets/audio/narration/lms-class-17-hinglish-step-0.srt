@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:26,185
+किसी बड़े office में जैसे receptionist आपको सही department भेजती है, security guard ID check करता है, officer काम करता है, और store room से file आती है — बिल्कुल वैसे ही Express में request server.js से routes, फिर middleware, फिर controller, और आखिर में model से होते हुए MongoDB तक जाती है!
+

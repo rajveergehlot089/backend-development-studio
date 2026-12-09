@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:09,372
+Native MongoDB lets anyone insert any fields, whereas Mongoose enforces a strict Schema.
+
+3
+00:00:09,372 --> 00:00:25,063
+Even better, Mongoose gives us relational references: instead of repeating a category's name inside 1,000 products, you store just category_id and use dot populate() to fetch its name automatically!
+

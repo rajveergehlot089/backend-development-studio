@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,573
+Now read the full code.
+
+2
+00:00:02,523 --> 00:00:08,669
+First we register cors, express dot json, and urlencoded middleware.
+
+3
+00:00:08,669 --> 00:00:23,175
+Inside the create route, we await database(), call insertOne on the categories collection, and handle success in dot-then and failures in dot-catch using _status, _message, and _data.
+

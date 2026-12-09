@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,330
+यहाँ material.routes.js में हमने सभी 6 routes mount किए और .env में PORT और DATABASE_NAME रखा ताकि settings एक जगह रहें।
+

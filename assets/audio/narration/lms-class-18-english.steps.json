@@ -1,0 +1,42 @@
+[
+  {
+    "title": "One Request, One Response (Waiter Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "Think of a restaurant waiter: for one order, the waiter can bring ONE bill.\n\nIn Express, if you call res.send() inside an if-block WITHOUT 'return', JavaScript keeps running and calls res.send() a second time below — crashing your server with 'Cannot set headers after they are sent'!",
+    "code": "// WRONG: calls res.send() TWICE!\nif (!req.body) {\n  res.send({ status: false }); // forgot return!\n}\nres.send({ status: true });    // CRASH!",
+    "output": "Error: Cannot set headers after they are sent to the client",
+    "narration": "Hello! Imagine a restaurant waiter bringing two separate bills for a single order! In Express, you can only send ONE response per HTTP request. If you call res dot send inside an if-block without 'return', JavaScript keeps going and calls res dot send a second time — crashing your server!",
+    "startFrame": 0,
+    "durationFrames": 714
+  },
+  {
+    "title": "Fixing Early Exits with return res.send()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Always write 'return res.send(...)' inside validation guards so the function exits immediately.\n2. Never redeclare 'const data' twice in the same block.\n3. Mongoose models need mongoose.Schema(...) + mongoose.model('collection', schema) + module.exports.",
+    "code": "app.post(\"/about\", (req, res) => {\n  if (!req.body) {\n    return res.send({ status: false, message: \"Body missing\", data: null });\n  }\n  const data = [{ name: \"WsCube\" }];\n  return res.send({ status: true, message: \"Success\", data });\n});",
+    "output": "{ status: true, message: 'Success', data: [{ name: 'WsCube' }] }",
+    "narration": "Here is the clean fix: putting 'return' before res dot send inside the if-block immediately stops the function, so the second response below never runs! Also make sure you never redeclare const data twice in the same scope.",
+    "startFrame": 714,
+    "durationFrames": 515
+  },
+  {
+    "title": "Why Browser Shows 'Cannot GET /about'",
+    "badge": "GET vs POST Testing",
+    "explanation": "When you type localhost:5000/about in Chrome, the browser ALWAYS sends a GET request.\n\nIf your route is app.post('/about', ...), Chrome says 'Cannot GET /about' — test POST, PUT, and DELETE routes in Postman!",
+    "code": "// Browser URL bar -> sends GET\n// Postman -> lets you pick POST, PUT, DELETE + JSON body!",
+    "output": "Postman POST http://localhost:5000/about -> 200 OK",
+    "narration": "Another common surprise for beginners: typing a URL into your browser always sends a GET request. If your route uses app dot post, test it in Postman, not the browser address bar!",
+    "startFrame": 1229,
+    "durationFrames": 431
+  },
+  {
+    "title": "Common Mistake & Revision Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nForgetting 'return' before res.send() in error checks.\n\nPractice Task:\nRevise native MongoDB queries (insertOne, find().toArray(), updateOne, deleteOne) using db.collection().",
+    "code": "// Always: return res.send({ status: false, message: 'Error' });",
+    "output": "Task: Revise native MongoDB CRUD queries",
+    "narration": "Always put 'return' before early res dot send calls! For your practice task, review native MongoDB queries: insertOne, find, updateOne, and deleteOne.",
+    "startFrame": 1660,
+    "durationFrames": 456
+  }
+]

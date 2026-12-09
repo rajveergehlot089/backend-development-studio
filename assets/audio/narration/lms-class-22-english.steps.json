@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Dropdown API vs Table API (Menu Card Analogy)",
+    "badge": "Real-Life Analogy",
+    "explanation": "A dropdown only needs two things: _id and name (like a quick index).\n\nAn admin table needs everything: order, status, dates, pagination, and filters.\n\nKeeping dropdown APIs separate from table APIs keeps your app super fast!",
+    "code": "// Lightweight dropdown: MaterialModel.find({ status: true }).select('name')\n// Full admin table:     MaterialModel.find(filter).sort(...).limit(15)",
+    "output": "Fast dropdowns without heavy unused fields",
+    "narration": "Hello! A dropdown only needs an item's id and name, while an admin table needs status, dates, sorting, and pagination. Keeping lightweight dropdown APIs separate from full table APIs keeps your frontend fast!",
+    "startFrame": 0,
+    "durationFrames": 544
+  },
+  {
+    "title": "MVC Model, Optional Chaining & Details API",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Put schemas in src/models/material.js with custom required messages & defaults.\n2. In Mongoose, Model.find() returns an array directly — NO .toArray() needed!\n3. Use req.body?.slug (optional chaining) so empty requests don't crash.\n4. Fetch a single item with findOne({ _id: req.params.id }) or findById(req.params.id).",
+    "code": "// src/models/material.js\nconst materialSchema = new mongoose.Schema({\n  name: { type: String, required: [true, \"Name is required\"] },\n  status: { type: Boolean, default: 1 },\n});\nmodule.exports = mongoose.model(\"materials\", materialSchema);\n\n// src/controllers/material.js\nexports.view = async (req, res) => {\n  const filter = req.body?.slug ? { slug: req.body.slug } : {};\n  const data = await MaterialModel.find(filter);\n  return res.send({ _status: true, _data: data });\n};\nexports.details = async (req, res) => {\n  const item = await MaterialModel.findById(req.params.id);\n  return res.send({ _status: Boolean(item), _data: item });\n};",
+    "output": "Returns matching array in view and single object in details",
+    "narration": "Look at the MVC setup: src/models/material.js defines custom required messages and default status. Inside the controller, Mongoose's dot find() returns an array directly, and optional chaining req.body?.slug safely handles empty request bodies.",
+    "startFrame": 544,
+    "durationFrames": 679
+  },
+  {
+    "title": "Local MongoDB Compass vs Atlas 512MB Limit",
+    "badge": "Database Backup Tip",
+    "explanation": "MongoDB Atlas free tier gives 512MB storage. For big local practice, use local MongoDB Compass and back up or restore databases anytime with mongodump / mongorestore!",
+    "code": "# Local backup command:\n# mongodump --db ecommerce_project --out ./backup",
+    "output": "Database backed up locally!",
+    "narration": "For daily practice, local MongoDB Compass avoids the 512MB Atlas free limit, and you can back up databases anytime using mongodump.",
+    "startFrame": 1223,
+    "durationFrames": 361
+  },
+  {
+    "title": "Common Mistake & Practice Task",
+    "badge": "Mistake & Task",
+    "explanation": "Common Mistake:\nCalling .toArray() on a Mongoose query — only the native MongoDB driver uses .toArray()!\n\nPractice Task:\nOrganize your models and controllers into src/models and src/controllers with view and details endpoints.",
+    "code": "// WRONG in Mongoose: await MaterialModel.find().toArray()\n// RIGHT in Mongoose: await MaterialModel.find()",
+    "output": "Task: Refactor models & controllers into MVC folders",
+    "narration": "Never call dot toArray() on a Mongoose query — that's only for the native driver! For your task, organize your models and controllers into src/models and src/controllers.",
+    "startFrame": 1584,
+    "durationFrames": 467
+  }
+]

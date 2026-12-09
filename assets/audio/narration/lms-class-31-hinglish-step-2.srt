@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,098
+Database में सिर्फ filename save कीजिए और uploads folder पहले से बना रखिए!
+
+2
+00:00:07,048 --> 00:00:14,677
+आज का task: Category, Why Choose Us, Product, और Testimonial में image upload लगाइए।
+

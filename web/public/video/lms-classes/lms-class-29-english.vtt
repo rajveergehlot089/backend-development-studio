@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:10.896
+A classic bug: requiring database.js BEFORE calling dotenv.config() leaves process.env undefined!
+
+00:00:10.896 --> 00:00:17.940
+Always put require('dotenv').config() on line 1 of server.js.
+
+04:59:12.100 --> 04:59:26.149
+Next we extracted generate_unique_slug into src/config/common_functions.js so every module can share it, and wired up the Material Create and View APIs.
+
+08:54:24.100 --> 08:54:28.136
+Keep dotenv.config() at the very top!
+
+08:54:28.086 --> 08:54:35.768
+For your task, build Create and View APIs for color, why_choose_us, and country.

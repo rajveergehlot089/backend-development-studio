@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:04,227
+Now let's look at the complete Color module code.
+
+2
+00:00:04,177 --> 00:00:11,156
+The schema adds a hex code field alongside name so the frontend can display color swatches.
+
+3
+00:00:11,156 --> 00:00:25,544
+In changeStatus, instead of looping through IDs one by one, we pass an aggregation pipeline using dollar-not status and updatePipeline true to flip every selected record in a single database call!
+

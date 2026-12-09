@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.041
+आपका Express server और MongoDB दो अलग programs हैं।
+
+00:00:08.041 --> 00:00:14.587
+dbconfig/database.js उन दोनों के बीच पुल बनाता है!
+
+00:00:14.587 --> 00:00:24.536
+वहीं cors() React को अनुमति देता है, और express.json() आने वाले JSON को request.body में बदल देता है।
+
+06:50:00.100 --> 06:50:02.704
+अब पूरा code देखिए।
+
+06:50:02.654 --> 06:50:07.100
+पहले server.use से तीनों middleware लगाए।
+
+06:50:07.100 --> 06:50:14.729
+फिर create route में database() को await किया और categories collection में insertOne चलाया।
+
+06:50:14.729 --> 06:50:27.177
+Success होने पर .then() में _status: true भेजा — underscore लगाने से React के Axios में res.data.data लिखने का झंझट नहीं रहता!
+
+14:24:00.100 --> 14:24:13.709
+GET request में data URL में दिखता है, जबकि POST में data body के अंदर छिपा रहता है — इसलिए company projects में create और view के लिए ज़्यादातर POST इस्तेमाल होता है।
+
+18:12:48.100 --> 18:12:55.717
+अगर request.body undefined आ रहा है, तो पक्का आपने express.json() नहीं लगाया!
+
+18:12:55.667 --> 18:13:02.884
+आज का task: 5 अलग modules के लिए native insertOne create APIs बनाइए।

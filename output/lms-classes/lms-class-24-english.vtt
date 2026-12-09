@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:05.727
+A slug works like a unique URL username.
+
+00:00:05.727 --> 00:00:13.122
+If 'wooden' already exists, our while-loop automatically tries 'wooden-1', 'wooden-2'.
+
+00:00:13.122 --> 00:00:22.029
+And never set unique: true on a schema that uses soft deletes, because soft-deleted rows would still block new records!
+
+06:07:12.100 --> 06:07:20.758
+When Mongoose validation fails, a for-in loop extracts a clean { field: message } object for your frontend.
+
+06:07:20.708 --> 06:07:34.081
+We also separate Admin views (newest first) from Website views (status: true, sorted by order), and switch sort rules dynamically via req.body?
+
+06:07:34.081 --> 06:07:35.721
+sorting.
+
+12:42:48.100 --> 12:42:52.331
+Never combine unique: true with soft deletes!
+
+12:42:52.281 --> 12:42:59.430
+For your task, build separate Admin and Website view APIs with unique slug generation.

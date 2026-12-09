@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:08,758
+When Mongoose validation fails, a for-in loop extracts a clean { field: message } object for your frontend.
+
+2
+00:00:08,708 --> 00:00:22,081
+We also separate Admin views (newest first) from Website views (status: true, sorted by order), and switch sort rules dynamically via req.body?
+
+3
+00:00:22,081 --> 00:00:23,721
+sorting.
+

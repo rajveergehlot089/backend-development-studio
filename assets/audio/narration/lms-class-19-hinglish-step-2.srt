@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,709
+GET request में data URL में दिखता है, जबकि POST में data body के अंदर छिपा रहता है — इसलिए company projects में create और view के लिए ज़्यादातर POST इस्तेमाल होता है।
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,308
+Never dump all your database queries inside server.js!
+
+2
+00:00:05,258 --> 00:00:08,409
+Keep each MVC layer modular.
+
+3
+00:00:08,409 --> 00:00:15,310
+For your task, complete all pending add and view MVC APIs across your modules.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:10,050
+In the native MongoDB driver, dot find() returns a cursor instead of a list, so you must call dot toArray().
+
+3
+00:00:10,050 --> 00:00:22,354
+Also, MongoDB stores underscore-id as a special ObjectId, not plain text — so always wrap URL IDs with new mongodb dot ObjectId().
+

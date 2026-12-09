@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:09.548
+Search bar में कोई पूरा नाम नहीं लिखता — अगर user 'cot' लिखे, तो 'Cotton' भी दिखना चाहिए!
+
+00:00:09.548 --> 00:00:18.698
+इसके लिए new RegExp(req.body.name, 'i') लगाते हैं, जहाँ 'i' का मतलब है case-insensitive।
+
+05:12:48.100 --> 05:13:04.570
+आज हमने पूरा e-commerce src folder design किया — admin, website, और application subfolders के साथ हर module में 6 standard APIs: create, view, details, update, change-status, और delete!
+
+09:49:12.100 --> 09:49:17.075
+Search के लिए exact string की जगह RegExp लगाइए!
+
+09:49:17.025 --> 09:49:23.314
+आज का task: पूरा src/ MVC folder structure तैयार कीजिए।

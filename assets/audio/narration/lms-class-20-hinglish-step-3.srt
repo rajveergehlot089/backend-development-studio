@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,274
+बिना ObjectId लगाए updateOne या deleteOne कभी match नहीं करेगा!
+
+2
+00:00:06,224 --> 00:00:14,149
+आज का task: testimonials और user दोनों modules के लिए सभी 5 CRUD APIs बनाइए।
+

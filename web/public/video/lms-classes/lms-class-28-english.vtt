@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:08.617
+You only edit one record at a time, so details and update take /:id in the URL.
+
+00:00:08.617 --> 00:00:19.646
+But delete and change-status often act on multiple checked rows at once — so omit /:id and accept an ID array in req.body!
+
+05:27:36.100 --> 05:27:49.758
+In material.routes.js, we define all 6 admin routes and mount them cleanly under /api/admin-panel/materials, while keeping PORT and DATABASE_NAME in .env.
+
+09:16:24.100 --> 09:16:27.667
+Keep bulk routes free of /:id!
+
+09:16:27.617 --> 09:16:37.070
+For your task, initialize your api/ workspace with .env, database.js, and the 6 stubbed admin routes.

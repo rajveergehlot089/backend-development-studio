@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,761
+अब Color module का पूरा code देखिए।
+
+2
+00:00:03,711 --> 00:00:11,198
+Schema में हमने name के साथ hex code जोड़ा है ताकि frontend पर color swatch दिख सके।
+
+3
+00:00:11,198 --> 00:00:25,695
+और changeStatus API में बिना कोई loop लगाए सिर्फ एक ही updateMany query में dollar not status और updatePipeline: true लिखकर हम एक साथ कई rows का status flip कर सकते हैं!
+
