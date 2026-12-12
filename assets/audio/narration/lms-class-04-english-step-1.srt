@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:09,553
+To read req.body, always enable express.json() and express.urlencoded() above your routes.
+
+2
+00:00:09,503 --> 00:00:16,925
+Wrapping handlers in try/catch guarantees clean JSON error responses instead of server crashes.
+

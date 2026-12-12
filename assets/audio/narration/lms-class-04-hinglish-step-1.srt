@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,738
+req.body पढ़ने के लिए express.json() और urlencoded ज़रूर लगाइए।
+
+2
+00:00:06,688 --> 00:00:14,613
+और हर handler को try-catch में रखने से कोई unexpected bug आने पर भी server crash नहीं होता!
+

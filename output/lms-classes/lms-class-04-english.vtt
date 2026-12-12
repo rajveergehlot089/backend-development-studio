@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:20.805
+There are 3 ways to send input to Express: req.query in the URL query string, req.params in the URL path like /product/5, and req.body sealed inside the request body — which keeps sensitive data out of browser history.
+
+05:46:48.100 --> 05:46:57.553
+To read req.body, always enable express.json() and express.urlencoded() above your routes.
+
+05:46:57.503 --> 05:47:04.925
+Wrapping handlers in try/catch guarantees clean JSON error responses instead of server crashes.
+
+10:29:12.100 --> 10:29:21.475
+If req.body is undefined, check that server.use(express.json()) is placed above your routes!

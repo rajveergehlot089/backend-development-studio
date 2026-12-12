@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:04,540
+Let's look at project setup and CommonJS modules.
+
+2
+00:00:04,490 --> 00:00:12,953
+Running npm init dash-y creates package.json, and nodemon auto-restarts your server on save.
+
+3
+00:00:12,953 --> 00:00:25,883
+To share code across files, export functions with module.exports in data.js and import them with require('./data.js') in server.js.
+

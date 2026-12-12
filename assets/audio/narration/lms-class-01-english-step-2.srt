@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,675
+Remember: always start local file paths with dot-slash ('./') inside require(), otherwise Node searches node_modules and throws an error!
+

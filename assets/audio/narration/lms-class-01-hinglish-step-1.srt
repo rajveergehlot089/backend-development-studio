@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:03,555
+अब setup और CommonJS समझिए।
+
+2
+00:00:03,505 --> 00:00:14,188
+npm init -y से package.json बनती है और nodemon file save करते ही server को खुद restart कर देता है।
+
+3
+00:00:14,188 --> 00:00:27,255
+फिर data.js में module.exports से functions को बाहर भेजते हैं और server.js में require('./data.js') से उन्हें बुला लेते हैं!
+

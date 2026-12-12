@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:04,058
+Welcome to Class 1 of Backend Development!
+
+2
+00:00:04,008 --> 00:00:12,771
+Normally JavaScript only runs inside your browser, but Node.js lets us run JavaScript on a server.
+
+3
+00:00:12,771 --> 00:00:21,352
+Building our own backend gives us full control to return clean, predictable data with status, message, and data.
+

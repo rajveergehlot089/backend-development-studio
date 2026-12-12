@@ -4,240 +4,675 @@
     "number": 1,
     "title": "Class 29-Sep-2026 | Node.js Intro & CommonJS",
     "moduleRef": "Class 29-Sep-2026",
-    "narration": "Welcome to Class 1 of Backend Development, recorded on 29th September 2026! Today we understand why Node.js is essential: instead of relying on inconsistent third-party APIs, we build our own backend returning a standard shape with status, message, and data. Node.js is a server-side JavaScript runtime bundled with npm and npx. Using npm init -y creates package.json, and installing nodemon globally auto-restarts our server on save. Look at our short example: in data.js we export getData and getData2 with module.exports, and in server.js we import them with require('./data.js'). Your task for this class: create index.js, server.js, and data.js, initialize package.json with main set to server.js, run it with nodemon, and export both a single function and multiple destructured functions!",
+    "narration": "नमस्ते दोस्तों! Class 1 यानी 29 September 2026 में हम समझेंगे कि Node.js क्या है, हमें अपना backend क्यों चाहिए, और CommonJS modules कैसे काम करते हैं।",
     "codeSnippet": "// data.js\nconst getData = () => \"welcome\";\nconst getData2 = () => console.log(\"ws\");\nmodule.exports = { getData, getData2 };\n\n// server.js\nconst { getData, getData2 } = require(\"./data.js\");\nconsole.log(getData());\ngetData2();",
     "expectedOutput": "welcome\nws",
     "keyTakeaways": [
+      "Node.js runs JavaScript outside the browser so we can build our own APIs.",
       "Standardize API responses: { status, message, data }.",
-      "Initialize projects with npm init -y; use CommonJS module.exports & require().",
-      "Task: Create data.js + server.js, run with nodemon, and test single & multiple exports."
+      "Initialize projects with npm init -y; share code with module.exports & require()."
     ],
-    "commonMistake": "Forgetting './' or '.js' in require('./data.js'), or switching package.json to type: module when using require.",
-    "task": "Create index.js, server.js, and data.js; run npm init -y (set main to server.js); run with nodemon; export & import single and multiple functions via module.exports."
+    "commonMistake": "Forgetting './' or '.js' in require('./data.js'), or setting type: module when using require.",
+    "task": "Create data.js + server.js, run npm init -y, and export/import functions via module.exports.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "What Is Node.js & Why Build Our Own Backend?",
+        "explanation": "Normally, JavaScript only runs inside a web browser (Chrome). Node.js lets JavaScript run directly on a server computer!\n\nWhy build our own backend? Third-party APIs return messy, inconsistent data. Our own Node.js backend always returns one clean, predictable format: { status, message, data }.",
+        "code": "// Standard API Response Format\n{\n  status: true,\n  message: \"Products loaded\",\n  data: [{ id: 1, name: \"Shoes\" }]\n}",
+        "output": "Clean, predictable JSON for React & Mobile apps",
+        "narration": "नमस्ते दोस्तों! Backend की पहली class में आपका स्वागत है। अब तक JavaScript सिर्फ browser में चलती थी, लेकिन Node.js हमें JavaScript को server पर चलाने की ताकत देता है! अपना backend बनाने का सबसे बड़ा फायदा यह है कि हम अपने frontend को हमेशा एक साफ format — status, message, और data — में response भेज सकते हैं।",
+        "narrationEnglish": "Welcome to Class 1 of Backend Development! Normally JavaScript only runs inside your browser, but Node.js lets us run JavaScript on a server. Building our own backend gives us full control to return clean, predictable data with status, message, and data."
+      },
+      {
+        "badge": "Setup & Code",
+        "title": "npm init -y, nodemon & CommonJS (module.exports)",
+        "explanation": "1. Run 'npm init -y' to create package.json (your project's ID card).\n2. Install nodemon globally so the server restarts automatically whenever you save a file.\n3. Split code into files: export functions with module.exports = { ... } in data.js, and import them with require('./data.js') in server.js!",
+        "code": "// data.js\nconst getData = () => \"welcome\";\nconst getData2 = () => console.log(\"ws\");\nmodule.exports = { getData, getData2 };\n\n// server.js\nconst { getData, getData2 } = require(\"./data.js\");\nconsole.log(getData());\ngetData2();",
+        "output": "welcome\nws",
+        "narration": "अब setup और CommonJS समझिए। npm init -y से package.json बनती है और nodemon file save करते ही server को खुद restart कर देता है। फिर data.js में module.exports से functions को बाहर भेजते हैं और server.js में require('./data.js') से उन्हें बुला लेते हैं!",
+        "narrationEnglish": "Let's look at project setup and CommonJS modules. Running npm init dash-y creates package.json, and nodemon auto-restarts your server on save. To share code across files, export functions with module.exports in data.js and import them with require('./data.js') in server.js."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Missing './' in require()",
+        "explanation": "If you write require('data.js') without './', Node thinks it is an npm package instead of your local file!\n\nAlways use './' for local files, and keep practicing exporting & importing single and multiple functions with nodemon.",
+        "code": "// WRONG: require(\"data.js\")  -> looks in node_modules!\n// RIGHT: require(\"./data.js\") -> looks in current folder!",
+        "output": "Module found cleanly!",
+        "narration": "याद रखिए: अपनी खुद की file import करते समय हमेशा dot-slash ('./') लगाइए, वरना Node उसे npm package समझकर error दे देगा!",
+        "narrationEnglish": "Remember: always start local file paths with dot-slash ('./') inside require(), otherwise Node searches node_modules and throws an error!"
+      }
+    ]
   },
   {
     "id": "lms-class-02",
     "number": 2,
     "title": "Class 30-Sep-2026 | Node.js HTTP Server & Methods",
     "moduleRef": "Class 30-Sep-2026",
-    "narration": "Welcome to Class 2, recorded on 30th September 2026! Today we move from terminal logs to a real HTTP server using Node's built-in http module. We return JSON using JSON.stringify inside response.end(), wrapped in _status, _message, and _data — using a leading underscore so frontend Axios calls like result.data._data stay crystal clear. Multi-item endpoints return an empty array [] when no records exist, while single-record endpoints return null. We also test routes in Postman and restrict HTTP methods using request.method. Your task: build two APIs using Node's http module — Categories and Brands — using an else if branch and returning the standard _status, _message, _data format!",
+    "narration": "स्वागत है Class 2 यानी 30 September 2026 में! आज हम Node के built-in http module से अपना पहला web server बनाना और Postman में API test करना सीखेंगे।",
     "codeSnippet": "const http = require(\"http\");\nconst categories = [\"Electronics\", \"Clothing\"];\n\nhttp.createServer((req, res) => {\n  if (req.url === \"/categories\" && req.method === \"POST\") {\n    return res.end(JSON.stringify({ _status: true, _message: \"OK\", _data: categories }));\n  }\n  res.end(JSON.stringify({ _status: false, _message: \"No API found\", _data: [] }));\n}).listen(5000);",
     "expectedOutput": "{\"_status\":true,\"_message\":\"OK\",\"_data\":[\"Electronics\",\"Clothing\"]}",
     "keyTakeaways": [
-      "Use _status, _message, _data so Axios result.data._data stays unambiguous.",
-      "Restrict routes with req.url and req.method.",
-      "Task: Build Categories and Brands APIs in raw Node http with else-if routing."
+      "Use http.createServer() and .listen(5000) to handle real web requests.",
+      "Wrap responses in { _status, _message, _data } so Axios result.data._data stays clear.",
+      "Check both req.url and req.method (GET vs POST) when routing."
     ],
-    "commonMistake": "Returning [] for a missing single record instead of null, or forgetting JSON.stringify() in res.end().",
-    "task": "Build 2 APIs using Node's http module (Categories and Brands in an else if branch) returning { _status, _message, _data }."
+    "commonMistake": "Forgetting JSON.stringify() inside res.end() — res.end() only accepts strings or Buffers.",
+    "task": "Build Categories and Brands APIs in raw Node http returning { _status, _message, _data }.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "How an HTTP Server Works (Post Office Analogy)",
+        "explanation": "Until now, console.log() only printed inside your own terminal.\n\nNode's built-in http module turns your computer into a live server listening on a port (like 5000) — just like a post office window receiving letters (req) and sending back JSON replies (res)!",
+        "code": "const http = require(\"http\");\nhttp.createServer((req, res) => {\n  res.end(\"Server is alive!\");\n}).listen(5000);",
+        "output": "Listening on http://localhost:5000",
+        "narration": "नमस्ते दोस्तों! अब तक हमारा code सिर्फ terminal में print होता था। आज हम Node के built-in http module से अपना खुद का web server बनाएंगे जो port 5000 पर requests सुनता है और जवाब भेजता है!",
+        "narrationEnglish": "Hello! Until now, our code only printed to the terminal. Today we use Node's built-in http module to listen on port 5000, receive real web requests, and send back JSON responses!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "JSON.stringify(), _data Format & req.method",
+        "explanation": "1. res.end() cannot send raw JS objects — convert them with JSON.stringify(...).\n2. Use _status, _message, _data (leading underscores avoid result.data.data confusion in Axios).\n3. Return [] when a list is empty, or null when a single record is missing.\n4. Restrict routes using req.url AND req.method.",
+        "code": "const http = require(\"http\");\nconst categories = [\"Electronics\", \"Clothing\"];\n\nhttp.createServer((req, res) => {\n  if (req.url === \"/categories\" && req.method === \"POST\") {\n    return res.end(JSON.stringify({ _status: true, _message: \"OK\", _data: categories }));\n  }\n  res.end(JSON.stringify({ _status: false, _message: \"No API found\", _data: [] }));\n}).listen(5000);",
+        "output": "{\"_status\":true,\"_message\":\"OK\",\"_data\":[\"Electronics\",\"Clothing\"]}",
+        "narration": "पूरा code देखिए: res.end() सीधे object नहीं भेज सकता, इसलिए JSON.stringify लगाते हैं। Response में _status, _message, और _data रखने से React में result.data._data साफ रहता है। और req.url के साथ req.method check करने से सही HTTP method ही allow होता है!",
+        "narrationEnglish": "Look at the full code: res.end() only accepts strings, so we wrap objects in JSON.stringify(). Using _status, _message, and _data keeps React Axios code clean, and checking req.url alongside req.method ensures only matching requests succeed."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Sending Raw Objects in res.end()",
+        "explanation": "Calling res.end({ _status: true }) crashes Node with TypeError! Always wrap objects in JSON.stringify() and test POST routes in Postman.",
+        "code": "// WRONG: res.end({ ok: true }) -> TypeError!\n// RIGHT: res.end(JSON.stringify({ ok: true }))",
+        "output": "Valid JSON response in Postman",
+        "narration": "हमेशा res.end() के अंदर JSON.stringify() लगाइए और Postman में POST request test कीजिए!",
+        "narrationEnglish": "Always wrap objects in JSON.stringify() inside res.end(), and test your POST routes using Postman!"
+      }
+    ]
   },
   {
     "id": "lms-class-03",
     "number": 3,
     "title": "Class 01-Oct-2026 | Express Setup & First Server",
     "moduleRef": "Class 01-Oct-2026",
-    "narration": "Welcome to Class 3, recorded on 1st October 2026! Writing giant if-else chains in raw Node http doesn't scale to 50 or 100 APIs. Today we install Express with npm i express, create const server = express(), and start listening on port 5000. Express automatically handles HTTP method routing with server.get and server.post, and serializes JSON cleanly with return res.send(data). We also organize Postman Collections, Folders, and Base URL Environments like http://localhost:5000. Your task: build three Express.js APIs using CommonJS modules — Categories, Brands, and Products — and save them inside a Postman Collection!",
+    "narration": "नमस्ते दोस्तों! Class 3 यानी 1 October 2026 में हम जानेंगे कि raw Node http की जगह Express.js क्यों इस्तेमाल होता है और पहला Express server कैसे बनाते हैं।",
     "codeSnippet": "const express = require(\"express\");\nconst server = express();\n\nserver.get(\"/\", (req, res) => res.send(\"Server is working fine\"));\nserver.post(\"/categories\", (req, res) => {\n  return res.send({ _status: true, _message: \"Fetched\", _data: [\"Shoes\", \"Bags\"] });\n});\n\nserver.listen(5000, () => console.log(\"Server running on 5000\"));",
     "expectedOutput": "Server running on 5000\nPOST /categories -> {\"_status\":true,\"_data\":[\"Shoes\",\"Bags\"]}",
     "keyTakeaways": [
-      "Express replaces raw if/else routing and manual JSON.stringify().",
-      "Always define routes between express() and server.listen().",
-      "Task: Build Categories, Brands, and Products APIs in Express and save in Postman."
+      "Express replaces messy if/else chains and manual JSON.stringify() calls.",
+      "Use server.get(), server.post() and return res.send(...) for clean JSON.",
+      "Organize APIs in Postman using Collections and baseUrl environment variables."
     ],
-    "commonMistake": "Calling res.send() twice in the same handler without 'return', causing ERR_HTTP_HEADERS_SENT.",
-    "task": "Build 3 Express.js APIs (Categories, Brands, Products) using CommonJS modules and organize them in a Postman Collection."
+    "commonMistake": "Calling res.send() twice without 'return', causing ERR_HTTP_HEADERS_SENT.",
+    "task": "Build Categories, Brands, and Products APIs in Express and organize them in Postman.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Express.js? (Manual vs Automatic Routing)",
+        "explanation": "Writing 100 APIs with raw Node if/else chains becomes impossible to maintain!\n\nExpress.js is a lightweight framework (npm i express) that gives us clean methods like server.get() and server.post(), and automatically converts objects to JSON with res.send().",
+        "code": "// Raw Node: if (req.url === '/a' && req.method === 'GET') { res.end(JSON.stringify(...)) }\n// Express:  server.get('/a', (req, res) => res.send(...))",
+        "output": "10x cleaner and easier to read!",
+        "narration": "नमस्ते दोस्तों! सोचिए अगर आपको 100 APIs बनानी हों और आप सबके लिए if-else लिखें, तो code कितना गंदा हो जाएगा! Express.js इसी का आसान इलाज है — इसमें server.get() और server.post() से हर route अलग और साफ रहता है, और res.send() खुद ही JSON भेज देता है!",
+        "narrationEnglish": "Hello! Imagine writing 100 APIs using giant if-else chains in raw Node — it gets messy fast! Express.js gives us clean methods like server.get() and server.post(), and automatically serializes JSON when you call res.send()."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Building Your First Express Server & Postman Collections",
+        "explanation": "1. Install with 'npm i express' and create const server = express().\n2. Define routes between express() and server.listen(5000).\n3. In Postman, save your requests inside a Collection and store http://localhost:5000 in a {{baseUrl}} environment variable!",
+        "code": "const express = require(\"express\");\nconst server = express();\n\nserver.get(\"/\", (req, res) => res.send(\"Server is working fine\"));\nserver.post(\"/categories\", (req, res) => {\n  return res.send({ _status: true, _message: \"Fetched\", _data: [\"Shoes\", \"Bags\"] });\n});\n\nserver.listen(5000, () => console.log(\"Server running on 5000\"));",
+        "output": "Server running on 5000",
+        "narration": "पूरा code देखिए: पहले express() से server बनाया, फिर get और post routes लिखे, और आखिर में server.listen(5000) से server चालू किया। साथ ही Postman में Collection और baseUrl variable बनाना सीखा!",
+        "narrationEnglish": "Look at the complete Express server: we instantiate express(), define our GET and POST routes, and start listening on port 5000. In Postman, saving routes into Collections with a baseUrl variable keeps testing organized."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Calling res.send() Twice",
+        "explanation": "Never call res.send() twice in the same route without 'return' — Express throws ERR_HTTP_HEADERS_SENT!",
+        "code": "// Always put 'return' before res.send() on early exits!",
+        "output": "Clean single response per request",
+        "narration": "एक request में सिर्फ एक बार ही res.send() चल सकता है — हमेशा return res.send() लिखें!",
+        "narrationEnglish": "Only one response can be sent per request — always use return res.send() on early exits!"
+      }
+    ]
   },
   {
     "id": "lms-class-04",
     "number": 4,
     "title": "Class 05-Oct-2026 | Request Inputs & try/catch",
     "moduleRef": "Class 05-Oct-2026",
-    "narration": "Welcome to Class 4, recorded on 5th October 2026! Today we build a single-record Product Details API and learn the three ways to read inputs in Express: req.query for URL query strings, req.params for dynamic route IDs like /product-details/:id, and req.body for POST/PUT/PATCH payloads so sensitive data stays out of browser history. To read req.body, we must enable express.json() and express.urlencoded({ extended: true }). We also wrap handlers in try/catch so runtime bugs return clean JSON instead of crashing the frontend. Your task: build the Product Details API supporting req.query, req.params, and req.body parsers wrapped in try/catch!",
+    "narration": "स्वागत है Class 4 यानी 5 October 2026 में! आज हम Express में data receive करने के तीनों तरीके — req.query, req.params, req.body — और try/catch error handling सीखेंगे।",
     "codeSnippet": "server.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/product-details\", (req, res) => {\n  try {\n    const item = products.find((v) => v.id == req.body.id) || null;\n    return res.send({ _status: Boolean(item), _message: item ? \"Found\" : \"Not found\", _data: item });\n  } catch (err) {\n    return res.send({ _status: false, _message: \"Something went wrong\", _data: null });\n  }\n});",
     "expectedOutput": "{\"_status\":true,\"_message\":\"Found\",\"_data\":{\"id\":1,\"name\":\"Toy Car\"}}",
     "keyTakeaways": [
+      "Three ways to read input: req.query (?id=1), req.params (/:id), and req.body (POST).",
       "Enable express.json() & express.urlencoded({ extended: true }) before routes.",
-      "Prefer req.body over req.query; use req.params for record IDs.",
-      "Task: Implement Product Details API with req.query, req.params, req.body & try/catch."
+      "Wrap handlers in try/catch so unexpected errors never crash the server."
     ],
-    "commonMistake": "Accessing req.body.id without registering express.json(), causing TypeError: Cannot read properties of undefined.",
-    "task": "Implement the Product Details API supporting req.query, req.params, and req.body parsers, wrapped in try/catch error handling."
+    "commonMistake": "Reading req.body.id without registering express.json(), causing undefined TypeError.",
+    "task": "Build Product Details API supporting req.query, req.params, and req.body wrapped in try/catch.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "3 Ways to Send Data to an API (Envelope Analogy)",
+        "explanation": "1. req.query (?id=5): Written on the outside of the envelope (URL) — everyone can see it.\n2. req.params (/product/5): Part of the URL path itself — great for clean record IDs.\n3. req.body ({ id: 5 }): Sealed inside the envelope — hidden from browser history, best for POST/PUT!",
+        "code": "// 1. GET /details?id=5     -> req.query.id\n// 2. GET /details/5        -> req.params.id\n// 3. POST /details + JSON  -> req.body.id",
+        "output": "All 3 ways read id = 5 cleanly",
+        "narration": "नमस्ते दोस्तों! API को data भेजने के 3 तरीके हैं: req.query जो URL में ? के बाद दिखता है, req.params जो URL का हिस्सा होता है जैसे /product/5, और req.body जो लिफाफे के अंदर छिपा रहता है — सबसे सुरक्षित तरीका!",
+        "narrationEnglish": "Hello! There are 3 ways to send input to Express: req.query in the URL query string, req.params in the URL path like /product/5, and req.body sealed inside the request body — which keeps sensitive data out of browser history."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Enabling Body Parsers & try/catch Safety",
+        "explanation": "Express cannot read req.body by default — you MUST add express.json() and express.urlencoded({ extended: true }) first!\n\nWrapping your logic in try/catch ensures that even if something unexpected fails, your API returns clean JSON instead of crashing.",
+        "code": "server.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/product-details\", (req, res) => {\n  try {\n    const item = products.find((v) => v.id == req.body.id) || null;\n    return res.send({\n      _status: Boolean(item),\n      _message: item ? \"Found\" : \"Not found\",\n      _data: item,\n    });\n  } catch (err) {\n    return res.send({ _status: false, _message: \"Something went wrong\", _data: null });\n  }\n});",
+        "output": "{ _status: true, _message: 'Found', _data: { id: 1, name: 'Toy Car' } }",
+        "narration": "req.body पढ़ने के लिए express.json() और urlencoded ज़रूर लगाइए। और हर handler को try-catch में रखने से कोई unexpected bug आने पर भी server crash नहीं होता!",
+        "narrationEnglish": "To read req.body, always enable express.json() and express.urlencoded() above your routes. Wrapping handlers in try/catch guarantees clean JSON error responses instead of server crashes."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Missing express.json()",
+        "explanation": "If req.body is undefined, you forgot server.use(express.json()) before your routes!",
+        "code": "// Add at top of server.js:\nserver.use(express.json());",
+        "output": "req.body parsed properly",
+        "narration": "अगर req.body undefined आए, तो तुरंत check करें कि express.json() routes से ऊपर लिखा है या नहीं!",
+        "narrationEnglish": "If req.body is undefined, check that server.use(express.json()) is placed above your routes!"
+      }
+    ]
   },
   {
     "id": "lms-class-05",
     "number": 5,
     "title": "Class 06-Oct-2026 | Middleware & Validation",
     "moduleRef": "Class 06-Oct-2026",
-    "narration": "Welcome to Class 5, recorded on 6th October 2026! Instead of duplicating authentication checks across 50 route files, we extract them into Middleware! In middleware.js, we write a function taking (req, res, next). We check three cases with early returns: missing req.body, empty username or password, and invalid credentials. Only when all checks pass do we call next() to reach the route handler. We attach it cleanly like server.post('/categories', validation, handler). Your task: create middleware.js with a 3-case validation middleware and attach it to your Categories and Products routes!",
-    "codeSnippet": "// middleware.js\nconst validation = (req, res, next) => {\n  if (!req.body) return res.status(400).send({ _status: false, _message: \"Missing body\", _data: null });\n  if (!req.body.username || !req.body.password)\n    return res.status(400).send({ _status: false, _message: \"Empty fields\", _data: null });\n  if (req.body.username !== \"admin\" || req.body.password !== \"123456\")\n    return res.status(401).send({ _status: false, _message: \"Invalid credentials\", _data: null });\n  next();\n};\nmodule.exports = { validation };",
+    "narration": "नमस्ते दोस्तों! Class 5 यानी 6 October 2026 में हम Middleware का concept और reusable validation बनाना सीखेंगे।",
+    "codeSnippet": "const validation = (req, res, next) => {\n  if (!req.body) return res.status(400).send({ _status: false, _message: \"Missing body\" });\n  if (!req.body.username || !req.body.password)\n    return res.status(400).send({ _status: false, _message: \"Empty fields\" });\n  if (req.body.username !== \"admin\" || req.body.password !== \"123456\")\n    return res.status(401).send({ _status: false, _message: \"Invalid credentials\" });\n  next();\n};",
     "expectedOutput": "401 Unauthorized -> {\"_status\":false,\"_message\":\"Invalid credentials\"}",
     "keyTakeaways": [
-      "Middleware runs between request arrival and the route handler via next().",
-      "Always 'return res.send(...)' on validation failure so next() doesn't also run.",
-      "Task: Build middleware.js with 3-case validation and attach to /categories & /products."
+      "Middleware sits between request arrival and the route handler via next().",
+      "Write reusable validation once in middleware.js and attach to any route.",
+      "Always 'return' on failure so next() does not run."
     ],
     "commonMistake": "Forgetting 'return' before res.status(400).send(...), causing execution to fall through to next().",
-    "task": "Create middleware.js with validation(req, res, next) handling missing body, empty fields, and invalid credentials, and attach it to /categories and /products."
+    "task": "Create middleware.js with 3-case validation and attach it to /categories and /products.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "What Is Middleware? (Airport Security Analogy)",
+        "explanation": "Imagine you have 50 API routes that all need login verification.\n\nInstead of copy-pasting the same if-checks 50 times, you put a Security Guard (Middleware) at the door!\n\nMiddleware receives (req, res, next): if everything is valid, it calls next() to let the request enter the route; otherwise it stops it right at the gate!",
+        "code": "// Attach middleware between path and handler:\nserver.post(\"/categories\", validation, categoryHandler);",
+        "output": "Only verified requests reach categoryHandler!",
+        "narration": "नमस्ते दोस्तों! सोचिए अगर 50 routes में एक ही login check करना हो, तो बार-बार code copy करने की जगह हम दरवाज़े पर एक security guard खड़ा कर देते हैं — इसी को Middleware कहते हैं! Middleware में (req, res, next) होता है: सब सही हो तो next() आगे जाने देता है, वरना वहीं रोक देता है!",
+        "narrationEnglish": "Hello! Instead of copy-pasting login checks across 50 routes, we place a security guard in front of them — that's Middleware! It takes (req, res, next): if checks pass, calling next() forwards the request; otherwise it blocks it immediately."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "3-Case Validation Middleware",
+        "explanation": "1. Case 1: Missing req.body -> 400 Bad Request.\n2. Case 2: Empty username or password -> 400 Bad Request.\n3. Case 3: Wrong credentials -> 401 Unauthorized.\n4. All pass -> call next()!",
+        "code": "const validation = (req, res, next) => {\n  if (!req.body)\n    return res.status(400).send({ _status: false, _message: \"Missing body\", _data: null });\n  if (!req.body.username || !req.body.password)\n    return res.status(400).send({ _status: false, _message: \"Empty fields\", _data: null });\n  if (req.body.username !== \"admin\" || req.body.password !== \"123456\")\n    return res.status(401).send({ _status: false, _message: \"Invalid credentials\", _data: null });\n  next();\n};\nmodule.exports = { validation };",
+        "output": "401 Unauthorized when credentials don't match",
+        "narration": "इस code में तीन checks लगे हैं: body गायब हो, fields खाली हों, या username-password गलत हो — तीनों पर return res.send() चलता है, और सही होने पर ही next() call होता है!",
+        "narrationEnglish": "This middleware checks three cases: missing body, empty fields, and invalid credentials — returning immediately on failure and calling next() only when everything passes."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Falling Through to next()",
+        "explanation": "Forgetting 'return' before res.status(400).send(...) causes next() to run anyway and crash Express!",
+        "code": "// Always: return res.status(400).send(...);",
+        "output": "Safe early exit without crashing",
+        "narration": "Error response के आगे हमेशा return लगाइए ताकि next() गलती से न चल जाए!",
+        "narrationEnglish": "Always put 'return' before error responses so execution never falls through to next()!"
+      }
+    ]
   },
   {
     "id": "lms-class-06",
     "number": 6,
     "title": "Class 07-Oct-2026 | MongoDB Intro, MVC & Compass",
     "moduleRef": "Class 07-Oct-2026",
-    "narration": "Welcome to Class 6, recorded on 7th October 2026! Today we introduce MVC architecture — separating Routes, Controllers, and Models — and compare SQL with NoSQL MongoDB. While SQL requires pre-defined schemas and typed tables, MongoDB stores flexible BSON documents and auto-creates databases and collections on the first insert, assigning a unique _id automatically. We install MongoDB Community Server and MongoDB Compass, connect to mongodb://localhost:27017, and run shell commands like show dbs, use wsb_offline, and db.categories.insertOne(). Your task: install MongoDB and Compass locally, create a wsb_offline database, and insert test documents via Compass and mongosh!",
+    "narration": "स्वागत है Class 6 यानी 7 October 2026 में! आज हम MVC architecture, SQL vs NoSQL MongoDB, और MongoDB Compass / Shell सीखेंगे।",
     "codeSnippet": "// MongoDB Shell (mongosh)\n// show dbs\n// use wsb_offline\ndb.categories.insertOne({ name: \"mens\" });\ndb.categories.insertMany([{ name: \"womens\" }, { name: \"kids\" }]);",
     "expectedOutput": "{ acknowledged: true, insertedId: ObjectId('...') }",
     "keyTakeaways": [
-      "MVC separates Routes, Controllers, and Models for clean scaling.",
-      "MongoDB auto-creates a database only after its first collection insert.",
-      "Task: Install MongoDB + Compass, create wsb_offline, and insert docs via shell."
+      "MVC separates Routes, Controllers, and Models cleanly.",
+      "NoSQL MongoDB stores flexible JSON-like documents and auto-generates _id.",
+      "MongoDB creates a database visibly only after inserting the first document."
     ],
-    "commonMistake": "Expecting 'use wsb_offline' alone to show the database in Compass before inserting at least one document.",
-    "task": "Install MongoDB Community Server & Compass locally, connect to mongodb://localhost:27017, create wsb_offline, and insert documents via Compass and mongosh."
+    "commonMistake": "Expecting 'use wsb_offline' alone to show the DB in Compass before inserting a document.",
+    "task": "Install MongoDB + Compass, create wsb_offline, and insert documents via Compass and mongosh.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "SQL Tables vs NoSQL MongoDB Documents",
+        "explanation": "SQL (like Excel) forces every row to have the exact same columns.\n\nNoSQL MongoDB stores flexible JSON-like documents (BSON): one product can have 'size', another can have 'warranty' — and MongoDB automatically gives every document a unique _id!",
+        "code": "// SQL: rigid rows & columns\n// MongoDB Document:\n{ _id: ObjectId(\"...\"), name: \"mens\", active: true }",
+        "output": "Flexible schema + automatic unique _id",
+        "narration": "नमस्ते दोस्तों! SQL Excel की table जैसा होता है जहाँ हर row के columns fix रहते हैं, जबकि NoSQL MongoDB में data JSON-जैसे documents में save होता है और हर record को अपने आप एक unique _id मिल जाती है!",
+        "narrationEnglish": "Hello! SQL databases work like strict spreadsheets with fixed columns, whereas NoSQL MongoDB stores flexible JSON-like documents and automatically assigns each one a unique _id."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "MVC Architecture & First mongosh Inserts",
+        "explanation": "1. MVC splits backend code into Routes (URLs), Controllers (logic), and Models (database).\n2. Connect to mongodb://localhost:27017 in MongoDB Compass.\n3. In mongosh: run 'use wsb_offline' and insert documents with insertOne / insertMany.",
+        "code": "// In mongosh:\n// show dbs\n// use wsb_offline\ndb.categories.insertOne({ name: \"mens\" });\ndb.categories.insertMany([{ name: \"womens\" }, { name: \"kids\" }]);",
+        "output": "{ acknowledged: true, insertedId: ObjectId('...') }",
+        "narration": "MongoDB Compass और mongosh में use wsb_offline चलाकर insertOne और insertMany से हम पहला data insert करते हैं!",
+        "narrationEnglish": "In mongosh, we switch to a database with 'use wsb_offline' and add documents using insertOne and insertMany."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Empty Database Not Visible",
+        "explanation": "Running 'use wsb_offline' does NOT show the database in 'show dbs' or Compass until you insert at least one document into a collection!",
+        "code": "// Insert 1 document first so MongoDB creates the DB on disk!",
+        "output": "wsb_offline appears in Compass",
+        "narration": "जब तक कम से कम एक document insert नहीं होगा, तब तक MongoDB database को list में नहीं दिखाएगा!",
+        "narrationEnglish": "MongoDB does not display a new database in Compass or 'show dbs' until at least one document is inserted!"
+      }
+    ]
   },
   {
     "id": "lms-class-07",
     "number": 7,
     "title": "Class 08-Oct-2026 | MongoDB Shell CRUD & Projection",
     "moduleRef": "Class 08-Oct-2026",
-    "narration": "Welcome to Class 7, recorded on 8th October 2026! Today we master MongoDB Shell queries. We manage collections with createCollection, renameCollection, and drop(). For Create and Read, we use insertOne, insertMany, find() for an array of docs, and findOne() for a single object. We also optimize payloads using projection: find({}, { name: 1 }) includes only _id and name, while { name: 0 } excludes name. For Update and Delete, we pass filter first and { $set: ... } second to updateOne/updateMany, and use deleteOne/deleteMany. Your task: practice all collection, CRUD, and projection queries in mongosh!",
+    "narration": "नमस्ते दोस्तों! Class 7 यानी 8 October 2026 में हम MongoDB Shell के चारों CRUD operations और Projection सीखेंगे।",
     "codeSnippet": "db.materials.insertMany([{ name: \"wooden\" }, { name: \"steel\" }]);\ndb.materials.find({}, { name: 1 });\ndb.materials.updateOne({ name: \"wooden\" }, { $set: { name: \"plastic\", order: 1 } });\ndb.materials.deleteOne({ name: \"steel\" });",
     "expectedOutput": "{ acknowledged: true, matchedCount: 1, modifiedCount: 1 }",
     "keyTakeaways": [
-      "find() returns an array; findOne() returns a single matching document.",
-      "updateOne takes (filter, { $set: updates }) — order matters!",
-      "Task: Practice createCollection, CRUD, and projection queries in mongosh."
+      "CRUD = Create (insertOne/Many), Read (find/findOne), Update ($set), Delete (deleteOne/Many).",
+      "Projection ({ name: 1 }) picks only the fields you need.",
+      "updateOne takes (filter, { $set: newValues }) — order matters!"
     ],
-    "commonMistake": "Reversing the filter and $set objects in updateOne(), or mixing 1 and 0 in the same projection.",
-    "task": "Practice createCollection, insertOne, insertMany, find with projection, updateOne ($set), and deleteOne in mongosh."
+    "commonMistake": "Reversing filter and $set in updateOne(), or mixing 1 and 0 in projection.",
+    "task": "Practice createCollection, CRUD, and projection queries in mongosh.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "What Are CRUD & Projection? (Library Shelf Analogy)",
+        "explanation": "Every app in the world does 4 basic things (CRUD):\n• Create -> add a book (insertOne / insertMany)\n• Read -> look up books (find / findOne)\n• Update -> edit details (updateOne with $set)\n• Delete -> remove a book (deleteOne / deleteMany)\n\nProjection ({ name: 1 }) means asking ONLY for the book title instead of carrying the whole heavy book!",
+        "code": "// Projection: 1 = include, 0 = exclude\ndb.materials.find({}, { name: 1 }); // returns _id and name only",
+        "output": "[{ _id: ..., name: 'wooden' }]",
+        "narration": "नमस्ते दोस्तों! दुनिया का हर app 4 काम करता है — Create, Read, Update, Delete यानी CRUD! और Projection का मतलब है पूरे record की जगह सिर्फ वही fields मँगवाना जिनकी ज़रूरत है, जैसे { name: 1 }।",
+        "narrationEnglish": "Hello! Every app revolves around CRUD: Create, Read, Update, and Delete. And Projection ({ name: 1 }) lets you fetch only the exact fields you need instead of the entire document!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Running All 4 CRUD Queries in mongosh",
+        "explanation": "1. find() returns an array; findOne() returns one single object.\n2. updateOne(filter, { $set: updates }) updates matching documents.\n3. deleteOne(filter) removes the first match.",
+        "code": "db.materials.insertMany([{ name: \"wooden\" }, { name: \"steel\" }]);\ndb.materials.find({}, { name: 1 });\ndb.materials.updateOne(\n  { name: \"wooden\" },\n  { $set: { name: \"plastic\", order: 1 } }\n);\ndb.materials.deleteOne({ name: \"steel\" });",
+        "output": "{ acknowledged: true, matchedCount: 1, modifiedCount: 1 }",
+        "narration": "यहाँ चारों queries देखिए: insertMany से data डाला, find में projection लगाया, updateOne में पहले filter और फिर $set लिखा, और deleteOne से steel को हटाया!",
+        "narrationEnglish": "Here are all four queries: insertMany adds records, find with projection selects only name, updateOne takes the filter first and $set second, and deleteOne removes 'steel'."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Mixing 1 and 0 in Projection",
+        "explanation": "In MongoDB projection, never mix 1 (include) and 0 (exclude) in the same object — the only exception is _id: 0!",
+        "code": "// WRONG: { name: 1, order: 0 }\n// RIGHT: { name: 1, _id: 0 }",
+        "output": "Clean projection without MongoServerError",
+        "narration": "Projection में 1 और 0 को कभी mix मत कीजिए (सिर्फ _id: 0 को छोड़कर)!",
+        "narrationEnglish": "Never mix 1 and 0 in the same projection object (except for excluding _id: 0)!"
+      }
+    ]
   },
   {
     "id": "lms-class-08",
     "number": 8,
     "title": "Ecommerce Website & Admin Panel Overview",
     "moduleRef": "Module 19 Overview",
-    "narration": "Welcome to Class 8 — the Ecommerce Website & Admin Panel Overview! In our full-stack architecture, one Node.js + Express + MongoDB backend powers both the customer-facing Ecommerce Website and the Admin Panel. The Admin Panel manages core catalog modules including Categories, Brands, Materials, Products, and Orders, exposing consistent REST endpoints for creating, viewing, updating, toggling status, and soft-deleting records. Your task: design the folder and route map for the 5 core Ecommerce Admin modules — categories, brands, materials, products, and orders — with their CRUD endpoints!",
-    "codeSnippet": "// Ecommerce Admin API Modules\nconst modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => console.log(`/api/admin/${m}/create | view | update | delete`));",
-    "expectedOutput": "/api/admin/categories/create | view | update | delete\n...",
+    "narration": "स्वागत है Class 8 में! आज हम समझेंगे कि एक ही Node.js + Express backend कैसे E-commerce Website और Admin Panel दोनों को एक साथ चलाता है।",
+    "codeSnippet": "const modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => console.log(`/api/admin/${m}/create | view | update | delete`));",
+    "expectedOutput": "/api/admin/categories/create | view | update | delete",
     "keyTakeaways": [
-      "A single Express backend serves both the Admin Panel and Customer Website.",
-      "Core catalog modules share a uniform REST endpoint pattern.",
-      "Task: Map out the 5 core Ecommerce Admin modules and their CRUD routes."
+      "One Express + MongoDB backend powers both the Admin Panel and Customer Website.",
+      "Core catalog modules follow one consistent REST pattern.",
+      "Keep Admin routes and Website routes in separate folders."
     ],
-    "commonMistake": "Mixing admin-only routes and public website routes into the same controller file.",
-    "task": "Map out the 5 core Ecommerce Admin Panel modules (categories, brands, materials, products, orders) and their CRUD endpoints."
+    "commonMistake": "Mixing admin-only routes and public website routes inside the same controller file.",
+    "task": "Map out the 5 core Ecommerce Admin modules and their CRUD endpoints.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "One Kitchen Serving Two Dining Halls (Architecture)",
+        "explanation": "An E-commerce platform has two frontends:\n• Customer Website (browse & buy products)\n• Admin Panel (add, edit, hide, or delete categories, brands, materials, products, orders)\n\nBoth talk to ONE shared Node.js + MongoDB backend!",
+        "code": "// Shared Backend -> two separate route groups:\n// /api/admin/products/...   (Admin Panel)\n// /api/website/products/... (Customer Store)",
+        "output": "Single database, cleanly separated portals",
+        "narration": "नमस्ते दोस्तों! एक e-commerce project में दो websites होती हैं: एक customer के लिए और एक Admin Panel! दोनों को एक ही Node.js + MongoDB backend चलाता है, बस Admin और Website के routes अलग-अलग folders में रखे जाते हैं।",
+        "narrationEnglish": "Hello! An e-commerce platform has two frontends — the Customer Store and the Admin Panel — both powered by one shared Node.js and MongoDB backend with cleanly separated route folders."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Uniform REST Pattern Across 5 Core Modules",
+        "explanation": "Once you master Categories, you can build Brands, Materials, Products, and Orders using the exact same endpoint structure: create, view, details, update, change-status, and delete!",
+        "code": "const modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => {\n  console.log(`/api/admin/${m}/create | view | update | delete`);\n});",
+        "output": "/api/admin/categories/create | view | update | delete\n/api/admin/brands/create | view | update | delete",
+        "narration": "Categories, Brands, Materials, Products, और Orders — सभी में एक जैसा REST pattern रखने से पूरा project बहुत तेज़ी से और साफ बनता है!",
+        "narrationEnglish": "Using one consistent REST pattern across Categories, Brands, Materials, Products, and Orders makes your entire backend predictable and fast to build."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Mixing Admin & Website Controllers",
+        "explanation": "Never mix admin edit/delete logic into public website controllers — keep admin/ and website/ folders separate for security!",
+        "code": "// Keep src/controllers/admin/ and src/controllers/website/ separate!",
+        "output": "Clean, secure separation",
+        "narration": "Security के लिए Admin और Website controllers को हमेशा अलग folders में रखिए!",
+        "narrationEnglish": "Always keep Admin and Website controllers in separate folders for security and clarity!"
+      }
+    ]
   },
   {
     "id": "lms-class-09",
     "number": 9,
     "title": "Class 09-Oct-2026 | Node.js Connect with MongoDB",
     "moduleRef": "Class 09-Oct-2026",
-    "narration": "Welcome to Class 9, recorded on 9th October 2026! Today we connect our Express server on port 8000 to MongoDB using the official mongodb driver and enable cors() so our React frontend can call it without cross-origin blocks. In dbConfig/database.js, we instantiate MongoClient('mongodb://localhost:27017') and export an async main() function returning client.db('wsb_offline_new'). Inside controllers/material.controller.js, we await dbConnection() and call insertOne() on the materials collection. Your task: recreate dbConfig/database.js and material.controller.js manually and implement both create and view APIs!",
+    "narration": "नमस्ते दोस्तों! Class 9 यानी 9 October 2026 में हम Node.js Express server को MongoDB से connect करना और cors() लगाना सीखेंगे।",
     "codeSnippet": "// dbConfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://localhost:27017\");\nasync function main() {\n  await client.connect();\n  return client.db(\"wsb_offline_new\");\n}\nmodule.exports = main;",
     "expectedOutput": "POST /api/material/create -> { _status: true, _data: { acknowledged: true } }",
     "keyTakeaways": [
       "Enable cors() so React (:5173) / Next (:3000) can call Node (:8000).",
       "Centralize MongoClient connection inside dbConfig/database.js.",
-      "Task: Recreate database.js + material.controller.js with create and view APIs."
+      "Use async/await when connecting and inserting into MongoDB."
     ],
     "commonMistake": "Forgetting 'await' on client.connect() or dbConnection(), resulting in undefined collection calls.",
-    "task": "Recreate dbConfig/database.js and material.controller.js manually and implement both create (insertOne) and view (find().toArray())."
+    "task": "Recreate dbConfig/database.js and material.controller.js manually with create and view APIs.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why cors() & Centralized dbConfig/database.js?",
+        "explanation": "Your React frontend runs on port 5173, and your Express backend runs on port 8000. By default, browsers block requests between different ports — enabling cors() unlocks that communication!\n\nAnd putting MongoClient inside dbConfig/database.js means you write the database connection ONCE and reuse it in every controller.",
+        "code": "// server.js\nconst cors = require(\"cors\");\nserver.use(cors()); // allows React/Next.js to call port 8000",
+        "output": "Cross-Origin requests allowed cleanly",
+        "narration": "नमस्ते दोस्तों! जब React port 5173 पर और Express port 8000 पर चलता है, तो browser सुरक्षा के लिए उन्हें बात करने से रोकता है — इसलिए server.js में cors() लगाते हैं! और database connection को dbConfig/database.js में एक जगह रखने से हर controller उसे आसानी से reuse कर पाता है।",
+        "narrationEnglish": "Hello! When React runs on port 5173 and Express runs on port 8000, browsers block requests between different ports by default — adding cors() unlocks them! Putting MongoClient in dbConfig/database.js lets every controller reuse one connection."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Connecting MongoClient & Inserting with insertOne()",
+        "explanation": "1. dbConfig/database.js connects MongoClient('mongodb://localhost:27017') and returns client.db('wsb_offline_new').\n2. In material.controller.js, await dbConnection() and call db.collection('materials').insertOne(req.body).",
+        "code": "// dbConfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://localhost:27017\");\nasync function main() {\n  await client.connect();\n  return client.db(\"wsb_offline_new\");\n}\nmodule.exports = main;\n\n// controllers/material.controller.js\nexports.create = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").insertOne(req.body);\n  return res.send({ _status: true, _data: result });\n};",
+        "output": "{ _status: true, _data: { acknowledged: true, insertedId: '...' } }",
+        "narration": "database.js में async function main() पहले client.connect() का इंतजार करता है और फिर wsb_offline_new database लौटाता है। Controller में await dbConnection() करके हम materials collection में data save कर देते हैं!",
+        "narrationEnglish": "Inside database.js, async main() awaits client.connect() and returns the wsb_offline_new database. Inside the controller, we await dbConnection() and call insertOne() on the materials collection."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Forgetting await",
+        "explanation": "Database connections take time! Forgetting 'await' before client.connect() or dbConnection() gives a Promise instead of a database object.",
+        "code": "// Always: const db = await dbConnection();",
+        "output": "Database ready before querying",
+        "narration": "MongoDB से जुड़ने में समय लगता है — हमेशा await लगाइए!",
+        "narrationEnglish": "Database calls are asynchronous — always put 'await' before dbConnection() and insertOne()!"
+      }
+    ]
   },
   {
     "id": "lms-class-10",
     "number": 10,
     "title": "Class 13-Oct-2026 | Full CRUD & Soft Delete",
     "moduleRef": "Class 13-Oct-2026",
-    "narration": "Welcome to Class 10, recorded on 13th October 2026! Today we complete all five CRUD operations using the MongoDB driver: create with insertOne, view with find().toArray(), details with findOne(), update with $set, and delete. Because 'delete' is a reserved JS keyword in strict mode, we name our controller export exports.destroy and check result.deletedCount > 0. We also contrast permanent deletion with Soft Delete — setting a deleted_at timestamp via updateOne so records can be restored. Your task: build all 5 CRUD APIs (create, view, details, update, destroy) for another module such as category, brand, or product!",
+    "narration": "स्वागत है Class 10 यानी 13 October 2026 में! आज हम MongoDB driver से पूरे 5 CRUD operations और Soft Delete का concept सीखेंगे।",
     "codeSnippet": "exports.destroy = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").deleteOne({ name: req.body.name });\n  return res.send({ _status: result.deletedCount > 0, _message: \"Deleted\", _data: result });\n};",
     "expectedOutput": "{ \"_status\": true, \"_message\": \"Deleted\", \"_data\": { \"deletedCount\": 1 } }",
     "keyTakeaways": [
-      "Use exports.destroy instead of the reserved keyword 'delete'.",
-      "Soft delete sets deleted_at timestamp instead of removing the document.",
-      "Task: Build all 5 CRUD APIs for category, brand, or product."
+      "Complete 5 CRUD endpoints: create, view, details, update, destroy.",
+      "Name the delete controller 'destroy' because 'delete' is a reserved JS keyword.",
+      "Soft delete stamps deleted_at instead of permanently erasing data."
     ],
     "commonMistake": "Checking result.length > 0 on findOne() — findOne returns an object or null, not an array.",
-    "task": "Build all 5 CRUD APIs (create, view, details, update, destroy) for a module other than material (e.g., category, brand, or product)."
+    "task": "Build all 5 CRUD APIs (create, view, details, update, destroy) for a new module.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why exports.destroy & Soft Delete?",
+        "explanation": "1. In JavaScript, 'delete' is a reserved keyword, so we name our controller function 'destroy'.\n2. Permanent deleteOne() erases data forever! Soft Delete uses updateOne({ $set: { deleted_at: Date.now() } }) so deleted items stay in the database like a Recycle Bin.",
+        "code": "// Hard delete: db.collection('materials').deleteOne({ _id })\n// Soft delete: db.collection('materials').updateOne({ _id }, { $set: { deleted_at: Date.now() } })",
+        "output": "Soft-deleted items remain recoverable!",
+        "narration": "नमस्ते दोस्तों! JavaScript में 'delete' एक reserved word है, इसलिए controller function का नाम destroy रखते हैं। और permanent delete की जगह Soft Delete में हम deleted_at timestamp set करते हैं ताकि data Recycle Bin की तरह सुरक्षित रहे!",
+        "narrationEnglish": "Hello! Because 'delete' is a reserved keyword in JavaScript, we name the controller function 'destroy'. And unlike permanent deleteOne(), Soft Delete sets a deleted_at timestamp so records remain recoverable."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "All 5 CRUD Operations with Native Driver",
+        "explanation": "• create: insertOne(req.body)\n• view: find().toArray()\n• details: findOne({ _id })\n• update: updateOne({ _id }, { $set: req.body })\n• destroy: deleteOne(...) and check result.deletedCount > 0!",
+        "code": "exports.destroy = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").deleteOne({ name: req.body.name });\n  return res.send({\n    _status: result.deletedCount > 0,\n    _message: result.deletedCount > 0 ? \"Deleted\" : \"Not found\",\n    _data: result,\n  });\n};",
+        "output": "{ _status: true, _message: 'Deleted', _data: { deletedCount: 1 } }",
+        "narration": "यहाँ destroy में deleteOne के बाद result.deletedCount > 0 check करके साफ response भेजा गया है।",
+        "narrationEnglish": "In destroy, we check result.deletedCount > 0 after deleteOne() to report whether a matching document was actually removed."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Checking .length on findOne()",
+        "explanation": "find() returns an array (has .length), while findOne() returns a single object or null (no .length)! Check 'if (result)' instead.",
+        "code": "// WRONG: if (singleItem.length > 0)\n// RIGHT: if (singleItem)",
+        "output": "Safe single-record null check",
+        "narration": "findOne() हमेशा एक object या null लौटाता है, इसलिए उस पर .length मत लगाइए!",
+        "narrationEnglish": "findOne() returns an object or null, never an array — check 'if (result)' instead of '.length'!"
+      }
+    ]
   },
   {
     "id": "lms-class-11",
     "number": 11,
     "title": "NodeJS: Render HTML/JSON with EJS",
     "moduleRef": "Module 20 Intro",
-    "narration": "Welcome to Class 11! While JSON APIs power React and mobile apps, Express can also render dynamic HTML pages on the server using the EJS templating engine. We install ejs, configure app.set('view engine', 'ejs'), and call res.render('index', { title, user }) to inject server data into views/index.ejs — alongside our regular JSON endpoints. Your task: install ejs in an Express app, create views/index.ejs, and serve both a dynamic HTML page and a JSON API route!",
+    "narration": "नमस्ते दोस्तों! Class 11 में हम जानेंगे कि Express सिर्फ JSON ही नहीं, बल्कि EJS template engine से dynamic HTML pages भी render कर सकता है।",
     "codeSnippet": "app.set(\"view engine\", \"ejs\");\napp.get(\"/welcome\", (req, res) => {\n  res.render(\"index\", { title: \"WsCube Backend\", user: \"Rajveer\" });\n});\napp.get(\"/api/info\", (req, res) => res.json({ status: true, engine: \"EJS\" }));",
     "expectedOutput": "GET /welcome -> Rendered HTML | GET /api/info -> {\"status\":true,\"engine\":\"EJS\"}",
     "keyTakeaways": [
       "Use app.set('view engine', 'ejs') and res.render() for server-side HTML.",
-      "Keep JSON APIs under /api/* separate from rendered views.",
-      "Task: Set up views/index.ejs and serve both HTML and JSON routes."
+      "Place .ejs template files inside a 'views/' folder.",
+      "Keep /api/* JSON routes separate from HTML view routes."
     ],
-    "commonMistake": "Forgetting to place templates inside the 'views/' folder or mixing res.render() with res.send().",
-    "task": "Set up ejs in an Express app, create views/index.ejs, and render dynamic data alongside an /api/info JSON route."
+    "commonMistake": "Placing templates outside the 'views/' folder or calling both res.render() and res.send().",
+    "task": "Set up views/index.ejs and serve both HTML and JSON routes.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "What Is EJS? (Mail-Merge Letter Analogy)",
+        "explanation": "Think of EJS like a certificate template with blanks like <%= user %>.\n\nWhen someone visits /welcome, Express fills in the blanks with server data ({ title, user }) and sends a complete HTML page to the browser!",
+        "code": "<!-- views/index.ejs -->\n<h1><%= title %></h1>\n<p>Welcome, <%= user %>!</p>",
+        "output": "<h1>WsCube Backend</h1><p>Welcome, Rajveer!</p>",
+        "narration": "नमस्ते दोस्तों! EJS बिल्कुल एक certificate template जैसा है जिसमें <%= user %> जैसी खाली जगह होती है — server उसमें असली नाम भरकर पूरा HTML page browser को भेज देता है!",
+        "narrationEnglish": "Hello! EJS works like a template with placeholders such as <%= user %>. Express fills in live server values and sends ready-to-render HTML straight to the browser."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Serving Both HTML Views & JSON APIs",
+        "explanation": "1. Install ejs: npm i ejs.\n2. Configure app.set('view engine', 'ejs').\n3. Call res.render('index', data) for HTML pages, and res.json(...) for /api/* endpoints!",
+        "code": "app.set(\"view engine\", \"ejs\");\napp.get(\"/welcome\", (req, res) => {\n  res.render(\"index\", { title: \"WsCube Backend\", user: \"Rajveer\" });\n});\napp.get(\"/api/info\", (req, res) => {\n  res.json({ status: true, engine: \"EJS\" });\n});",
+        "output": "HTML on /welcome | JSON on /api/info",
+        "narration": "app.set('view engine', 'ejs') लगाने के बाद res.render() HTML भेजता है और res.json() API data भेजता है!",
+        "narrationEnglish": "After setting view engine to 'ejs', res.render() serves dynamic HTML on /welcome while res.json() serves API data on /api/info."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Wrong Folder Name",
+        "explanation": "Express automatically looks inside a folder named 'views/' — naming it 'templates/' or 'pages/' without configuring views path causes 'Failed to lookup view'!",
+        "code": "// Always put .ejs files inside: ./views/index.ejs",
+        "output": "Template found without lookup error",
+        "narration": "हमेशा .ejs files को views/ folder के अंदर ही रखिए!",
+        "narrationEnglish": "Always place your .ejs templates inside the 'views/' folder so Express finds them automatically!"
+      }
+    ]
   },
   {
     "id": "lms-class-12",
     "number": 12,
     "title": "Class 14-Oct-2026 | MVC Structure with Mongoose",
     "moduleRef": "Class 14-Oct-2026",
-    "narration": "Welcome to Class 12, recorded on 14th October 2026! Today we upgrade from the raw MongoDB driver to Mongoose ODM, which gives us strict schemas, built-in validation, and a single centralized database connection. We organize src/ into config, models, controllers, routes, and middleware — each split into admin, app, and website subfolders. We also create a free MongoDB Atlas M0 cluster, allow IP 0.0.0.0/0, and connect via mongoose.connect(). Your task: initialize the full MVC src/ directory structure, configure server.js middleware, and verify mongoose.connect()!",
+    "narration": "स्वागत है Class 12 यानी 14 October 2026 में! आज हम raw MongoDB driver से Mongoose ODM पर upgrade करेंगे और पूरा MVC folder structure बनाएंगे।",
     "codeSnippet": "const mongoose = require(\"mongoose\");\nmongoose\n  .connect(\"mongodb://localhost:27017/mongoose_db\")\n  .then(() => console.log(\"MongoDB Connected\"))\n  .catch((err) => console.log(err));",
     "expectedOutput": "MongoDB Connected",
     "keyTakeaways": [
       "Mongoose adds schema enforcement, validation, and a centralized connection.",
       "Split src/ into config, models, controllers, routes, middleware (admin/app/website).",
-      "Task: Initialize the MVC folder structure and verify mongoose.connect()."
+      "Whitelist 0.0.0.0/0 in MongoDB Atlas Network Access for cloud connections."
     ],
     "commonMistake": "Forgetting to whitelist 0.0.0.0/0 in MongoDB Atlas Network Access, causing connection timeouts.",
-    "task": "Create the full src/ MVC directory structure (admin/, app/, website/), configure server.js middleware, and connect via mongoose.connect()."
+    "task": "Create the src/ MVC directory structure and verify mongoose.connect().",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Upgrade to Mongoose + Full MVC Folders?",
+        "explanation": "In big e-commerce apps, raw MongoDB queries become repetitive and lack validation.\n\nMongoose connects ONCE in server.js/config and gives us strict Schemas, automatic validation, and clean Models — while splitting src/ into admin/, app/, and website/ keeps every team's code organized!",
+        "code": "// src/\n//   config/      -> database.js\n//   models/      -> material.js, category.js\n//   controllers/ -> admin/, app/, website/\n//   routes/      -> admin/, app/, website/\n//   middleware/  -> admin/, app/, website/",
+        "output": "Production-ready MVC folder structure",
+        "narration": "नमस्ते दोस्तों! बड़े projects में Mongoose हमें strict Schema, validation, और एक central connection देता है। और src/ को admin, app, और website में बाँटने से पूरा project बिल्कुल साफ-सुथरा रहता है!",
+        "narrationEnglish": "Hello! In larger projects, Mongoose gives us strict schemas, built-in validation, and a single centralized connection, while organizing src/ into admin, app, and website folders keeps everything scalable."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Connecting with mongoose.connect() & MongoDB Atlas",
+        "explanation": "1. Install mongoose: npm i mongoose.\n2. Call mongoose.connect(url).then(...).catch(...).\n3. On MongoDB Atlas (cloud M0 cluster), allow IP 0.0.0.0/0 in Network Access so your laptop can connect!",
+        "code": "const mongoose = require(\"mongoose\");\n\nmongoose\n  .connect(\"mongodb://localhost:27017/mongoose_db\")\n  .then(() => console.log(\"MongoDB Connected\"))\n  .catch((err) => console.log(\"Connection failed:\", err));",
+        "output": "MongoDB Connected",
+        "narration": "यहाँ mongoose.connect() से local या Atlas cloud database connect करते हैं, और .then() में 'MongoDB Connected' print होता है!",
+        "narrationEnglish": "Here mongoose.connect() connects to your local or Atlas cloud database and logs 'MongoDB Connected' once ready."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Atlas IP Whitelist",
+        "explanation": "If MongoDB Atlas times out, open Network Access in Atlas and add 0.0.0.0/0 (Allow Access from Anywhere) for development!",
+        "code": "// MongoDB Atlas -> Network Access -> Add IP: 0.0.0.0/0",
+        "output": "Atlas connection succeeds",
+        "narration": "अगर Atlas connect न हो, तो Network Access में 0.0.0.0/0 IP allow करना मत भूलिए!",
+        "narrationEnglish": "If Atlas connections time out, remember to whitelist 0.0.0.0/0 in MongoDB Atlas Network Access!"
+      }
+    ]
   },
   {
     "id": "lms-class-13",
     "number": 13,
     "title": "Class 16-Oct-2026 | Insert Query with Mongoose",
     "moduleRef": "Class 16-Oct-2026",
-    "narration": "Welcome to Class 13, recorded on 16th October 2026! Today we wire modular express.Router() routes under /api/admin/default and define the 6 standard admin endpoints: create, view, details/:id, update/:id, change-status, and delete. We create a Mongoose Schema with typed fields like String and Number, compile a Model (noting Mongoose auto-pluralizes collection names), and insert documents by instantiating new Model(req.body) and calling .save(). Your task: implement MVC routes, controllers, schemas, and .save() create APIs for 5 e-commerce modules!",
+    "narration": "नमस्ते दोस्तों! Class 13 यानी 16 October 2026 में हम Mongoose Schema, Model, express.Router(), और .save() से data insert करना सीखेंगे।",
     "codeSnippet": "const defaultSchema = new mongoose.Schema({ name: String, price: Number });\nconst DefaultModel = mongoose.model(\"defaults\", defaultSchema);\n\nexports.create = async (req, res) => {\n  const data = new DefaultModel(req.body);\n  const result = await data.save();\n  return res.send({ _status: true, _data: result });\n};",
     "expectedOutput": "{ \"_status\": true, \"_data\": { \"name\": \"Toy\", \"price\": 499, \"_id\": \"...\", \"__v\": 0 } }",
     "keyTakeaways": [
       "Standard 6 admin endpoints: create, view, details, update, change-status, delete.",
-      "Instantiate new Model(req.body) and call .save() to insert documents.",
-      "Task: Implement routes, models & create APIs for 5 e-commerce modules."
+      "Schema defines field types; Model connects that schema to a MongoDB collection.",
+      "Instantiate new Model(req.body) and call .save() to insert documents."
     ],
     "commonMistake": "Forgetting to call .save() after new Model(req.body), or omitting express.Router() mounting.",
-    "task": "Implement MVC routes, controllers, schemas/models, and dynamic create (.save()) APIs for 5 e-commerce modules (Color, Material, Category, Product, Testimonial)."
+    "task": "Implement routes, models, and .save() create APIs for 5 e-commerce modules.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Schema vs Model (Blueprint vs Factory Analogy)",
+        "explanation": "• Schema = Blueprint (says every product needs a String 'name' and Number 'price').\n• Model = Factory built from that blueprint that actually creates and saves documents in MongoDB!",
+        "code": "const defaultSchema = new mongoose.Schema({ name: String, price: Number });\nconst DefaultModel = mongoose.model(\"defaults\", defaultSchema);",
+        "output": "Model bound to 'defaults' collection in MongoDB",
+        "narration": "नमस्ते दोस्तों! Schema एक नक्शे (blueprint) जैसा होता है जो बताता है कि क्या fields होंगी, और Model वह factory है जो उस नक्शे से MongoDB में असली documents बनाती और save करती है!",
+        "narrationEnglish": "Hello! A Schema is the blueprint describing field types, and a Model is the factory built from that blueprint that creates and saves documents in MongoDB."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "6 Standard Routes + Inserting with .save()",
+        "explanation": "1. Define 6 modular routes using express.Router(): /create, /view, /details/:id, /update/:id, /change-status, /delete.\n2. In create(), pass req.body into new DefaultModel(req.body) and call await data.save()!",
+        "code": "exports.create = async (req, res) => {\n  const data = new DefaultModel(req.body);\n  const result = await data.save();\n  return res.send({ _status: true, _data: result });\n};",
+        "output": "{ _status: true, _data: { name: 'Toy', price: 499, _id: '...', __v: 0 } }",
+        "narration": "Controller में new DefaultModel(req.body) बनाकर await data.save() चलाते ही document MongoDB में save हो जाता है!",
+        "narrationEnglish": "Inside the controller, creating new DefaultModel(req.body) and awaiting data.save() inserts the validated document into MongoDB."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Forgetting .save()",
+        "explanation": "new Model(req.body) only creates a JS object in memory — it does NOT write to MongoDB until you call await data.save()!",
+        "code": "// WRONG: const data = new DefaultModel(req.body); (never saved!)\n// RIGHT: const result = await data.save();",
+        "output": "Document persisted to MongoDB",
+        "narration": "सिर्फ new Model() लिखने से data save नहीं होता — .save() call करना ज़रूरी है!",
+        "narrationEnglish": "new Model(req.body) only creates an object in memory — always call .save() to persist it to MongoDB!"
+      }
+    ]
   },
   {
     "id": "lms-class-14",
     "number": 14,
     "title": "Class 21-Oct-2026 | Mongoose Validation & .select()",
     "moduleRef": "Class 21-Oct-2026",
-    "narration": "Welcome to Class 14, recorded on 21st October 2026! Today we lock down data integrity with Mongoose validators: required, default, enum (e.g. admin, user, super admin), min/max for numbers, minLength/maxLength for strings, and regex match patterns. We also add the 5 standard fields to every schema: order, status, created_at, updated_at, and deleted_at. Finally, we optimize view queries with .select('name order status') so only needed fields are sent over the network. Your task: add validations and the 5 standard fields to all 5 modules and build their .select() view APIs!",
-    "codeSnippet": "const categorySchema = new mongoose.Schema({\n  name: { type: String, required: true, minLength: 4, maxLength: 15 },\n  role: { type: String, enum: [\"admin\", \"user\", \"super admin\"], default: \"user\" },\n  order: { type: Number, default: 1 },\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null }\n});\n// Model.find().select(\"name order status\")",
+    "narration": "स्वागत है Class 14 यानी 21 October 2026 में! आज हम Mongoose validations, 5 standard schema fields, और .select() से fast view queries सीखेंगे।",
+    "codeSnippet": "const categorySchema = new mongoose.Schema({\n  name: { type: String, required: true, minLength: 4, maxLength: 15 },\n  role: { type: String, enum: [\"admin\", \"user\", \"super admin\"], default: \"user\" },\n  order: { type: Number, default: 1 },\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null }\n});",
     "expectedOutput": "ValidationError if name < 4 chars | View returns only _id, name, order, status",
     "keyTakeaways": [
       "Use required, enum, minLength, maxLength, and regex match in schemas.",
       "Include order, status, created_at, updated_at, deleted_at in every module.",
-      "Task: Add validations + 5 standard fields and build .select() view APIs for 5 modules."
+      "Optimize responses using .select('name order status')."
     ],
-    "commonMistake": "Relying solely on unique: true without handling duplicate checks, or returning all unused fields in view APIs.",
-    "task": "Add Mongoose validations and the 5 standard fields (order, status, created_at, updated_at, deleted_at) to all 5 modules and build .find().select(...) view APIs."
+    "commonMistake": "Returning all unused fields in view APIs instead of projecting only needed columns with .select().",
+    "task": "Add Mongoose validations and the 5 standard fields to 5 modules and build .select() view APIs.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Schema Validators (Form Rules Analogy)",
+        "explanation": "Before saving a form, Mongoose can automatically check:\n• required: true (cannot be blank)\n• minLength / maxLength (between 4 and 15 letters)\n• enum: ['admin', 'user'] (only allowed choices)\n• default: ... (automatic fallback value!)",
+        "code": "const categorySchema = new mongoose.Schema({\n  name: { type: String, required: true, minLength: 4, maxLength: 15 },\n  role: { type: String, enum: [\"admin\", \"user\", \"super admin\"], default: \"user\" },\n  order: { type: Number, default: 1 },\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null },\n});",
+        "output": "Rejects invalid data automatically before saving!",
+        "narration": "नमस्ते दोस्तों! Mongoose में हम Schema के अंदर ही rules लगा सकते हैं — जैसे required, minLength, maxLength, enum, और default! साथ ही हर schema में order, status, created_at, updated_at, और deleted_at यह 5 standard fields रखते हैं।",
+        "narrationEnglish": "Hello! Mongoose lets you enforce rules right inside the Schema — required, minLength, maxLength, enum, and default — alongside the 5 standard fields: order, status, created_at, updated_at, and deleted_at."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Faster View APIs with .select()",
+        "explanation": "In a view API, don't send created_at, updated_at, and __v if the table only needs name, order, and status! Chain .select('name order status') to keep responses light and fast.",
+        "code": "const rows = await CategoryModel.find({ deleted_at: null })\n  .select(\"name order status\");",
+        "output": "[{ _id: '...', name: 'Mens', order: 1, status: true }]",
+        "narration": "View API में .select('name order status') लगाने से फालतू fields नहीं जातीं और API तेज़ चलती है!",
+        "narrationEnglish": "Chaining .select('name order status') omits unused fields and keeps your API payloads fast."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Sending Heavy Unused Fields",
+        "explanation": "Always use .select(...) on list/dropdown APIs so passwords or internal timestamps are never exposed unnecessarily.",
+        "code": "// Always pick only needed fields with .select('name order status')",
+        "output": "Clean, lightweight JSON",
+        "narration": "हमेशा .select() से सिर्फ ज़रूरी fields ही भेजें!",
+        "narrationEnglish": "Always use .select() to return only the fields your UI actually needs!"
+      }
+    ]
   },
   {
     "id": "lms-class-15",
     "number": 15,
     "title": "Class 22-Oct-2026 | Sorting & Pagination",
     "moduleRef": "Class 22-Oct-2026",
-    "narration": "Welcome to Class 15, recorded on 22nd October 2026! Today we make our view APIs production-ready with multi-field sorting and pagination. Admin tables sort newest-first with _id descending, while website views sort by order ascending and _id descending as a tie-breaker. And we never dump 1,000 records at once: we compute skip = (page - 1) * limit (defaulting limit to 15) and chain .sort(), .limit(limit), and .skip(skip). Your task: complete all insert, validation, .select(), .sort(), and .limit()/.skip() pagination APIs across your 5 e-commerce modules!",
+    "narration": "नमस्ते दोस्तों! Class 15 यानी 22 October 2026 में हम .sort() और .limit() / .skip() pagination का base formula सीखेंगे।",
     "codeSnippet": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst data = await Model.find({ deleted_at: null })\n  .select(\"name order status\")\n  .sort({ order: \"asc\", _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
     "expectedOutput": "Returns page 1 (up to 15 records) sorted by order ASC, _id DESC",
     "keyTakeaways": [
       "Chain .sort({ order: 'asc', _id: 'desc' }) for deterministic ordering.",
       "Calculate skip = (page - 1) * limit with a safe default limit (15).",
-      "Task: Complete validation, select, sort, and pagination APIs for all 5 modules."
+      "Admin panels sort newest-first (_id: 'desc'); websites sort by order ASC."
     ],
     "commonMistake": "Using page * limit instead of (page - 1) * limit for skip, which skips page 1 entirely.",
-    "task": "Complete insert, validation, .select(), .sort(), and .limit()/.skip() pagination APIs for all 5 e-commerce modules."
+    "task": "Complete validation, .select(), .sort(), and .limit()/.skip() pagination APIs for 5 modules.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Sorting Order: Admin Panel vs Website",
+        "explanation": "• Admin Panel wants newly added items at the TOP -> .sort({ _id: 'desc' }).\n• Public Website wants items in display priority -> .sort({ order: 'asc', _id: 'desc' }) (order first, newest _id breaks ties!).",
+        "code": "// Admin:   .sort({ _id: 'desc' })\n// Website: .sort({ order: 'asc', _id: 'desc' })",
+        "output": "Deterministic sorting for both portals",
+        "narration": "नमस्ते दोस्तों! Admin Panel में नया record हमेशा सबसे ऊपर दिखना चाहिए, इसलिए _id descending लगाते हैं। वहीं Website पर display order के हिसाब से दिखाने के लिए order ascending और tie-breaker के लिए _id descending लगाते हैं!",
+        "narrationEnglish": "Hello! Admin tables should show the newest record first using _id descending, whereas public websites sort by order ascending with _id descending as a tie-breaker."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Chaining .sort(), .limit() & .skip()",
+        "explanation": "Default limit = 15 and page = 1. Calculate skip = (page - 1) * limit so Page 1 skips 0, Page 2 skips 15, and Page 3 skips 30!",
+        "code": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst data = await Model.find({ deleted_at: null })\n  .select(\"name order status\")\n  .sort({ order: \"asc\", _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+        "output": "Page 1 returns items 1..15 cleanly",
+        "narration": "skip = (page - 1) * limit formula से Page 1 पर 0 records skip होते हैं और Page 2 पर 15 records skip होते हैं!",
+        "narrationEnglish": "With skip = (page - 1) * limit, Page 1 skips 0 items, Page 2 skips 15 items, and so on!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: page * limit",
+        "explanation": "Writing page * limit skips Page 1 completely! Always subtract 1 from page first.",
+        "code": "// RIGHT: const skip = (page - 1) * limit;",
+        "output": "Page 1 starts at index 0",
+        "narration": "हमेशा (page - 1) * limit लिखिए!",
+        "narrationEnglish": "Always write (page - 1) * limit so Page 1 never gets skipped!"
+      }
+    ]
   },
   {
     "id": "lms-class-16",
@@ -1136,6 +1571,141 @@
         "output": "Task: Finish Color module + if (req.file) image guards",
         "narration": "एक आखिरी tip: details API में कभी भी findById मत लगाइए क्योंकि वह delete किए हुए records भी लौटा देता है — हमेशा findOne के साथ deleted_at: null लगाइए। और आज का task: Color module बनाइए और अपनी update APIs में if req.file guard जोड़िए!",
         "narrationEnglish": "One final tip: never use findById in your details API because it still returns soft-deleted records! Always use findOne with deleted_at set to null. For your task, complete the Color module, add if req dot file guards to your update APIs, and get your React Admin Panel ready for integration."
+      }
+    ]
+  },
+  {
+    "id": "lms-class-34",
+    "number": 34,
+    "title": "Class 9-Dec-2026 | Admin Form Validation & Edit Reuse",
+    "moduleRef": "Class 9-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 34 यानी 9 December 2026 में हम सीखेंगे कि एक ही React component को Add और Edit दोनों के लिए कैसे reuse करते हैं और client-side validation कैसे लगाते हैं।",
+    "codeSnippet": "const [materialId, setMaterialId] = useState(\"\");\nconst params = useParams();\nuseEffect(() => { setMaterialId(params?.id || \"\"); }, [params]);\n\n// formHandler: check empty inputs -> setError([...new Set(newErrors)])",
+    "expectedOutput": "Shows 'Add Material' on /add and 'Update Material' on /edit/:id with live error badges",
+    "keyTakeaways": [
+      "Reuse one AddMaterial component for /edit/:id using useParams() and optional chaining params?.id.",
+      "Validate empty fields in formHandler and clear fixed errors live with onKeyUp.",
+      "Keep API, Admin Panel, and Website running together in separate terminals."
+    ],
+    "commonMistake": "Building two separate duplicate form pages for Add and Edit instead of checking params?.id.",
+    "task": "Set up the static Admin UI from GitHub and add client-side + server-side validation for Material.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "One Form for Both Add & Edit (Printed Form Analogy)",
+        "explanation": "Think of a bank form: if it's blank, you're opening a NEW account (Add). If your account ID is written at the top (/edit/:id), you're UPDATING it!\n\nIn React, useParams() checks if params?.id exists — if yes, the heading switches to 'Update Material' and the button becomes 'Update'!",
+        "code": "// Route in src/main.js:\n// /material/add\n// /material/edit/:id  (same component!)\nconst params = useParams();\nconst [materialId, setMaterialId] = useState(\"\");\nuseEffect(() => { setMaterialId(params?.id || \"\"); }, [params]);",
+        "output": "Single component handles both Add and Update cleanly",
+        "narration": "नमस्ते दोस्तों! अब हम अपने Backend को React Admin Panel से जोड़ना शुरू कर रहे हैं! सबसे मज़ेदार trick: Add और Update के लिए दो अलग pages बनाने की जगह एक ही component में useParams() से check कर लेते हैं कि URL में :id है या नहीं — अगर id है तो Update, वरना Add!",
+        "narrationEnglish": "Hello! Today we begin connecting our Backend to the React Admin Panel! Instead of duplicating two separate pages for Add and Edit, we check useParams() for params?.id: if an ID is in the URL, the same component switches to Update mode!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Client-Side Validation & Live Error Clearing (onKeyUp)",
+        "explanation": "1. formHandler(e) checks every <input> inside event.target; if trim() === '', it pushes field.name into newErrors.\n2. [...new Set(newErrors)] removes duplicates.\n3. onKeyUp errorHandler removes that field from error state the instant the user starts typing!",
+        "code": "const formHandler = (event) => {\n  event.preventDefault();\n  const fields = event.target.querySelectorAll(\"input\");\n  const newErrors = [];\n  fields.forEach((f) => {\n    if (f.value.trim() === \"\") newErrors.push(f.name);\n  });\n  setError([...new Set(newErrors)]);\n  if (newErrors.length === 0) {\n    event.target.reset();\n    // Call update API if materialId else create API\n  }\n};",
+        "output": "Shows 'Name is required' until user types, then clears live!",
+        "narration": "जब user बिना कुछ लिखे Submit दबाता है, तो formHandler खाली inputs पकड़कर error दिखाता है। और जैसे ही user type करना शुरू करता है, onKeyUp वाला errorHandler तुरंत वह error हटा देता है!",
+        "narrationEnglish": "When the user submits an empty form, formHandler collects empty input names into error state. As soon as the user types in that box, onKeyUp removes that field's error immediately!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Input 'name' Mismatch",
+        "explanation": "Make sure every <input name='material_name'> matches what your formHandler and FormData expect, and remember browser console shows React errors while terminal shows Node errors!",
+        "code": "// React bugs -> Browser DevTools Console\n// Node.js bugs -> VS Code Terminal",
+        "output": "Clear debugging workflow across 3 terminals",
+        "narration": "याद रखिए: React की गलतियाँ browser console में और Node की गलतियाँ terminal में दिखती हैं!",
+        "narrationEnglish": "Remember: check the browser Console for React bugs and your VS Code Terminal for Node.js bugs!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-35",
+    "number": 35,
+    "title": "Class 10-Dec-2026 | Axios CRUD & Vite .env Integration",
+    "moduleRef": "Class 10-Dec-2026",
+    "narration": "स्वागत है Class 35 यानी 10 December 2026 में! आज हम Axios से Create, Details, Update, और View APIs को React में जोड़ना सीखेंगे।",
+    "codeSnippet": "// .env -> VITE_API_URL=http://localhost:8000/\naxios.post(`${import.meta.env.VITE_API_URL}api/admin-panel/material/create`, {\n  name: event.target.material_name.value,\n  order: event.target.material_order.value,\n}).then((res) => { if (res.data._status) navigate(\"/material/view\"); });",
+    "expectedOutput": "Creates record in MongoDB, shows toast, and redirects to /material/view",
+    "keyTakeaways": [
+      "Store base API URL in Vite .env using VITE_API_URL and read via import.meta.env.",
+      "Use defaultValue={materialDetails.name} on edit forms so fields stay editable.",
+      "Reset materials to [] when _status is false and render a clean 'No record found' row."
+    ],
+    "commonMistake": "Using value={materialDetails.name} without onChange on an edit input, which locks the input box.",
+    "task": "Complete Add, Update, and View Material API integrations in the Admin Panel.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why VITE_API_URL in .env? (Speed-Dial Analogy)",
+        "explanation": "Instead of hardcoding http://localhost:8000/ in 40 Axios calls, put VITE_API_URL=http://localhost:8000/ in .env!\n\nIn Vite React, variables MUST start with VITE_ so import.meta.env.VITE_API_URL can read them. When you deploy live, you change just 1 line in .env!",
+        "code": "// .env\nVITE_API_URL=http://localhost:8000/\n\n// Anywhere in React:\nconst url = `${import.meta.env.VITE_API_URL}api/admin-panel/material/view`;",
+        "output": "http://localhost:8000/api/admin-panel/material/view",
+        "narration": "नमस्ते दोस्तों! अगर आपने 40 जगह localhost:8000 लिख दिया, तो website live करते समय 40 जगह बदलना पड़ेगा! इसलिए Vite React के .env में VITE_API_URL रखिए और import.meta.env से पढ़िए।",
+        "narrationEnglish": "Hello! Instead of hardcoding localhost:8000 in 40 Axios calls, put VITE_API_URL in your Vite .env file and read it via import.meta.env. When you deploy, you only update one line!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Create, Details Prefill (defaultValue) & View Table",
+        "explanation": "1. Create: axios.post(createUrl, { name, order }) -> show easy-toast -> navigate('/material/view').\n2. Edit Prefill: fetch details/:id in useEffect and use defaultValue={materialDetails.name} so the user can edit freely!\n3. View Table: map materials, show Active/Inactive badge (v.status === 1), and Link to /material/edit/${v._id}.",
+        "code": "// Create\naxios.post(`${import.meta.env.VITE_API_URL}api/admin-panel/material/create`, {\n  name: event.target.material_name.value,\n  order: event.target.material_order.value,\n}).then((res) => {\n  if (res.data._status) navigate(\"/material/view\");\n});\n\n// Edit input prefill\n<input name=\"material_name\" defaultValue={materialDetails.name} />",
+        "output": "Full Create, Read, and Update connected end-to-end!",
+        "narration": "Create सफल होते ही navigate('/material/view') से list पर भेज देते हैं! और Edit form में value की जगह defaultValue लगाने से पुराना नाम दिखता भी है और आसानी से edit भी हो जाता है!",
+        "narrationEnglish": "After a successful create, navigate('/material/view') redirects to the table. On the Edit form, using defaultValue instead of value prefills the old data while keeping the input editable!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Locked Input with value={...}",
+        "explanation": "Using value={materialDetails.name} without an onChange handler makes the input read-only! Always use defaultValue when reading via event.target.",
+        "code": "// WRONG: <input value={materialDetails.name} /> (locked!)\n// RIGHT: <input defaultValue={materialDetails.name} />",
+        "output": "Input edits smoothly on keystrokes",
+        "narration": "Edit form में value नहीं, defaultValue लगाइए वरना input box में कुछ टाइप नहीं होगा!",
+        "narrationEnglish": "Use defaultValue (not value without onChange) on Edit inputs so users can type freely!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-36",
+    "number": 36,
+    "title": "Class 11-Dec-2026 | Search Filter, Pagination & Bulk Select",
+    "moduleRef": "Class 11-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 36 यानी 11 December 2026 में हम live search filter, react-responsive-pagination, और Select-All bulk checkboxes बनाना सीखेंगे।",
+    "codeSnippet": "const singleCheckSelect = (id) => {\n  setSelectedRecords((prev) =>\n    prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]\n  );\n};",
+    "expectedOutput": "Live search, clean pagination, and synchronized single + Select-All checkboxes",
+    "keyTakeaways": [
+      "Store search inputs in filterData state and re-fetch in useEffect([filterData, currentPage]).",
+      "Reset currentPage to 1 on new searches and set totalPages to 0 when no records match.",
+      "Disable Delete All / Change Status buttons when selectedRecords.length === 0."
+    ],
+    "commonMistake": "Forgetting to reset currentPage to 1 when searching while on Page 3, resulting in empty results.",
+    "task": "Build complete Color Code and Country modules with Filter, Pagination, and Bulk actions.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Live Search + Pagination Edge Cases",
+        "explanation": "Suppose you are on Page 3 of Materials, and you type \"Cotton\" in the search box.\n\nIf currentPage stays 3, the API skips 30 items and finds NOTHING even though \"Cotton\" exists on Page 1!\n\nFix: Always reset setCurrentPage(1) when filtering, and setTotalPages(0) if _status is false.",
+        "code": "// Live onKeyUp search\nonKeyUp={(e) => {\n  setCurrentPage(1);\n  setFilterData({ name: e.target.value });\n}}",
+        "output": "Search always starts cleanly from Page 1!",
+        "narration": "नमस्ते दोस्तों! मान लीजिए आप Page 3 पर हैं और search box में 'Cotton' लिखते हैं। अगर currentPage को वापस 1 नहीं किया, तो Page 3 पर कुछ नहीं दिखेगा! इसलिए search करते समय हमेशा setCurrentPage(1) कर दीजिए।",
+        "narrationEnglish": "Hello! Imagine you are on Page 3 and search for 'Cotton'. If currentPage stays 3, Page 3 is empty even though 'Cotton' is on Page 1! Always reset setCurrentPage(1) when a search filter changes."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Single & Select-All Checkboxes for Bulk Actions",
+        "explanation": "1. Track checked IDs in selectedRecords state ([]).\n2. singleCheckSelect(id) adds the ID if missing, or filters it out if already selected.\n3. Header Select-All checks materials.length === selectedRecords.length to select or clear every row, and disables bulk buttons when selectedRecords.length === 0!",
+        "code": "const [selectedRecords, setSelectedRecords] = useState([]);\n\nconst singleCheckSelect = (id) => {\n  setSelectedRecords((prev) =>\n    prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]\n  );\n};\n\nconst selectAllRecords = () => {\n  if (materials.length === selectedRecords.length) setSelectedRecords([]);\n  else setSelectedRecords(materials.map((v) => v._id));\n};",
+        "output": "Delete All & Change Status enable only when >= 1 row is checked",
+        "narration": "Bulk Delete और Change Status के लिए हमने selectedRecords array बनाया: एक row click करने पर वह ID add या remove होती है, और header checkbox से एक साथ सभी rows select या deselect हो जाती हैं!",
+        "narrationEnglish": "For bulk actions, selectedRecords stores checked row IDs: singleCheckSelect toggles one ID, selectAllRecords selects or clears all visible rows, and bulk buttons stay disabled when selectedRecords is empty!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Bulk Buttons Enabled When Empty",
+        "explanation": "Always add disabled={selectedRecords.length === 0} on Delete All and Change Status buttons so users don't accidentally fire empty bulk API calls.",
+        "code": "<button disabled={selectedRecords.length === 0}>Delete All</button>",
+        "output": "Safe bulk action buttons",
+        "narration": "बिना कोई row चुने Delete All न दबे, इसके लिए disabled={selectedRecords.length === 0} ज़रूर लगाइए!",
+        "narrationEnglish": "Always add disabled={selectedRecords.length === 0} to bulk buttons so users can't trigger empty bulk requests!"
       }
     ]
   }

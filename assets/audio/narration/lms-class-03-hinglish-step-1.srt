@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:12,008
+पूरा code देखिए: पहले express() से server बनाया, फिर get और post routes लिखे, और आखिर में server.listen(5000) से server चालू किया।
+
+2
+00:00:11,958 --> 00:00:17,847
+साथ ही Postman में Collection और baseUrl variable बनाना सीखा!
+

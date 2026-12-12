@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:05,701
+Until now, our code only printed to the terminal.
+
+3
+00:00:05,701 --> 00:00:16,091
+Today we use Node's built-in http module to listen on port 5000, receive real web requests, and send back JSON responses!
+

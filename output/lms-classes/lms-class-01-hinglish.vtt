@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:06.649
+Backend की पहली class में आपका स्वागत है।
+
+00:00:06.649 --> 00:00:17.100
+अब तक JavaScript सिर्फ browser में चलती थी, लेकिन Node.js हमें JavaScript को server पर चलाने की ताकत देता है!
+
+00:00:17.100 --> 00:00:29.974
+अपना backend बनाने का सबसे बड़ा फायदा यह है कि हम अपने frontend को हमेशा एक साफ format — status, message, और data — में response भेज सकते हैं।
+
+08:20:48.100 --> 08:20:51.555
+अब setup और CommonJS समझिए।
+
+08:20:51.505 --> 08:21:02.188
+npm init -y से package.json बनती है और nodemon file save करते ही server को खुद restart कर देता है।
+
+08:21:02.188 --> 08:21:15.255
+फिर data.js में module.exports से functions को बाहर भेजते हैं और server.js में require('./data.js') से उन्हें बुला लेते हैं!
+
+15:56:00.100 --> 15:56:11.519
+याद रखिए: अपनी खुद की file import करते समय हमेशा dot-slash ('./') लगाइए, वरना Node उसे npm package समझकर error दे देगा!

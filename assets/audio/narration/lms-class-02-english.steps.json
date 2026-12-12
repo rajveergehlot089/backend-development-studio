@@ -1,0 +1,32 @@
+[
+  {
+    "title": "How an HTTP Server Works (Post Office Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Until now, console.log() only printed inside your own terminal.\n\nNode's built-in http module turns your computer into a live server listening on a port (like 5000) — just like a post office window receiving letters (req) and sending back JSON replies (res)!",
+    "code": "const http = require(\"http\");\nhttp.createServer((req, res) => {\n  res.end(\"Server is alive!\");\n}).listen(5000);",
+    "output": "Listening on http://localhost:5000",
+    "narration": "Hello! Until now, our code only printed to the terminal. Today we use Node's built-in http module to listen on port 5000, receive real web requests, and send back JSON responses!",
+    "startFrame": 0,
+    "durationFrames": 483
+  },
+  {
+    "title": "JSON.stringify(), _data Format & req.method",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. res.end() cannot send raw JS objects — convert them with JSON.stringify(...).\n2. Use _status, _message, _data (leading underscores avoid result.data.data confusion in Axios).\n3. Return [] when a list is empty, or null when a single record is missing.\n4. Restrict routes using req.url AND req.method.",
+    "code": "const http = require(\"http\");\nconst categories = [\"Electronics\", \"Clothing\"];\n\nhttp.createServer((req, res) => {\n  if (req.url === \"/categories\" && req.method === \"POST\") {\n    return res.end(JSON.stringify({ _status: true, _message: \"OK\", _data: categories }));\n  }\n  res.end(JSON.stringify({ _status: false, _message: \"No API found\", _data: [] }));\n}).listen(5000);",
+    "output": "{\"_status\":true,\"_message\":\"OK\",\"_data\":[\"Electronics\",\"Clothing\"]}",
+    "narration": "Look at the full code: res.end() only accepts strings, so we wrap objects in JSON.stringify(). Using _status, _message, and _data keeps React Axios code clean, and checking req.url alongside req.method ensures only matching requests succeed.",
+    "startFrame": 483,
+    "durationFrames": 691
+  },
+  {
+    "title": "Common Mistake: Sending Raw Objects in res.end()",
+    "badge": "Mistake & Recap",
+    "explanation": "Calling res.end({ _status: true }) crashes Node with TypeError! Always wrap objects in JSON.stringify() and test POST routes in Postman.",
+    "code": "// WRONG: res.end({ ok: true }) -> TypeError!\n// RIGHT: res.end(JSON.stringify({ ok: true }))",
+    "output": "Valid JSON response in Postman",
+    "narration": "Always wrap objects in JSON.stringify() inside res.end(), and test your POST routes using Postman!",
+    "startFrame": 1174,
+    "durationFrames": 311
+  }
+]

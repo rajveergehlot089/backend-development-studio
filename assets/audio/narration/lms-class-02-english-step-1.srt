@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:08,993
+Look at the full code: res.end() only accepts strings, so we wrap objects in JSON.stringify().
+
+2
+00:00:08,943 --> 00:00:23,031
+Using _status, _message, and _data keeps React Axios code clean, and checking req.url alongside req.method ensures only matching requests succeed.
+

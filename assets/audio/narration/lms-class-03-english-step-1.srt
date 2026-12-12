@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:10,295
+Look at the complete Express server: we instantiate express(), define our GET and POST routes, and start listening on port 5000.
+
+2
+00:00:10,245 --> 00:00:17,497
+In Postman, saving routes into Collections with a baseUrl variable keeps testing organized.
+

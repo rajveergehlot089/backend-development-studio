@@ -1,0 +1,32 @@
+[
+  {
+    "title": "3 Ways to Send Data to an API (Envelope Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "1. req.query (?id=5): Written on the outside of the envelope (URL) — everyone can see it.\n2. req.params (/product/5): Part of the URL path itself — great for clean record IDs.\n3. req.body ({ id: 5 }): Sealed inside the envelope — hidden from browser history, best for POST/PUT!",
+    "code": "// 1. GET /details?id=5     -> req.query.id\n// 2. GET /details/5        -> req.params.id\n// 3. POST /details + JSON  -> req.body.id",
+    "output": "All 3 ways read id = 5 cleanly",
+    "narration": "Hello! There are 3 ways to send input to Express: req.query in the URL query string, req.params in the URL path like /product/5, and req.body sealed inside the request body — which keeps sensitive data out of browser history.",
+    "startFrame": 0,
+    "durationFrames": 624
+  },
+  {
+    "title": "Enabling Body Parsers & try/catch Safety",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Express cannot read req.body by default — you MUST add express.json() and express.urlencoded({ extended: true }) first!\n\nWrapping your logic in try/catch ensures that even if something unexpected fails, your API returns clean JSON instead of crashing.",
+    "code": "server.use(express.json());\nserver.use(express.urlencoded({ extended: true }));\n\nserver.post(\"/product-details\", (req, res) => {\n  try {\n    const item = products.find((v) => v.id == req.body.id) || null;\n    return res.send({\n      _status: Boolean(item),\n      _message: item ? \"Found\" : \"Not found\",\n      _data: item,\n    });\n  } catch (err) {\n    return res.send({ _status: false, _message: \"Something went wrong\", _data: null });\n  }\n});",
+    "output": "{ _status: true, _message: 'Found', _data: { id: 1, name: 'Toy Car' } }",
+    "narration": "To read req.body, always enable express.json() and express.urlencoded() above your routes. Wrapping handlers in try/catch guarantees clean JSON error responses instead of server crashes.",
+    "startFrame": 624,
+    "durationFrames": 508
+  },
+  {
+    "title": "Common Mistake: Missing express.json()",
+    "badge": "Mistake & Recap",
+    "explanation": "If req.body is undefined, you forgot server.use(express.json()) before your routes!",
+    "code": "// Add at top of server.js:\nserver.use(express.json());",
+    "output": "req.body parsed properly",
+    "narration": "If req.body is undefined, check that server.use(express.json()) is placed above your routes!",
+    "startFrame": 1132,
+    "durationFrames": 319
+  }
+]

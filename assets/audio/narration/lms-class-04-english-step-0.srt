@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:20,805
+There are 3 ways to send input to Express: req.query in the URL query string, req.params in the URL path like /product/5, and req.body sealed inside the request body — which keeps sensitive data out of browser history.
+

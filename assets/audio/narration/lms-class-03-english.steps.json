@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Express.js? (Manual vs Automatic Routing)",
+    "badge": "Topic & Analogy",
+    "explanation": "Writing 100 APIs with raw Node if/else chains becomes impossible to maintain!\n\nExpress.js is a lightweight framework (npm i express) that gives us clean methods like server.get() and server.post(), and automatically converts objects to JSON with res.send().",
+    "code": "// Raw Node: if (req.url === '/a' && req.method === 'GET') { res.end(JSON.stringify(...)) }\n// Express:  server.get('/a', (req, res) => res.send(...))",
+    "output": "10x cleaner and easier to read!",
+    "narration": "Hello! Imagine writing 100 APIs using giant if-else chains in raw Node — it gets messy fast! Express.js gives us clean methods like server.get() and server.post(), and automatically serializes JSON when you call res.send().",
+    "startFrame": 0,
+    "durationFrames": 634
+  },
+  {
+    "title": "Building Your First Express Server & Postman Collections",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Install with 'npm i express' and create const server = express().\n2. Define routes between express() and server.listen(5000).\n3. In Postman, save your requests inside a Collection and store http://localhost:5000 in a {{baseUrl}} environment variable!",
+    "code": "const express = require(\"express\");\nconst server = express();\n\nserver.get(\"/\", (req, res) => res.send(\"Server is working fine\"));\nserver.post(\"/categories\", (req, res) => {\n  return res.send({ _status: true, _message: \"Fetched\", _data: [\"Shoes\", \"Bags\"] });\n});\n\nserver.listen(5000, () => console.log(\"Server running on 5000\"));",
+    "output": "Server running on 5000",
+    "narration": "Look at the complete Express server: we instantiate express(), define our GET and POST routes, and start listening on port 5000. In Postman, saving routes into Collections with a baseUrl variable keeps testing organized.",
+    "startFrame": 634,
+    "durationFrames": 526
+  },
+  {
+    "title": "Common Mistake: Calling res.send() Twice",
+    "badge": "Mistake & Recap",
+    "explanation": "Never call res.send() twice in the same route without 'return' — Express throws ERR_HTTP_HEADERS_SENT!",
+    "code": "// Always put 'return' before res.send() on early exits!",
+    "output": "Clean single response per request",
+    "narration": "Only one response can be sent per request — always use return res.send() on early exits!",
+    "startFrame": 1160,
+    "durationFrames": 284
+  }
+]

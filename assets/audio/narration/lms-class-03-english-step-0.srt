@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:09,425
+Imagine writing 100 APIs using giant if-else chains in raw Node — it gets messy fast!
+
+3
+00:00:09,425 --> 00:00:21,130
+Express.js gives us clean methods like server.get() and server.post(), and automatically serializes JSON when you call res.send().
+

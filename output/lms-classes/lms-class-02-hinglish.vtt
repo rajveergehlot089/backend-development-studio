@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:06.456
+अब तक हमारा code सिर्फ terminal में print होता था।
+
+00:00:06.456 --> 00:00:18.414
+आज हम Node के built-in http module से अपना खुद का web server बनाएंगे जो port 5000 पर requests सुनता है और जवाब भेजता है!
+
+05:08:00.100 --> 05:08:09.160
+पूरा code देखिए: res.end() सीधे object नहीं भेज सकता, इसलिए JSON.stringify लगाते हैं।
+
+05:08:09.110 --> 05:08:20.657
+Response में _status, _message, और _data रखने से React में result.data._data साफ रहता है।
+
+05:08:20.657 --> 05:08:29.432
+और req.url के साथ req.method check करने से सही HTTP method ही allow होता है!
+
+13:19:36.100 --> 13:19:44.761
+हमेशा res.end() के अंदर JSON.stringify() लगाइए और Postman में POST request test कीजिए!

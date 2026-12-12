@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:05.701
+Until now, our code only printed to the terminal.
+
+00:00:05.701 --> 00:00:16.091
+Today we use Node's built-in http module to listen on port 5000, receive real web requests, and send back JSON responses!
+
+04:28:24.100 --> 04:28:32.993
+Look at the full code: res.end() only accepts strings, so we wrap objects in JSON.stringify().
+
+04:28:32.943 --> 04:28:47.031
+Using _status, _message, and _data keeps React Axios code clean, and checking req.url alongside req.method ensures only matching requests succeed.
+
+10:52:24.100 --> 10:52:33.201
+Always wrap objects in JSON.stringify() inside res.end(), and test your POST routes using Postman!

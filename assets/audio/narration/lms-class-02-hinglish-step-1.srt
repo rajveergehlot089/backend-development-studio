@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:09,160
+पूरा code देखिए: res.end() सीधे object नहीं भेज सकता, इसलिए JSON.stringify लगाते हैं।
+
+2
+00:00:09,110 --> 00:00:20,657
+Response में _status, _message, और _data रखने से React में result.data._data साफ रहता है।
+
+3
+00:00:20,657 --> 00:00:29,432
+और req.url के साथ req.method check करने से सही HTTP method ही allow होता है!
+

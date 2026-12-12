@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.058
+Welcome to Class 1 of Backend Development!
+
+00:00:04.008 --> 00:00:12.771
+Normally JavaScript only runs inside your browser, but Node.js lets us run JavaScript on a server.
+
+00:00:12.771 --> 00:00:21.352
+Building our own backend gives us full control to return clean, predictable data with status, message, and data.
+
+05:56:00.100 --> 05:56:04.540
+Let's look at project setup and CommonJS modules.
+
+05:56:04.490 --> 05:56:12.953
+Running npm init dash-y creates package.json, and nodemon auto-restarts your server on save.
+
+05:56:12.953 --> 05:56:25.883
+To share code across files, export functions with module.exports in data.js and import them with require('./data.js') in server.js.
+
+13:07:36.100 --> 13:07:47.675
+Remember: always start local file paths with dot-slash ('./') inside require(), otherwise Node searches node_modules and throws an error!

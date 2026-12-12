@@ -1,0 +1,32 @@
+[
+  {
+    "title": "What Is Node.js & Why Build Our Own Backend?",
+    "badge": "Topic & Analogy",
+    "explanation": "Normally, JavaScript only runs inside a web browser (Chrome). Node.js lets JavaScript run directly on a server computer!\n\nWhy build our own backend? Third-party APIs return messy, inconsistent data. Our own Node.js backend always returns one clean, predictable format: { status, message, data }.",
+    "code": "// Standard API Response Format\n{\n  status: true,\n  message: \"Products loaded\",\n  data: [{ id: 1, name: \"Shoes\" }]\n}",
+    "output": "Clean, predictable JSON for React & Mobile apps",
+    "narration": "Welcome to Class 1 of Backend Development! Normally JavaScript only runs inside your browser, but Node.js lets us run JavaScript on a server. Building our own backend gives us full control to return clean, predictable data with status, message, and data.",
+    "startFrame": 0,
+    "durationFrames": 641
+  },
+  {
+    "title": "npm init -y, nodemon & CommonJS (module.exports)",
+    "badge": "Setup & Code",
+    "explanation": "1. Run 'npm init -y' to create package.json (your project's ID card).\n2. Install nodemon globally so the server restarts automatically whenever you save a file.\n3. Split code into files: export functions with module.exports = { ... } in data.js, and import them with require('./data.js') in server.js!",
+    "code": "// data.js\nconst getData = () => \"welcome\";\nconst getData2 = () => console.log(\"ws\");\nmodule.exports = { getData, getData2 };\n\n// server.js\nconst { getData, getData2 } = require(\"./data.js\");\nconsole.log(getData());\ngetData2();",
+    "output": "welcome\nws",
+    "narration": "Let's look at project setup and CommonJS modules. Running npm init dash-y creates package.json, and nodemon auto-restarts your server on save. To share code across files, export functions with module.exports in data.js and import them with require('./data.js') in server.js.",
+    "startFrame": 641,
+    "durationFrames": 777
+  },
+  {
+    "title": "Common Mistake: Missing './' in require()",
+    "badge": "Mistake & Recap",
+    "explanation": "If you write require('data.js') without './', Node thinks it is an npm package instead of your local file!\n\nAlways use './' for local files, and keep practicing exporting & importing single and multiple functions with nodemon.",
+    "code": "// WRONG: require(\"data.js\")  -> looks in node_modules!\n// RIGHT: require(\"./data.js\") -> looks in current folder!",
+    "output": "Module found cleanly!",
+    "narration": "Remember: always start local file paths with dot-slash ('./') inside require(), otherwise Node searches node_modules and throws an error!",
+    "startFrame": 1418,
+    "durationFrames": 385
+  }
+]
