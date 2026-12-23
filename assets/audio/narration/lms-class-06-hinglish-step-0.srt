@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:19,471
+SQL Excel की table जैसा होता है जहाँ हर row के columns fix रहते हैं, जबकि NoSQL MongoDB में data JSON-जैसे documents में save होता है और हर record को अपने आप एक unique _id मिल जाती है!
+

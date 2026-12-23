@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why cors() & Centralized dbConfig/database.js?",
+    "badge": "Topic & Analogy",
+    "explanation": "Your React frontend runs on port 5173, and your Express backend runs on port 8000. By default, browsers block requests between different ports — enabling cors() unlocks that communication!\n\nAnd putting MongoClient inside dbConfig/database.js means you write the database connection ONCE and reuse it in every controller.",
+    "code": "// server.js\nconst cors = require(\"cors\");\nserver.use(cors()); // allows React/Next.js to call port 8000",
+    "output": "Cross-Origin requests allowed cleanly",
+    "narration": "नमस्ते दोस्तों! जब React port 5173 पर और Express port 8000 पर चलता है, तो browser सुरक्षा के लिए उन्हें बात करने से रोकता है — इसलिए server.js में cors() लगाते हैं! और database connection को dbConfig/database.js में एक जगह रखने से हर controller उसे आसानी से reuse कर पाता है।",
+    "startFrame": 0,
+    "durationFrames": 863
+  },
+  {
+    "title": "Connecting MongoClient & Inserting with insertOne()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. dbConfig/database.js connects MongoClient('mongodb://localhost:27017') and returns client.db('wsb_offline_new').\n2. In material.controller.js, await dbConnection() and call db.collection('materials').insertOne(req.body).",
+    "code": "// dbConfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://localhost:27017\");\nasync function main() {\n  await client.connect();\n  return client.db(\"wsb_offline_new\");\n}\nmodule.exports = main;\n\n// controllers/material.controller.js\nexports.create = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").insertOne(req.body);\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "{ _status: true, _data: { acknowledged: true, insertedId: '...' } }",
+    "narration": "database.js में async function main() पहले client.connect() का इंतजार करता है और फिर wsb_offline_new database लौटाता है। Controller में await dbConnection() करके हम materials collection में data save कर देते हैं!",
+    "startFrame": 863,
+    "durationFrames": 631
+  },
+  {
+    "title": "Common Mistake: Forgetting await",
+    "badge": "Mistake & Recap",
+    "explanation": "Database connections take time! Forgetting 'await' before client.connect() or dbConnection() gives a Promise instead of a database object.",
+    "code": "// Always: const db = await dbConnection();",
+    "output": "Database ready before querying",
+    "narration": "MongoDB से जुड़ने में समय लगता है — हमेशा await लगाइए!",
+    "startFrame": 1494,
+    "durationFrames": 202
+  }
+]

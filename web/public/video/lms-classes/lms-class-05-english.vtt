@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:11.039
+Instead of copy-pasting login checks across 50 routes, we place a security guard in front of them — that's Middleware!
+
+00:00:11.039 --> 00:00:20.870
+It takes (req, res, next): if checks pass, calling next() forwards the request; otherwise it blocks it immediately.
+
+05:48:00.100 --> 05:48:13.381
+This middleware checks three cases: missing body, empty fields, and invalid credentials — returning immediately on failure and calling next() only when everything passes.
+
+09:30:24.100 --> 09:30:31.235
+Always put 'return' before error responses so execution never falls through to next()!

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:15,648
+SQL databases work like strict spreadsheets with fixed columns, whereas NoSQL MongoDB stores flexible JSON-like documents and automatically assigns each one a unique _id.
+

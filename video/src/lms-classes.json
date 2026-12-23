@@ -1708,5 +1708,455 @@
         "narrationEnglish": "Always add disabled={selectedRecords.length === 0} to bulk buttons so users can't trigger empty bulk requests!"
       }
     ]
+  },
+  {
+    "id": "lms-class-37",
+    "number": 37,
+    "title": "Class 12-Dec-2026 | Bulk Actions, apiStatus & Category Setup",
+    "moduleRef": "Class 12-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 37 यानी 12 December 2026 में हम bulk status/delete, apiStatus से table auto-refresh, और Category Multer setup सीखेंगे।",
+    "codeSnippet": "const [apiStatus, setApiStatus] = useState(true);\nuseEffect(() => { fetchMaterials(); }, [filterData, currentPage, apiStatus]);\n// On bulk delete success:\nsetSelectedRecords([]); setCurrentPage(1); setApiStatus(!apiStatus);",
+    "expectedOutput": "Deletes checked rows after confirmation popup and refreshes the table automatically",
+    "keyTakeaways": [
+      "Toggle an apiStatus boolean in useEffect dependencies to refresh tables after mutations.",
+      "Clear selectedRecords only on success and reset currentPage to 1 after delete.",
+      "Use POST (not DELETE) for bulk delete routes so req.body.id works cleanly in Axios."
+    ],
+    "commonMistake": "Using axios.delete(url, data) directly — Axios puts the 2nd argument as config instead of req.body!",
+    "task": "Replicate checkbox, status toggle, and bulk delete for Color, Country, and Brand, and build Category APIs.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Toggle apiStatus? (Refresh Bell Analogy)",
+        "explanation": "When you delete 3 rows, MongoDB deletes them — but React's screen still shows the old list unless you re-run the View API!\n\nAdding an apiStatus boolean to useEffect([..., apiStatus]) and flipping setApiStatus(!apiStatus) rings a bell that tells React: 'Data changed — fetch the fresh list now!'",
+        "code": "const [apiStatus, setApiStatus] = useState(true);\nuseEffect(() => {\n  axios.post(viewUrl, { page: currentPage }).then((res) => setMaterials(res.data._data));\n}, [filterData, currentPage, apiStatus]);",
+        "output": "Table updates instantly after delete or status change!",
+        "narration": "नमस्ते दोस्तों! जब आप 3 rows delete करते हैं, तो MongoDB से तो data हट जाता है, लेकिन React को पता नहीं चलता! इसलिए useEffect में apiStatus state डालकर उसे flip कर देने से table अपने आप refresh हो जाती है।",
+        "narrationEnglish": "Hello! When you delete rows in MongoDB, React doesn't automatically re-fetch the table. Adding an apiStatus boolean to useEffect dependencies and toggling it after mutations refreshes the UI instantly!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Confirmation Popup, Axios POST Delete & Category Multer",
+        "explanation": "1. Show easyToast.question confirmation before bulk delete.\n2. Use POST (not DELETE) for bulk delete so { id: selectedRecords } arrives in req.body.\n3. Clear selectedRecords & reset currentPage(1) on success.\n4. Build Category backend with Multer and pass event.target as FormData.",
+        "code": "// Switch bulk delete to POST so req.body.id works!\naxios.post(`${baseUrl}api/admin-panel/material/delete`, { id: selectedRecords })\n  .then((res) => {\n    if (res.data._status) {\n      setSelectedRecords([]);\n      setCurrentPage(1);\n      setApiStatus(!apiStatus);\n    }\n  });",
+        "output": "Bulk delete + Category FormData upload working cleanly",
+        "narration": "Axios में DELETE request के साथ body भेजने में दिक्कत आती है, इसलिए bulk delete route को POST रखिए! साथ ही हमने Multer के साथ Category module और FormData upload भी शुरू किया।",
+        "narrationEnglish": "Axios treats the 2nd argument of axios.delete differently, so using POST for bulk delete ensures req.body.id arrives cleanly. We also set up the Category module with Multer FormData."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Clearing Selection on Error",
+        "explanation": "Never clear selectedRecords if the API fails — keep checkboxes ticked so the user can retry without re-selecting every row!",
+        "code": "// Only call setSelectedRecords([]) inside if (res.data._status)!",
+        "output": "Selections preserved if network fails",
+        "narration": "अगर API fail हो जाए तो selectedRecords खाली मत कीजिए ताकि user दोबारा try कर सके!",
+        "narrationEnglish": "Only clear selectedRecords inside the success branch so users can retry if a request fails!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-38",
+    "number": 38,
+    "title": "Class 14-Dec-2026 (Part 1) | Image Preview & FormData",
+    "moduleRef": "Class 14-Dec-2026 Part 1",
+    "narration": "स्वागत है Class 38 यानी 14 December Part 1 में! आज हम FileReader से image preview दिखाना और FormData भेजना सीखेंगे।",
+    "codeSnippet": "const reader = new FileReader();\nreader.onloadend = () => setSelectedImage(reader.result);\nreader.readAsDataURL(event.target.files[0]);",
+    "expectedOutput": "Instant local image preview before uploading via FormData",
+    "keyTakeaways": [
+      "Use FileReader (readAsDataURL) ONLY for instant browser preview — never save Base64 in MongoDB!",
+      "Pass event.target directly to Axios for multipart/form-data uploads.",
+      "Build View API before Change Status, Delete, Filter, and Pagination."
+    ],
+    "commonMistake": "Saving Base64 image strings directly inside MongoDB, making API responses huge and slow.",
+    "task": "Complete Admin filters and continue Category UI integration.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Client Preview (FileReader) vs Server Storage",
+        "explanation": "When a user picks a photo, FileReader converts it to a temporary preview URL so they can see what they picked right away.\n\nWARNING: Never save that giant Base64 text in MongoDB! Send the real file via FormData to your Express uploads folder (or AWS S3 in production).",
+        "code": "const [selectedImage, setSelectedImage] = useState(\"\");\nconst handleImageChange = (event) => {\n  const file = event.target.files[0];\n  if (!file) return;\n  const reader = new FileReader();\n  reader.onloadend = () => setSelectedImage(reader.result);\n  reader.readAsDataURL(file);\n};",
+        "output": "Instant image preview in browser without bloating DB",
+        "narration": "नमस्ते दोस्तों! FileReader से हम browser में तुरंत photo का preview दिखाते हैं, लेकिन याद रखिए: वह Base64 string कभी MongoDB में save मत कीजिए, वरना आपका database बहुत भारी और slow हो जाएगा!",
+        "narrationEnglish": "Hello! FileReader gives users an instant local preview in the browser, but never save Base64 data URLs in MongoDB — always send the real file using FormData!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Sending FormData with event.target",
+        "explanation": "Instead of building a JSON object { name, order }, pass event.target directly to Axios when a form contains <input type='file'> — Axios automatically sends multipart/form-data!",
+        "code": "// Ensure <input name='name' /> matches backend field names!\naxios.post(`${baseUrl}api/admin-panel/category/create`, event.target);",
+        "output": "Uploads image file + text fields in one request",
+        "narration": "Form में file होने पर JSON की जगह सीधे event.target भेजने से Axios अपने आप FormData भेज देता है!",
+        "narrationEnglish": "When your form includes a file input, passing event.target directly lets Axios send multipart/form-data automatically!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Saving Base64 in MongoDB",
+        "explanation": "One Base64 image can be 2MB of text! Always store only the filename in MongoDB and serve the file from uploads/ or S3.",
+        "code": "// Store 'cat-123.png' in MongoDB, NOT 'data:image/png;base64,...'",
+        "output": "Fast, lightweight API responses",
+        "narration": "हमेशा MongoDB में सिर्फ filename save करें, Base64 text नहीं!",
+        "narrationEnglish": "Always store just the filename in MongoDB, never the giant Base64 string!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-39",
+    "number": 39,
+    "title": "Class 14-Dec-2026 (Part 2) | Static Uploads & Edit Validation",
+    "moduleRef": "Class 14-Dec-2026 Part 2",
+    "narration": "नमस्ते दोस्तों! Class 39 यानी 14 December Part 2 में हम express.static से images दिखाना और Edit mode में optional image validation सीखेंगे।",
+    "codeSnippet": "// server.js\nserver.use(\"/uploads\", express.static(\"uploads\"));\n\n// Edit validation: skip image required check if selectedImage already exists\nif (f.name === \"image\" && materialId && selectedImage) return;",
+    "expectedOutput": "Uploaded images load in Edit preview and image is optional on Update",
+    "keyTakeaways": [
+      "Expose the uploads folder with server.use('/uploads', express.static('uploads')).",
+      "Require image on Add, but make it optional on Update if selectedImage already exists.",
+      "Always set name='image' on <input type='file'> so FormData includes new files."
+    ],
+    "commonMistake": "Removing name='image' to skip validation on Edit — which stops FormData from sending a newly picked image!",
+    "task": "Finish View Category, Color, Country, and Subcategory Add/Update in Admin Panel.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Serving Images with express.static('/uploads')",
+        "explanation": "By default, Express hides every folder on your server for security.\n\nAdding server.use('/uploads', express.static('uploads')) opens a public window so React can display <img src='http://localhost:8000/uploads/categories/pic.png' />!",
+        "code": "// server.js\nserver.use(\"/uploads\", express.static(\"uploads\"));",
+        "output": "http://localhost:8000/uploads/categories/pic.png loads 200 OK",
+        "narration": "नमस्ते दोस्तों! Express सुरक्षा के लिए server के folders को बाहर से छुपाकर रखता है। इसलिए server.use('/uploads', express.static('uploads')) लगाने पर ही React उन uploaded photos को दिखा पाता है!",
+        "narrationEnglish": "Hello! Express hides server folders by default. Adding server.use('/uploads', express.static('uploads')) lets your React frontend load uploaded images via URL!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Conditional Image Validation (Add vs Update)",
+        "explanation": "On Add, the user MUST pick an image. On Edit, the old image is already saved in selectedImage — so only validate 'image' if (!materialId || !selectedImage), while keeping name='image' on the input!",
+        "code": "<input type=\"file\" name=\"image\" onChange={handleImageChange} />\n// In formHandler:\nif (f.name === \"image\" && materialId && selectedImage) return;",
+        "output": "Update works without re-uploading, and still accepts a new file if chosen",
+        "narration": "Edit करते समय पुरानी image पहले से होती है, इसलिए name='image' हटाए बिना बस validation में check लगा दीजिए कि अगर selectedImage मौजूद है तो नई photo ज़रूरी नहीं है!",
+        "narrationEnglish": "On Edit, keep name='image' on the file input so new uploads still work, and skip the required check whenever selectedImage already holds the existing image!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Missing express.static",
+        "explanation": "If images show broken icons in React even though the file exists in uploads/, check that server.use('/uploads', express.static('uploads')) is in server.js!",
+        "code": "// server.use('/uploads', express.static('uploads'));",
+        "output": "Images render cleanly in Edit & Table views",
+        "narration": "अगर uploads folder में photo होने के बाद भी न दिखे, तो server.js में express.static check कीजिए!",
+        "narrationEnglish": "If uploaded images 404 in React, verify express.static('uploads') is mounted in server.js!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-40",
+    "number": 40,
+    "title": "Class 15-Dec-2026 | $ne Update Check & parent-categories API",
+    "moduleRef": "Class 15-Dec-2026",
+    "narration": "स्वागत है Class 40 यानी 15 December 2026 में! आज हम update में $ne duplicate check, runValidators, और Subcategory का parent-categories API सीखेंगे।",
+    "codeSnippet": "await CategoryModel.find({\n  deleted_at: null,\n  $or: [{ status: true }, ...(req.body?.id ? [{ _id: req.body.id }] : [])],\n}).select(\"_id name\");",
+    "expectedOutput": "Returns active parent categories plus any currently linked inactive one",
+    "keyTakeaways": [
+      "Use _id: { $ne: req.params.id } in duplicate checks on update so a record doesn't clash with itself.",
+      "Pass { new: true, runValidators: true } to findByIdAndUpdate because validators are off by default on updates.",
+      "Add parent_category_ID (ref: 'categories') to Subcategory schema."
+    ],
+    "commonMistake": "Forgetting runValidators: true in findByIdAndUpdate, allowing invalid edits to bypass schema rules.",
+    "task": "Implement the Edit/Update Subcategory page and logic.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why $ne & runValidators: true on Update?",
+        "explanation": "1. Suppose you edit Category 'Wood' only to change its order from 1 to 2. Without _id: { $ne: req.params.id }, the duplicate check sees 'Wood' in DB and says 'Name already exists!'\n2. Mongoose skips schema validators on update unless you pass { new: true, runValidators: true }!",
+        "code": "// Exclude current record ID from duplicate check\nconst dup = await Model.findOne({ name: v, deleted_at: null, _id: { $ne: id } });\n\n// Run schema rules during update\nawait Model.findByIdAndUpdate(id, data, { new: true, runValidators: true });",
+        "output": "Self-updates succeed while duplicates with OTHER rows are blocked",
+        "narration": "नमस्ते दोस्तों! Update करते समय अगर आप सिर्फ order बदलें और नाम वही रहे, तो _id: { $ne: id } लगाए बिना API कहेगी कि नाम पहले से मौजूद है! और Mongoose में update पर validation चलाने के लिए runValidators: true ज़रूरी है।",
+        "narrationEnglish": "Hello! When updating a record's order without changing its name, _id: { $ne: id } stops it from colliding with itself. Also pass runValidators: true so Mongoose enforces schema rules on updates!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "parent-categories Dropdown API & AddSubCategory",
+        "explanation": "1. Build a lightweight parent-categories endpoint (no pagination, .select('_id name')) returning active categories OR the currently linked req.body.id.\n2. Link Subcategory schema with parent_category_ID: { type: String, ref: 'categories' }.\n3. In AddSubCategory, validate both 'input, select'!",
+        "code": "parent_category_ID: {\n  type: String,\n  ref: \"categories\",\n  required: [true, \"Parent category is required\"],\n}",
+        "output": "Parent Category dropdown populated cleanly in AddSubCategory",
+        "narration": "Subcategory को Category से जोड़ने के लिए schema में ref: 'categories' लगाया और dropdown के लिए बिना pagination वाली parent-categories API बनाई!",
+        "narrationEnglish": "We linked Subcategory to Category using ref: 'categories' and created a lightweight parent-categories dropdown API without pagination."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Importing Wrong Model",
+        "explanation": "When copying AddCategory into AddSubCategory (or backend files), double-check your imports so Subcategory doesn't accidentally query CategoryModel!",
+        "code": "// Verify: const SubcategoryModel = require('../models/subcategory');",
+        "output": "Writes to 'subcategories' collection cleanly",
+        "narration": "Code copy करते समय Model का import ज़रूर check करें ताकि data सही collection में जाए!",
+        "narrationEnglish": "When duplicating modules, double-check model imports so queries hit the right collection!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-41",
+    "number": 41,
+    "title": "Class 16-Dec-2026 | Debugging & Mongoose .populate()",
+    "moduleRef": "Class 16-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 41 यानी 16 December 2026 में हम Mongoose .populate() से Subcategory में Parent Category का नाम एक ही query में लाना सीखेंगे।",
+    "codeSnippet": "const data = await SubcategoryModel.find(condition)\n  .populate(\"parent_category_ID\", \"name\")\n  .sort({ _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+    "expectedOutput": "parent_category_ID resolves to { _id: '...', name: 'Furniture' }",
+    "keyTakeaways": [
+      "Use .populate('parent_category_ID', 'name') instead of slow N+1 frontend API loops.",
+      "Project only 'name' in populate so extra category timestamps aren't exposed.",
+      "Ensure stored parent_category_ID values are valid MongoDB ObjectIds."
+    ],
+    "commonMistake": "Storing dummy strings like 'cat1' in parent_category_ID — .populate() throws CastError if it's not a valid ObjectId.",
+    "task": "Build the Subcategory View page in React showing populated parent category names and images.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why .populate() Beats N+1 Loops (Directory Lookup)",
+        "explanation": "Without .populate(), Subcategory only has parent_category_ID: '675a...'.\n\nCalling a separate API for each of 15 rows in React is slow! .populate('parent_category_ID', 'name') tells Mongoose to look up all matching names in ONE clean query and return { _id, name }!",
+        "code": "// Before .populate(): parent_category_ID: '675a12...'\n// After .populate('parent_category_ID', 'name'):\n// parent_category_ID: { _id: '675a12...', name: 'Furniture' }",
+        "output": "Readable parent category name ready for React table!",
+        "narration": "नमस्ते दोस्तों! बिना .populate() के हमें सिर्फ category की ID दिखती है, नाम नहीं! हर row के लिए अलग API चलाने की जगह .populate('parent_category_ID', 'name') लगाने से Mongoose एक ही बार में नाम भी ले आता है!",
+        "narrationEnglish": "Hello! Without .populate(), you only get a raw ID string. Calling .populate('parent_category_ID', 'name') resolves the parent category's name in a single backend query!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Using .populate() in Subcategory View Controller",
+        "explanation": "Chain .populate('parent_category_ID', 'name') right onto SubcategoryModel.find(condition) before .sort(), .limit(), and .skip()!",
+        "code": "const data = await SubcategoryModel.find(condition)\n  .populate(\"parent_category_ID\", \"name\")\n  .sort({ _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+        "output": "Returns subcategories with populated parent category names",
+        "narration": "बस find() के ठीक बाद .populate('parent_category_ID', 'name') जोड़ दीजिए और table में v.parent_category_ID?.name दिखा दीजिए!",
+        "narrationEnglish": "Chain .populate('parent_category_ID', 'name') onto your find() query and display v.parent_category_ID?.name in React!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Invalid ObjectId in Ref Field",
+        "explanation": "If you inserted dummy test text like 'test123' into parent_category_ID, .populate() will fail with a CastError — always store real ObjectIds!",
+        "code": "// Always store valid 24-char MongoDB ObjectIds in ref fields!",
+        "output": "Populate runs without CastError",
+        "narration": "Ref field में हमेशा असली MongoDB ObjectId ही save करें, dummy text नहीं!",
+        "narrationEnglish": "Always store valid MongoDB ObjectIds in ref fields so .populate() never throws a CastError!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-42",
+    "number": 42,
+    "title": "Class 17-Dec-2026 | Subcategory Edit, ViewCategory & Product Plan",
+    "moduleRef": "Class 17-Dec-2026",
+    "narration": "स्वागत है Class 42 यानी 17 December 2026 में! आज हम Subcategory Edit prefill, ViewCategory images, और Product schema planning सीखेंगे।",
+    "codeSnippet": "{v.image ? <img src={imagePath + v.image} alt={v.name} className=\"w-12 h-12\" /> : \"NA\"}",
+    "expectedOutput": "Pre-selects parent category on Edit and renders category thumbnails in ViewCategory",
+    "keyTakeaways": [
+      "Pass parentCategoryID to parent-categories useEffect([parentCategoryID]) so inactive parents load in Edit.",
+      "Store imagePath from result.data._image_URL and render imagePath + v.image.",
+      "Plan schemas directly from Figma designs and frontend UI requirements."
+    ],
+    "commonMistake": "Fetching parent-categories only once on mount ([]), missing the inactive parent ID loaded later by details API.",
+    "task": "Build Sub-subcategory (API + cascading dropdowns) and complete Color / ViewCategory.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Pre-Selecting Inactive Parents & ViewCategory Images",
+        "explanation": "1. On Subcategory Edit, details API returns parent_category_ID after mount. Putting parentCategoryID in useEffect([parentCategoryID]) re-fetches parent-categories with { id: parentCategoryID } so even an inactive parent appears selected!\n2. In ViewCategory, store _image_URL in imagePath and render imagePath + v.image.",
+        "code": "useEffect(() => {\n  axios.post(parentCatUrl, { id: parentCategoryID })\n    .then((res) => setParentCategories(res.data._data));\n}, [parentCategoryID]);",
+        "output": "Correct parent option selected even if inactive",
+        "narration": "नमस्ते दोस्तों! Edit page पर details API से parentCategoryID आने के बाद parent-categories API को [parentCategoryID] के साथ दोबारा चलाने से inactive parent भी dropdown में सही select हो जाता है!",
+        "narrationEnglish": "Hello! Adding parentCategoryID to the parent-categories useEffect dependency ensures that once details loads, even an inactive parent category is fetched and pre-selected!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Planning Schemas from Figma & Frontend UI",
+        "explanation": "Backend developers design schemas by inspecting Figma designs & product pages: e.g. Blinkit's product card & detail page reveal parent_category_ID, subcategory_ID, materials, colors, actual_price, sale_price, image, and images!",
+        "code": "// ViewCategory image cell:\n{v.image ? <img src={imagePath + v.image} alt={v.name} /> : \"NA\"}",
+        "output": "Category thumbnails rendered + Product schema mapped from UI",
+        "narration": "ViewCategory में imagePath + v.image से photos दिखाईं और असली वेबसाइट UI देखकर Product module की सभी fields plan कीं!",
+        "narrationEnglish": "We rendered thumbnails with imagePath + v.image in ViewCategory and mapped out all Product schema fields directly from real e-commerce UI requirements."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Missing 'NA' Fallback for Empty Images",
+        "explanation": "Always check {v.image ? <img ... /> : 'NA'} so rows without an image don't trigger broken 404 image requests.",
+        "code": "// Conditional render prevents broken <img> icons!",
+        "output": "Clean table rows",
+        "narration": "जहाँ image न हो वहाँ 'NA' दिखाइए ताकि broken image icon न आए!",
+        "narrationEnglish": "Always render an 'NA' fallback when v.image is empty to avoid broken image icons!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-43",
+    "number": 43,
+    "title": "Class 18-Dec-2026 | Product Model, upload.fields & E-Commerce Rules",
+    "moduleRef": "Class 18-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 43 यानी 18 December 2026 में हम पूरा Product Mongoose Model, flat pricing, upload.fields, और e-commerce stock/coupon logic सीखेंगे।",
+    "codeSnippet": "const productSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  actual_price: { type: Number, required: true },\n  sale_price: { type: Number, required: true },\n  product_type: { type: Number, enum: [1, 2, 3] },\n  images: { type: Array, default: [] },\n});",
+    "expectedOutput": "Product schema supports relations, price filtering, and image galleries",
+    "keyTakeaways": [
+      "Keep actual_price and sale_price flat Numbers so price-range filters stay fast.",
+      "Use images: { type: Array, default: [] } and Multer upload.fields() for main + gallery photos.",
+      "Decrement inventory with MongoDB $inc only after payment confirmation."
+    ],
+    "commonMistake": "Nesting prices inside an object or storing images as a stringified JSON string instead of an Array.",
+    "task": "Prepare to integrate Product APIs and cascading dropdowns into the Admin Panel.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Flat Prices & Numeric Flags in Product Schema?",
+        "explanation": "1. Keep actual_price and sale_price as flat Numbers (not nested inside price: { ... }) so MongoDB range filters ($gte, $lte) work cleanly.\n2. Use product_type: { type: Number, enum: [1, 2, 3] } (1=Featured, 2=New Arrival, 3=On Sale) for fast filtering, and Booleans for is_best_seller / is_top_rated.",
+        "code": "actual_price: { type: Number, required: true },\nsale_price: { type: Number, required: true },\nproduct_type: { type: Number, enum: [1, 2, 3] }, // 1=Featured, 2=New, 3=Sale\nis_best_seller: { type: Boolean, default: false },",
+        "output": "Fast price & type queries in MongoDB",
+        "narration": "नमस्ते दोस्तों! Product schema में actual_price और sale_price को सीधा Number रखने से website पर price filter लगाना बहुत आसान हो जाता है!",
+        "narrationEnglish": "Hello! Keeping actual_price and sale_price as flat Numbers in the Product schema makes storefront price-range filtering super clean and fast."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Multi-Image upload.fields() & Inventory ($inc)",
+        "explanation": "1. Products have 1 main 'image' AND multiple gallery 'images' (Array, default []) — use Multer upload.fields(...) in Product routes.\n2. Decrement stock atomically using MongoDB $inc (negative value) only after payment succeeds!",
+        "code": "// Multer multi-field upload in productRoutes:\nupload.fields([\n  { name: \"image\", maxCount: 1 },\n  { name: \"images\", maxCount: 10 },\n])\n// Decrement stock on order confirmation:\n// await ProductModel.updateOne({ _id }, { $inc: { stock: -qty } });",
+        "output": "Handles single thumbnail + multi-image gallery cleanly",
+        "narration": "Product में एक main photo और कई gallery photos के लिए Multer में upload.fields() लगाते हैं, और order confirm होने पर $inc से stock घटाते हैं!",
+        "narrationEnglish": "For products with both a main thumbnail and gallery photos, use Multer upload.fields(), and decrement stock with MongoDB $inc after payment confirmation."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Smoke Testing & Pagination",
+        "explanation": "Always smoke-test edge cases before QA, and remember if you insert a 48th record with 25-per-page pagination, check Page 2!",
+        "code": "// Check Page 2 when totalRecords > limit!",
+        "output": "Verified new records on Page 2",
+        "narration": "Testing करते समय नया record Page 1 पर न दिखे तो Page 2 ज़रूर check करें (और admin में _id: 'desc' sort रखें)!",
+        "narrationEnglish": "Always smoke-test edge cases, and sort admin tables by _id: 'desc' so new records appear on Page 1!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-44",
+    "number": 44,
+    "title": "Class 21-Dec-2026 | Add Product, react-select & Auth Intro",
+    "moduleRef": "Class 21-Dec-2026",
+    "narration": "स्वागत है Class 44 यानी 21 December 2026 में! आज हम Add Product में cascading dropdowns, react-select multi-select, और JWT + bcrypt का intro सीखेंगे।",
+    "codeSnippet": "const materialOptions = materials.map((v) => ({ value: v._id, label: v.name }));\n<Select isMulti options={materialOptions} onChange={(s) => setSelectedMaterials(s.map(x => x.value))} />",
+    "expectedOutput": "Multi-select dropdowns for colors & materials + cascading subcategories",
+    "keyTakeaways": [
+      "Fetch subcategories conditionally only when parentCategoryId is selected.",
+      "Transform API { _id, name } into { value, label } for react-select (isMulti).",
+      "Preview JWT token signing and bcrypt password hashing for Website Auth."
+    ],
+    "commonMistake": "Passing raw { _id, name } objects to react-select without mapping to { value, label }.",
+    "task": "Implement cascading category dropdowns and react-select multi-select in Add/Edit Product.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Cascading Dropdowns & react-select Multi-Select",
+        "explanation": "1. Cascading: When user picks 'Furniture', fetch ONLY Furniture's subcategories! If cleared, empty the subcategory list.\n2. Multi-select: A product can have 3 colors and 2 materials — react-select (<Select isMulti />) lets users pick multiple tags cleanly once mapped to { value, label }!",
+        "code": "const materialOptions = materials.map((v) => ({\n  value: v._id,\n  label: v.name,\n}));\n<Select isMulti options={materialOptions} />",
+        "output": "Multi-tag selection for materials & colors",
+        "narration": "नमस्ते दोस्तों! एक product कई colors और materials में आता है — इसके लिए react-select (isMulti) लगाकर API data को { value, label } में बदल देते हैं!",
+        "narrationEnglish": "Hello! Since a product can belong to multiple colors and materials, we use react-select with isMulti and map each item from { _id, name } to { value, label }."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Hidden Input Sync for FormData + Auth Preview",
+        "explanation": "1. Sync selected react-select IDs to a hidden <input> so event.target FormData sends them automatically.\n2. Previewed JWT (signed secret tokens for user sessions) and bcrypt (salted password hashing) for Website Auth!",
+        "code": "// Sync multi-select state into hidden input for FormData:\n<input type=\"hidden\" name=\"material_ID\" value={selectedMaterials.join(\",\")} />",
+        "output": "FormData includes multi-select values seamlessly",
+        "narration": "FormData में multi-select values भेजने के लिए hidden input sync किया, और Website Auth के लिए JWT व bcrypt का concept समझा!",
+        "narrationEnglish": "Syncing selected IDs to a hidden input lets FormData submit them automatically, and we previewed JWT and bcrypt for Website Auth."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Raw API Keys in react-select",
+        "explanation": "react-select requires 'value' and 'label' keys — passing '_id' and 'name' directly renders blank options!",
+        "code": "// Always map: { value: v._id, label: v.name }",
+        "output": "Dropdown labels display properly",
+        "narration": "react-select में हमेशा _id को value और name को label में map कीजिए!",
+        "narrationEnglish": "Always map _id to value and name to label when feeding options into react-select!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-45",
+    "number": 45,
+    "title": "Class 22-Dec-2026 | Website Auth, User Schema & Register API",
+    "moduleRef": "Class 22-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 45 यानी 22 December 2026 में हम Website Auth routes, role_type वाला User schema, और bcrypt + JWT के साथ Register API सीखेंगे।",
+    "codeSnippet": "const hashedPassword = await bcrypt.hash(req.body.password, 10);\nconst user = await new UserModel({ ...req.body, password: hashedPassword }).save();\nconst token = jwt.sign({ userInfo: user }, process.env.JWT_SECRET);",
+    "expectedOutput": "Hashes password securely, saves user, and returns signed JWT token",
+    "keyTakeaways": [
+      "Create 7 auth routes under /website/users: register, login, view-profile, update-profile, change-password, forget/reset-password.",
+      "Check { email, role_type: 'user', deleted_at: null } so user and admin accounts stay isolated.",
+      "Always hash passwords with bcrypt.hash(password, 10) before saving."
+    ],
+    "commonMistake": "Saving plain-text passwords in MongoDB instead of hashing with bcrypt.",
+    "task": "Build the Login API using findOne, bcrypt.compare, status check, and JWT.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Hash Passwords (bcrypt) & Sign Tokens (JWT)?",
+        "explanation": "1. Never store plain passwords like '123456' in MongoDB! bcrypt scrambles the password into an unreadable hash (one-way lock).\n2. After registering, JWT gives the user a signed digital pass (token) so they stay logged in!",
+        "code": "// Plain:  '123456'\n// bcrypt: '$2b$10$9xK...' (safe even if DB is leaked!)",
+        "output": "Password hashed + JWT digital pass issued",
+        "narration": "नमस्ते दोस्तों! Database में कभी भी plain password save नहीं करते — bcrypt उसे एक सुरक्षित hash में बदल देता है। और login याद रखने के लिए JWT एक signed digital pass (token) देता है!",
+        "narrationEnglish": "Hello! Never store plain-text passwords in MongoDB — bcrypt scrambles them into a one-way hash, and JWT issues a signed digital pass so the user stays authenticated."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "4-Step Register API + Role Isolation",
+        "explanation": "1. Check duplicate using { email, role_type: 'user', deleted_at: null } (lets the same email register separately as 'user' and 'admin').\n2. Hash password: await bcrypt.hash(req.body.password, 10).\n3. Save UserModel.\n4. Sign JWT: jwt.sign({ userInfo: user }, secretKey).",
+        "code": "const exists = await UserModel.findOne({\n  email: req.body.email, role_type: \"user\", deleted_at: null,\n});\nif (exists) return res.send({ _status: false, _message: \"Email exists\" });\n\nconst hashedPassword = await bcrypt.hash(req.body.password, 10);\nconst user = await new UserModel({ ...req.body, password: hashedPassword }).save();\nconst token = jwt.sign({ userInfo: user }, process.env.JWT_SECRET);",
+        "output": "{ _status: true, _data: { token, userInfo } }",
+        "narration": "Register API में 4 steps हैं: पहले email और role_type check, फिर bcrypt.hash, फिर database में save, और आखिर में jwt.sign से token return!",
+        "narrationEnglish": "The 4-step Register flow: check active duplicate by email + role_type, hash the password with bcrypt, save the user, and return a signed JWT token."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Forgetting await on bcrypt.hash",
+        "explanation": "bcrypt.hash() is asynchronous! Without 'await', it returns a Promise object instead of the hashed string.",
+        "code": "// Always: const hash = await bcrypt.hash(password, 10);",
+        "output": "Valid bcrypt hash string stored",
+        "narration": "bcrypt.hash() के आगे await लगाना मत भूलिए!",
+        "narrationEnglish": "Always put 'await' before bcrypt.hash() so you store the hash string, not a Promise!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-46",
+    "number": 46,
+    "title": "Class 23-Dec-2026 | Login API, JWT Middleware & Profile",
+    "moduleRef": "Class 23-Dec-2026",
+    "narration": "स्वागत है Class 46 यानी 23 December 2026 में! आज हम Login API में bcrypt.compare, tokenCheck middleware, और TokenExpiredError handling सीखेंगे।",
+    "codeSnippet": "const decoded = jwt.verify(req.body.token, process.env.JWT_SECRET);\nreq.decoded = decoded;\nnext();",
+    "expectedOutput": "Protects view-profile and returns is_expiry: 1 when JWT expires",
+    "keyTakeaways": [
+      "Verify login passwords with await bcrypt.compare(plainPassword, dbPassword).",
+      "Place tokenCheck middleware AFTER upload.none() / upload.single() so req.body is parsed first.",
+      "Check error.name === 'TokenExpiredError' and return is_expiry: 1 for reliable frontend logout."
+    ],
+    "commonMistake": "Putting tokenCheck middleware BEFORE Multer upload.none(), leaving req.body.token undefined.",
+    "task": "Complete Register, Login, tokenCheck middleware, and view-profile APIs.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Login Verification & JWT Middleware Order",
+        "explanation": "1. In Login, you can't 'decrypt' bcrypt — use await bcrypt.compare(plain, dbHash)!\n2. Put tokenCheck middleware AFTER Multer (upload.none()) so req.body.token is already parsed when tokenCheck runs!",
+        "code": "// Route order matters!\nrouter.post(\"/view-profile\", upload.none(), tokenCheck, controller.viewProfile);",
+        "output": "Multer parses body -> tokenCheck verifies JWT -> controller runs!",
+        "narration": "नमस्ते दोस्तों! Login में bcrypt.compare से password match करते हैं। और याद रखिए: routes में tokenCheck को हमेशा upload.none() के बाद लगाइए ताकि Multer पहले req.body तैयार कर दे!",
+        "narrationEnglish": "Hello! In Login, verify passwords with bcrypt.compare(). And in routes, always place tokenCheck AFTER Multer's upload.none() so req.body.token is parsed before verification!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Handling TokenExpiredError & view-profile",
+        "explanation": "1. jwt.sign({ userInfo }, secret, { expiresIn: '1h' }) sets automatic expiry.\n2. In tokenCheck, catch error.name === 'TokenExpiredError' and send is_expiry: 1 so React knows to clear localStorage and log out.\n3. In view-profile, read the user ID safely from req.decoded.userInfo._id!",
+        "code": "try {\n  const decoded = jwt.verify(req.body.token, process.env.JWT_SECRET);\n  req.decoded = decoded;\n  next();\n} catch (error) {\n  const expired = error.name === \"TokenExpiredError\";\n  return res.send({\n    _status: false,\n    is_expiry: expired ? 1 : 0,\n    _message: expired ? \"Token expired\" : \"Invalid token\",\n  });\n}",
+        "output": "Secure protected profile endpoint with clean expiry handling",
+        "narration": "tokenCheck में jwt.verify() से token जांचते हैं और TokenExpiredError आने पर is_expiry: 1 भेजते हैं ताकि frontend तुरंत logout कर सके!",
+        "narrationEnglish": "tokenCheck verifies the token with jwt.verify() and returns is_expiry: 1 on TokenExpiredError so the frontend can cleanly log the user out."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Checking Expiry by Message Text",
+        "explanation": "Always check error.name === 'TokenExpiredError' (and return is_expiry: 1) instead of matching message strings!",
+        "code": "// Right: if (error.name === 'TokenExpiredError') is_expiry = 1;",
+        "output": "Reliable token expiry flag",
+        "narration": "Token expiry check करने के लिए हमेशा error.name === 'TokenExpiredError' और is_expiry: 1 का इस्तेमाल करें!",
+        "narrationEnglish": "Always check error.name === 'TokenExpiredError' and return a dedicated is_expiry flag!"
+      }
+    ]
   }
 ]

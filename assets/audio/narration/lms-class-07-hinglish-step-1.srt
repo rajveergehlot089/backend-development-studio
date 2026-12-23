@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,477
+यहाँ चारों queries देखिए: insertMany से data डाला, find में projection लगाया, updateOne में पहले filter और फिर $set लिखा, और deleteOne से steel को हटाया!
+

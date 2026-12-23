@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:11,039
+Instead of copy-pasting login checks across 50 routes, we place a security guard in front of them — that's Middleware!
+
+3
+00:00:11,039 --> 00:00:20,870
+It takes (req, res, next): if checks pass, calling next() forwards the request; otherwise it blocks it immediately.
+

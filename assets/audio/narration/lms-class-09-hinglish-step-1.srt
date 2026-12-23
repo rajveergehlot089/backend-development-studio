@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:13,284
+database.js में async function main() पहले client.connect() का इंतजार करता है और फिर wsb_offline_new database लौटाता है।
+
+2
+00:00:13,234 --> 00:00:20,953
+Controller में await dbConnection() करके हम materials collection में data save कर देते हैं!
+

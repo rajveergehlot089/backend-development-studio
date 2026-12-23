@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,622
+MongoDB Compass और mongosh में use wsb_offline चलाकर insertOne और insertMany से हम पहला data insert करते हैं!
+

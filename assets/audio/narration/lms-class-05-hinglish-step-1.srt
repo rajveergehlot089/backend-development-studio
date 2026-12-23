@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:14,521
+इस code में तीन checks लगे हैं: body गायब हो, fields खाली हों, या username-password गलत हो — तीनों पर return res.send() चलता है, और सही होने पर ही next() call होता है!
+

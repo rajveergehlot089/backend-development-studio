@@ -1,0 +1,32 @@
+[
+  {
+    "title": "What Is Middleware? (Airport Security Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Imagine you have 50 API routes that all need login verification.\n\nInstead of copy-pasting the same if-checks 50 times, you put a Security Guard (Middleware) at the door!\n\nMiddleware receives (req, res, next): if everything is valid, it calls next() to let the request enter the route; otherwise it stops it right at the gate!",
+    "code": "// Attach middleware between path and handler:\nserver.post(\"/categories\", validation, categoryHandler);",
+    "output": "Only verified requests reach categoryHandler!",
+    "narration": "नमस्ते दोस्तों! सोचिए अगर 50 routes में एक ही login check करना हो, तो बार-बार code copy करने की जगह हम दरवाज़े पर एक security guard खड़ा कर देते हैं — इसी को Middleware कहते हैं! Middleware में (req, res, next) होता है: सब सही हो तो next() आगे जाने देता है, वरना वहीं रोक देता है!",
+    "startFrame": 0,
+    "durationFrames": 768
+  },
+  {
+    "title": "3-Case Validation Middleware",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Case 1: Missing req.body -> 400 Bad Request.\n2. Case 2: Empty username or password -> 400 Bad Request.\n3. Case 3: Wrong credentials -> 401 Unauthorized.\n4. All pass -> call next()!",
+    "code": "const validation = (req, res, next) => {\n  if (!req.body)\n    return res.status(400).send({ _status: false, _message: \"Missing body\", _data: null });\n  if (!req.body.username || !req.body.password)\n    return res.status(400).send({ _status: false, _message: \"Empty fields\", _data: null });\n  if (req.body.username !== \"admin\" || req.body.password !== \"123456\")\n    return res.status(401).send({ _status: false, _message: \"Invalid credentials\", _data: null });\n  next();\n};\nmodule.exports = { validation };",
+    "output": "401 Unauthorized when credentials don't match",
+    "narration": "इस code में तीन checks लगे हैं: body गायब हो, fields खाली हों, या username-password गलत हो — तीनों पर return res.send() चलता है, और सही होने पर ही next() call होता है!",
+    "startFrame": 768,
+    "durationFrames": 436
+  },
+  {
+    "title": "Common Mistake: Falling Through to next()",
+    "badge": "Mistake & Recap",
+    "explanation": "Forgetting 'return' before res.status(400).send(...) causes next() to run anyway and crash Express!",
+    "code": "// Always: return res.status(400).send(...);",
+    "output": "Safe early exit without crashing",
+    "narration": "Error response के आगे हमेशा return लगाइए ताकि next() गलती से न चल जाए!",
+    "startFrame": 1204,
+    "durationFrames": 230
+  }
+]

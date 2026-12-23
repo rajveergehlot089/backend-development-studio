@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:10,283
+JavaScript में 'delete' एक reserved word है, इसलिए controller function का नाम destroy रखते हैं।
+
+3
+00:00:10,283 --> 00:00:21,198
+और permanent delete की जगह Soft Delete में हम deleted_at timestamp set करते हैं ताकि data Recycle Bin की तरह सुरक्षित रहे!
+

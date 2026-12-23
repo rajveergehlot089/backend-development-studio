@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,042
+Never mix 1 and 0 in the same projection object (except for excluding _id: 0)!
+

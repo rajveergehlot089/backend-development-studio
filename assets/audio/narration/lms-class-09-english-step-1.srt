@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:10,672
+Inside database.js, async main() awaits client.connect() and returns the wsb_offline_new database.
+
+2
+00:00:10,622 --> 00:00:18,344
+Inside the controller, we await dbConnection() and call insertOne() on the materials collection.
+

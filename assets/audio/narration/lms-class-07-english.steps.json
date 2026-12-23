@@ -1,0 +1,32 @@
+[
+  {
+    "title": "What Are CRUD & Projection? (Library Shelf Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Every app in the world does 4 basic things (CRUD):\n• Create -> add a book (insertOne / insertMany)\n• Read -> look up books (find / findOne)\n• Update -> edit details (updateOne with $set)\n• Delete -> remove a book (deleteOne / deleteMany)\n\nProjection ({ name: 1 }) means asking ONLY for the book title instead of carrying the whole heavy book!",
+    "code": "// Projection: 1 = include, 0 = exclude\ndb.materials.find({}, { name: 1 }); // returns _id and name only",
+    "output": "[{ _id: ..., name: 'wooden' }]",
+    "narration": "Hello! Every app revolves around CRUD: Create, Read, Update, and Delete. And Projection ({ name: 1 }) lets you fetch only the exact fields you need instead of the entire document!",
+    "startFrame": 0,
+    "durationFrames": 486
+  },
+  {
+    "title": "Running All 4 CRUD Queries in mongosh",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. find() returns an array; findOne() returns one single object.\n2. updateOne(filter, { $set: updates }) updates matching documents.\n3. deleteOne(filter) removes the first match.",
+    "code": "db.materials.insertMany([{ name: \"wooden\" }, { name: \"steel\" }]);\ndb.materials.find({}, { name: 1 });\ndb.materials.updateOne(\n  { name: \"wooden\" },\n  { $set: { name: \"plastic\", order: 1 } }\n);\ndb.materials.deleteOne({ name: \"steel\" });",
+    "output": "{ acknowledged: true, matchedCount: 1, modifiedCount: 1 }",
+    "narration": "Here are all four queries: insertMany adds records, find with projection selects only name, updateOne takes the filter first and $set second, and deleteOne removes 'steel'.",
+    "startFrame": 486,
+    "durationFrames": 400
+  },
+  {
+    "title": "Common Mistake: Mixing 1 and 0 in Projection",
+    "badge": "Mistake & Recap",
+    "explanation": "In MongoDB projection, never mix 1 (include) and 0 (exclude) in the same object — the only exception is _id: 0!",
+    "code": "// WRONG: { name: 1, order: 0 }\n// RIGHT: { name: 1, _id: 0 }",
+    "output": "Clean projection without MongoServerError",
+    "narration": "Never mix 1 and 0 in the same projection object (except for excluding _id: 0)!",
+    "startFrame": 886,
+    "durationFrames": 276
+  }
+]

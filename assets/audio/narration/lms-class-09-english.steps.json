@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why cors() & Centralized dbConfig/database.js?",
+    "badge": "Topic & Analogy",
+    "explanation": "Your React frontend runs on port 5173, and your Express backend runs on port 8000. By default, browsers block requests between different ports — enabling cors() unlocks that communication!\n\nAnd putting MongoClient inside dbConfig/database.js means you write the database connection ONCE and reuse it in every controller.",
+    "code": "// server.js\nconst cors = require(\"cors\");\nserver.use(cors()); // allows React/Next.js to call port 8000",
+    "output": "Cross-Origin requests allowed cleanly",
+    "narration": "Hello! When React runs on port 5173 and Express runs on port 8000, browsers block requests between different ports by default — adding cors() unlocks them! Putting MongoClient in dbConfig/database.js lets every controller reuse one connection.",
+    "startFrame": 0,
+    "durationFrames": 660
+  },
+  {
+    "title": "Connecting MongoClient & Inserting with insertOne()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. dbConfig/database.js connects MongoClient('mongodb://localhost:27017') and returns client.db('wsb_offline_new').\n2. In material.controller.js, await dbConnection() and call db.collection('materials').insertOne(req.body).",
+    "code": "// dbConfig/database.js\nconst { MongoClient } = require(\"mongodb\");\nconst client = new MongoClient(\"mongodb://localhost:27017\");\nasync function main() {\n  await client.connect();\n  return client.db(\"wsb_offline_new\");\n}\nmodule.exports = main;\n\n// controllers/material.controller.js\nexports.create = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").insertOne(req.body);\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "{ _status: true, _data: { acknowledged: true, insertedId: '...' } }",
+    "narration": "Inside database.js, async main() awaits client.connect() and returns the wsb_offline_new database. Inside the controller, we await dbConnection() and call insertOne() on the materials collection.",
+    "startFrame": 660,
+    "durationFrames": 551
+  },
+  {
+    "title": "Common Mistake: Forgetting await",
+    "badge": "Mistake & Recap",
+    "explanation": "Database connections take time! Forgetting 'await' before client.connect() or dbConnection() gives a Promise instead of a database object.",
+    "code": "// Always: const db = await dbConnection();",
+    "output": "Database ready before querying",
+    "narration": "Database calls are asynchronous — always put 'await' before dbConnection() and insertOne()!",
+    "startFrame": 1211,
+    "durationFrames": 266
+  }
+]

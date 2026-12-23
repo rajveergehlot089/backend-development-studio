@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:07,717
+Database calls are asynchronous — always put 'await' before dbConnection() and insertOne()!
+

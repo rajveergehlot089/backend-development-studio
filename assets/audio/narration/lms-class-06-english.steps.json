@@ -1,0 +1,32 @@
+[
+  {
+    "title": "SQL Tables vs NoSQL MongoDB Documents",
+    "badge": "Topic & Analogy",
+    "explanation": "SQL (like Excel) forces every row to have the exact same columns.\n\nNoSQL MongoDB stores flexible JSON-like documents (BSON): one product can have 'size', another can have 'warranty' — and MongoDB automatically gives every document a unique _id!",
+    "code": "// SQL: rigid rows & columns\n// MongoDB Document:\n{ _id: ObjectId(\"...\"), name: \"mens\", active: true }",
+    "output": "Flexible schema + automatic unique _id",
+    "narration": "Hello! SQL databases work like strict spreadsheets with fixed columns, whereas NoSQL MongoDB stores flexible JSON-like documents and automatically assigns each one a unique _id.",
+    "startFrame": 0,
+    "durationFrames": 470
+  },
+  {
+    "title": "MVC Architecture & First mongosh Inserts",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. MVC splits backend code into Routes (URLs), Controllers (logic), and Models (database).\n2. Connect to mongodb://localhost:27017 in MongoDB Compass.\n3. In mongosh: run 'use wsb_offline' and insert documents with insertOne / insertMany.",
+    "code": "// In mongosh:\n// show dbs\n// use wsb_offline\ndb.categories.insertOne({ name: \"mens\" });\ndb.categories.insertMany([{ name: \"womens\" }, { name: \"kids\" }]);",
+    "output": "{ acknowledged: true, insertedId: ObjectId('...') }",
+    "narration": "In mongosh, we switch to a database with 'use wsb_offline' and add documents using insertOne and insertMany.",
+    "startFrame": 470,
+    "durationFrames": 296
+  },
+  {
+    "title": "Common Mistake: Empty Database Not Visible",
+    "badge": "Mistake & Recap",
+    "explanation": "Running 'use wsb_offline' does NOT show the database in 'show dbs' or Compass until you insert at least one document into a collection!",
+    "code": "// Insert 1 document first so MongoDB creates the DB on disk!",
+    "output": "wsb_offline appears in Compass",
+    "narration": "MongoDB does not display a new database in Compass or 'show dbs' until at least one document is inserted!",
+    "startFrame": 766,
+    "durationFrames": 310
+  }
+]

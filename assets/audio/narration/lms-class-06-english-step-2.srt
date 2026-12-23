@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:09,162
+MongoDB does not display a new database in Compass or 'show dbs' until at least one document is inserted!
+

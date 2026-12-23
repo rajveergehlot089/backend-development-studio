@@ -1,0 +1,32 @@
+[
+  {
+    "title": "One Kitchen Serving Two Dining Halls (Architecture)",
+    "badge": "Topic & Analogy",
+    "explanation": "An E-commerce platform has two frontends:\n• Customer Website (browse & buy products)\n• Admin Panel (add, edit, hide, or delete categories, brands, materials, products, orders)\n\nBoth talk to ONE shared Node.js + MongoDB backend!",
+    "code": "// Shared Backend -> two separate route groups:\n// /api/admin/products/...   (Admin Panel)\n// /api/website/products/... (Customer Store)",
+    "output": "Single database, cleanly separated portals",
+    "narration": "नमस्ते दोस्तों! एक e-commerce project में दो websites होती हैं: एक customer के लिए और एक Admin Panel! दोनों को एक ही Node.js + MongoDB backend चलाता है, बस Admin और Website के routes अलग-अलग folders में रखे जाते हैं।",
+    "startFrame": 0,
+    "durationFrames": 638
+  },
+  {
+    "title": "Uniform REST Pattern Across 5 Core Modules",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Once you master Categories, you can build Brands, Materials, Products, and Orders using the exact same endpoint structure: create, view, details, update, change-status, and delete!",
+    "code": "const modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => {\n  console.log(`/api/admin/${m}/create | view | update | delete`);\n});",
+    "output": "/api/admin/categories/create | view | update | delete\n/api/admin/brands/create | view | update | delete",
+    "narration": "Categories, Brands, Materials, Products, और Orders — सभी में एक जैसा REST pattern रखने से पूरा project बहुत तेज़ी से और साफ बनता है!",
+    "startFrame": 638,
+    "durationFrames": 354
+  },
+  {
+    "title": "Common Mistake: Mixing Admin & Website Controllers",
+    "badge": "Mistake & Recap",
+    "explanation": "Never mix admin edit/delete logic into public website controllers — keep admin/ and website/ folders separate for security!",
+    "code": "// Keep src/controllers/admin/ and src/controllers/website/ separate!",
+    "output": "Clean, secure separation",
+    "narration": "Security के लिए Admin और Website controllers को हमेशा अलग folders में रखिए!",
+    "startFrame": 992,
+    "durationFrames": 247
+  }
+]

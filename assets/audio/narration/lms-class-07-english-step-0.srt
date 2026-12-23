@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:07,966
+Every app revolves around CRUD: Create, Read, Update, and Delete.
+
+3
+00:00:07,966 --> 00:00:16,195
+And Projection ({ name: 1 }) lets you fetch only the exact fields you need instead of the entire document!
+

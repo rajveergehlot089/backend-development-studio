@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,792
+Using one consistent REST pattern across Categories, Brands, Materials, Products, and Orders makes your entire backend predictable and fast to build.
+

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:09,891
+In mongosh, we switch to a database with 'use wsb_offline' and add documents using insertOne and insertMany.
+

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:14.490
+When React runs on port 5173 and Express runs on port 8000, browsers block requests between different ports by default — adding cors() unlocks them!
+
+00:00:14.490 --> 00:00:21.977
+Putting MongoClient in dbConfig/database.js lets every controller reuse one connection.
+
+06:06:24.100 --> 06:06:34.672
+Inside database.js, async main() awaits client.connect() and returns the wsb_offline_new database.
+
+06:06:34.622 --> 06:06:42.344
+Inside the controller, we await dbConnection() and call insertOne() on the materials collection.
+
+11:12:24.100 --> 11:12:31.717
+Database calls are asynchronous — always put 'await' before dbConnection() and insertOne()!

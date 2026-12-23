@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:17.564
+जब React port 5173 पर और Express port 8000 पर चलता है, तो browser सुरक्षा के लिए उन्हें बात करने से रोकता है — इसलिए server.js में cors() लगाते हैं!
+
+00:00:17.564 --> 00:00:28.698
+और database connection को dbConfig/database.js में एक जगह रखने से हर controller उसे आसानी से reuse कर पाता है।
+
+07:59:12.100 --> 07:59:25.284
+database.js में async function main() पहले client.connect() का इंतजार करता है और फिर wsb_offline_new database लौटाता है।
+
+07:59:25.234 --> 07:59:32.953
+Controller में await dbConnection() करके हम materials collection में data save कर देते हैं!
+
+13:49:36.100 --> 13:49:41.501
+MongoDB से जुड़ने में समय लगता है — हमेशा await लगाइए!

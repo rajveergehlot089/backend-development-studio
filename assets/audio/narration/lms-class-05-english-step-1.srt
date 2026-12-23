@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,381
+This middleware checks three cases: missing body, empty fields, and invalid credentials — returning immediately on failure and calling next() only when everything passes.
+

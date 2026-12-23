@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,394
+Here are all four queries: insertMany adds records, find with projection selects only name, updateOne takes the filter first and $set second, and deleteOne removes 'steel'.
+

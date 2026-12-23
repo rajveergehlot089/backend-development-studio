@@ -1,0 +1,32 @@
+[
+  {
+    "title": "One Kitchen Serving Two Dining Halls (Architecture)",
+    "badge": "Topic & Analogy",
+    "explanation": "An E-commerce platform has two frontends:\n• Customer Website (browse & buy products)\n• Admin Panel (add, edit, hide, or delete categories, brands, materials, products, orders)\n\nBoth talk to ONE shared Node.js + MongoDB backend!",
+    "code": "// Shared Backend -> two separate route groups:\n// /api/admin/products/...   (Admin Panel)\n// /api/website/products/... (Customer Store)",
+    "output": "Single database, cleanly separated portals",
+    "narration": "Hello! An e-commerce platform has two frontends — the Customer Store and the Admin Panel — both powered by one shared Node.js and MongoDB backend with cleanly separated route folders.",
+    "startFrame": 0,
+    "durationFrames": 454
+  },
+  {
+    "title": "Uniform REST Pattern Across 5 Core Modules",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Once you master Categories, you can build Brands, Materials, Products, and Orders using the exact same endpoint structure: create, view, details, update, change-status, and delete!",
+    "code": "const modules = [\"categories\", \"brands\", \"materials\", \"products\", \"orders\"];\nmodules.forEach((m) => {\n  console.log(`/api/admin/${m}/create | view | update | delete`);\n});",
+    "output": "/api/admin/categories/create | view | update | delete\n/api/admin/brands/create | view | update | delete",
+    "narration": "Using one consistent REST pattern across Categories, Brands, Materials, Products, and Orders makes your entire backend predictable and fast to build.",
+    "startFrame": 454,
+    "durationFrames": 353
+  },
+  {
+    "title": "Common Mistake: Mixing Admin & Website Controllers",
+    "badge": "Mistake & Recap",
+    "explanation": "Never mix admin edit/delete logic into public website controllers — keep admin/ and website/ folders separate for security!",
+    "code": "// Keep src/controllers/admin/ and src/controllers/website/ separate!",
+    "output": "Clean, secure separation",
+    "narration": "Always keep Admin and Website controllers in separate folders for security and clarity!",
+    "startFrame": 807,
+    "durationFrames": 260
+  }
+]

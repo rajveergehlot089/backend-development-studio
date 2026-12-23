@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:07.966
+Every app revolves around CRUD: Create, Read, Update, and Delete.
+
+00:00:07.966 --> 00:00:16.195
+And Projection ({ name: 1 }) lets you fetch only the exact fields you need instead of the entire document!
+
+04:30:00.100 --> 04:30:13.394
+Here are all four queries: insertMany adds records, find with projection selects only name, updateOne takes the filter first and $set second, and deleteOne removes 'steel'.
+
+08:12:24.100 --> 08:12:32.042
+Never mix 1 and 0 in the same projection object (except for excluding _id: 0)!

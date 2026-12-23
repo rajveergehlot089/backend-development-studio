@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:09,716
+एक e-commerce project में दो websites होती हैं: एक customer के लिए और एक Admin Panel!
+
+3
+00:00:09,716 --> 00:00:21,198
+दोनों को एक ही Node.js + MongoDB backend चलाता है, बस Admin और Website के routes अलग-अलग folders में रखे जाते हैं।
+
