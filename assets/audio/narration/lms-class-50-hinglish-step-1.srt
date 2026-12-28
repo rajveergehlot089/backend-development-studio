@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:17,111
+src/app/ में not-found.js से 404 page, sitemap.js से Google के लिए सभी URLs, और robots.js से admin-panel व checkout जैसे private pages को crawl होने से रोकते हैं!
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:09,435
+In update-profile, whitelist only editable fields and chain .select('-password') so password hashes are never returned.
+
+2
+00:00:09,385 --> 00:00:13,956
+We also built change-password and introduced Nodemailer.
+

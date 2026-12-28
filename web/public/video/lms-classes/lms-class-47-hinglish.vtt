@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:15.798
+Token को बार-बार req.body में भेजने की जगह HTTP के Authorization header में 'Bearer token' की तरह भेजना सबसे साफ तरीका है — बिल्कुल किसी VIP wristband की तरह!
+
+04:24:24.100 --> 04:24:33.985
+update-profile में सिर्फ allowed fields ही update करने देते हैं और .select('-password') से password छुपा लेते हैं!
+
+04:24:33.935 --> 04:24:38.845
+फिर change-password और Nodemailer email setup समझा।
+
+08:32:48.100 --> 08:32:55.640
+कभी भी सीधा req.body update में मत डालिए, हमेशा allowed fields की list बनाइए!

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:11.521
+When updating a record's order without changing its name, _id: { $ne: id } stops it from colliding with itself.
+
+00:00:11.521 --> 00:00:18.109
+Also pass runValidators: true so Mongoose enforces schema rules on updates!
+
+05:02:00.100 --> 05:02:10.529
+We linked Subcategory to Category using ref: 'categories' and created a lightweight parent-categories dropdown API without pagination.
+
+07:56:48.100 --> 07:56:54.571
+When duplicating modules, double-check model imports so queries hit the right collection!

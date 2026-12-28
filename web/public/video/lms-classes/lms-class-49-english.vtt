@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:16.156
+Plain React shows an empty root div in View Source, whereas Next.js renders full HTML on the server for strong SEO, gives automatic folder-based routing, and includes per-page metadata!
+
+04:29:36.100 --> 04:29:44.980
+Route groups like (website) and (admin) stay hidden from URLs while giving each section its own layout.
+
+04:29:44.930 --> 04:29:52.313
+Keep metadata in Server page.js and render your 'use client' component inside it.
+
+09:01:36.100 --> 09:01:45.136
+Never mix 'use client' and export const metadata in the same file — keep client hooks inside child components!

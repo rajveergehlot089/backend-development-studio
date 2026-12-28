@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,394
+Always put 'await' before bcrypt.hash() so you store the hash string, not a Promise!
+

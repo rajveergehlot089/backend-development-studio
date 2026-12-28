@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why .populate() Beats N+1 Loops (Directory Lookup)",
+    "badge": "Topic & Analogy",
+    "explanation": "Without .populate(), Subcategory only has parent_category_ID: '675a...'.\n\nCalling a separate API for each of 15 rows in React is slow! .populate('parent_category_ID', 'name') tells Mongoose to look up all matching names in ONE clean query and return { _id, name }!",
+    "code": "// Before .populate(): parent_category_ID: '675a12...'\n// After .populate('parent_category_ID', 'name'):\n// parent_category_ID: { _id: '675a12...', name: 'Furniture' }",
+    "output": "Readable parent category name ready for React table!",
+    "narration": "नमस्ते दोस्तों! बिना .populate() के हमें सिर्फ category की ID दिखती है, नाम नहीं! हर row के लिए अलग API चलाने की जगह .populate('parent_category_ID', 'name') लगाने से Mongoose एक ही बार में नाम भी ले आता है!",
+    "startFrame": 0,
+    "durationFrames": 631
+  },
+  {
+    "title": "Using .populate() in Subcategory View Controller",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Chain .populate('parent_category_ID', 'name') right onto SubcategoryModel.find(condition) before .sort(), .limit(), and .skip()!",
+    "code": "const data = await SubcategoryModel.find(condition)\n  .populate(\"parent_category_ID\", \"name\")\n  .sort({ _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+    "output": "Returns subcategories with populated parent category names",
+    "narration": "बस find() के ठीक बाद .populate('parent_category_ID', 'name') जोड़ दीजिए और table में v.parent_category_ID?.name दिखा दीजिए!",
+    "startFrame": 631,
+    "durationFrames": 441
+  },
+  {
+    "title": "Common Mistake: Invalid ObjectId in Ref Field",
+    "badge": "Mistake & Recap",
+    "explanation": "If you inserted dummy test text like 'test123' into parent_category_ID, .populate() will fail with a CastError — always store real ObjectIds!",
+    "code": "// Always store valid 24-char MongoDB ObjectIds in ref fields!",
+    "output": "Populate runs without CastError",
+    "narration": "Ref field में हमेशा असली MongoDB ObjectId ही save करें, dummy text नहीं!",
+    "startFrame": 1072,
+    "durationFrames": 250
+  }
+]

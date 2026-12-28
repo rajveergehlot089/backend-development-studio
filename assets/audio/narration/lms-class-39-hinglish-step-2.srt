@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:09,328
+अगर uploads folder में photo होने के बाद भी न दिखे, तो server.js में express.static check कीजिए!
+

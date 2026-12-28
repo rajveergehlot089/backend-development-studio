@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,313
+For products with both a main thumbnail and gallery photos, use Multer upload.fields(), and decrement stock with MongoDB $inc after payment confirmation.
+

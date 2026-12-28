@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:14,151
+FileReader gives users an instant local preview in the browser, but never save Base64 data URLs in MongoDB — always send the real file using FormData!
+

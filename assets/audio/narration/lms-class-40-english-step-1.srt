@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,529
+We linked Subcategory to Category using ref: 'categories' and created a lightweight parent-categories dropdown API without pagination.
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:11,521
+When updating a record's order without changing its name, _id: { $ne: id } stops it from colliding with itself.
+
+3
+00:00:11,521 --> 00:00:18,109
+Also pass runValidators: true so Mongoose enforces schema rules on updates!
+

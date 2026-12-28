@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:06,378
+Today we begin connecting our Backend to the React Admin Panel!
+
+3
+00:00:06,378 --> 00:00:13,591
+Instead of duplicating two separate pages for Add and Edit, we check useParams() for params?
+
+4
+00:00:13,591 --> 00:00:20,076
+id: if an ID is in the URL, the same component switches to Update mode!
+

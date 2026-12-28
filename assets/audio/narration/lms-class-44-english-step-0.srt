@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:14,268
+Since a product can belong to multiple colors and materials, we use react-select with isMulti and map each item from { _id, name } to { value, label }.
+

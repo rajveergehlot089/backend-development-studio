@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,307
+Password update होते ही $unset से resetPasswordToken और expiry हटा देते हैं ताकि वही link दोबारा काम न करे!
+

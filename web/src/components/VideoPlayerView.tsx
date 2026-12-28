@@ -164,6 +164,7 @@ export function VideoPlayerView({
           <button
             type="button"
             className={`btn btn-sm ${classLang === 'hinglish' ? 'btn-primary' : 'btn-ghost'}`}
+            style={classLang !== 'hinglish' ? { color: 'var(--text-primary)', border: '1px solid rgba(148, 163, 184, 0.35)' } : undefined}
             onClick={() => {
               setClassLang('hinglish');
               setVideoError(false);
@@ -175,6 +176,7 @@ export function VideoPlayerView({
           <button
             type="button"
             className={`btn btn-sm ${classLang === 'english' ? 'btn-primary' : 'btn-ghost'}`}
+            style={classLang !== 'english' ? { color: 'var(--text-primary)', border: '1px solid rgba(148, 163, 184, 0.35)' } : undefined}
             onClick={() => {
               setClassLang('english');
               setVideoError(false);
@@ -294,7 +296,7 @@ export function VideoPlayerView({
               >
                 <option value="masterclass">Full Masterclass (English)</option>
                 <option value="masterclass-hinglish">Full Masterclass (Hinglish — Playful)</option>
-                <optgroup label="15 LMS Class Recordings (29-Sep – 22-Oct 2026)">
+                <optgroup label={`${lmsClasses.length} LMS Class Recordings`}>
                   {lmsClasses.map((c) => (
                     <option key={c.id} value={c.id}>
                       LMS {String(c.number).padStart(2, '0')}: {c.title}

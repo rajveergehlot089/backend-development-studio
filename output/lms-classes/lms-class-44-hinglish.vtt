@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:14.085
+एक product कई colors और materials में आता है — इसके लिए react-select (isMulti) लगाकर API data को { value, label } में बदल देते हैं!
+
+03:55:36.100 --> 03:55:47.570
+FormData में multi-select values भेजने के लिए hidden input sync किया, और Website Auth के लिए JWT व bcrypt का concept समझा!
+
+07:08:48.100 --> 07:08:54.828
+react-select में हमेशा _id को value और name को label में map कीजिए!

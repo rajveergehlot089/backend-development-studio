@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Cascading Dropdowns & react-select Multi-Select",
+    "badge": "Topic & Analogy",
+    "explanation": "1. Cascading: When user picks 'Furniture', fetch ONLY Furniture's subcategories! If cleared, empty the subcategory list.\n2. Multi-select: A product can have 3 colors and 2 materials — react-select (<Select isMulti />) lets users pick multiple tags cleanly once mapped to { value, label }!",
+    "code": "const materialOptions = materials.map((v) => ({\n  value: v._id,\n  label: v.name,\n}));\n<Select isMulti options={materialOptions} />",
+    "output": "Multi-tag selection for materials & colors",
+    "narration": "Hello! Since a product can belong to multiple colors and materials, we use react-select with isMulti and map each item from { _id, name } to { value, label }.",
+    "startFrame": 0,
+    "durationFrames": 428
+  },
+  {
+    "title": "Hidden Input Sync for FormData + Auth Preview",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Sync selected react-select IDs to a hidden <input> so event.target FormData sends them automatically.\n2. Previewed JWT (signed secret tokens for user sessions) and bcrypt (salted password hashing) for Website Auth!",
+    "code": "// Sync multi-select state into hidden input for FormData:\n<input type=\"hidden\" name=\"material_ID\" value={selectedMaterials.join(\",\")} />",
+    "output": "FormData includes multi-select values seamlessly",
+    "narration": "Syncing selected IDs to a hidden input lets FormData submit them automatically, and we previewed JWT and bcrypt for Website Auth.",
+    "startFrame": 428,
+    "durationFrames": 338
+  },
+  {
+    "title": "Common Mistake: Raw API Keys in react-select",
+    "badge": "Mistake & Recap",
+    "explanation": "react-select requires 'value' and 'label' keys — passing '_id' and 'name' directly renders blank options!",
+    "code": "// Always map: { value: v._id, label: v.name }",
+    "output": "Dropdown labels display properly",
+    "narration": "Always map _id to value and name to label when feeding options into react-select!",
+    "startFrame": 766,
+    "durationFrames": 247
+  }
+]

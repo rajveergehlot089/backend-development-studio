@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:16.920
+FileReader से हम browser में तुरंत photo का preview दिखाते हैं, लेकिन याद रखिए: वह Base64 string कभी MongoDB में save मत कीजिए, वरना आपका database बहुत भारी और slow हो जाएगा!
+
+04:43:12.100 --> 04:43:22.191
+Form में file होने पर JSON की जगह सीधे event.target भेजने से Axios अपने आप FormData भेज देता है!
+
+07:33:12.100 --> 07:33:18.454
+हमेशा MongoDB में सिर्फ filename save करें, Base64 text नहीं!

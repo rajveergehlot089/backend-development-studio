@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Client Preview (FileReader) vs Server Storage",
+    "badge": "Topic & Analogy",
+    "explanation": "When a user picks a photo, FileReader converts it to a temporary preview URL so they can see what they picked right away.\n\nWARNING: Never save that giant Base64 text in MongoDB! Send the real file via FormData to your Express uploads folder (or AWS S3 in production).",
+    "code": "const [selectedImage, setSelectedImage] = useState(\"\");\nconst handleImageChange = (event) => {\n  const file = event.target.files[0];\n  if (!file) return;\n  const reader = new FileReader();\n  reader.onloadend = () => setSelectedImage(reader.result);\n  reader.readAsDataURL(file);\n};",
+    "output": "Instant image preview in browser without bloating DB",
+    "narration": "नमस्ते दोस्तों! FileReader से हम browser में तुरंत photo का preview दिखाते हैं, लेकिन याद रखिए: वह Base64 string कभी MongoDB में save मत कीजिए, वरना आपका database बहुत भारी और slow हो जाएगा!",
+    "startFrame": 0,
+    "durationFrames": 510
+  },
+  {
+    "title": "Sending FormData with event.target",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Instead of building a JSON object { name, order }, pass event.target directly to Axios when a form contains <input type='file'> — Axios automatically sends multipart/form-data!",
+    "code": "// Ensure <input name='name' /> matches backend field names!\naxios.post(`${baseUrl}api/admin-panel/category/create`, event.target);",
+    "output": "Uploads image file + text fields in one request",
+    "narration": "Form में file होने पर JSON की जगह सीधे event.target भेजने से Axios अपने आप FormData भेज देता है!",
+    "startFrame": 510,
+    "durationFrames": 306
+  },
+  {
+    "title": "Common Mistake: Saving Base64 in MongoDB",
+    "badge": "Mistake & Recap",
+    "explanation": "One Base64 image can be 2MB of text! Always store only the filename in MongoDB and serve the file from uploads/ or S3.",
+    "code": "// Store 'cat-123.png' in MongoDB, NOT 'data:image/png;base64,...'",
+    "output": "Fast, lightweight API responses",
+    "narration": "हमेशा MongoDB में सिर्फ filename save करें, Base64 text नहीं!",
+    "startFrame": 816,
+    "durationFrames": 230
+  }
+]

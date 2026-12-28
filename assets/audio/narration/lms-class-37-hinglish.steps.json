@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Toggle apiStatus? (Refresh Bell Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "When you delete 3 rows, MongoDB deletes them — but React's screen still shows the old list unless you re-run the View API!\n\nAdding an apiStatus boolean to useEffect([..., apiStatus]) and flipping setApiStatus(!apiStatus) rings a bell that tells React: 'Data changed — fetch the fresh list now!'",
+    "code": "const [apiStatus, setApiStatus] = useState(true);\nuseEffect(() => {\n  axios.post(viewUrl, { page: currentPage }).then((res) => setMaterials(res.data._data));\n}, [filterData, currentPage, apiStatus]);",
+    "output": "Table updates instantly after delete or status change!",
+    "narration": "नमस्ते दोस्तों! जब आप 3 rows delete करते हैं, तो MongoDB से तो data हट जाता है, लेकिन React को पता नहीं चलता! इसलिए useEffect में apiStatus state डालकर उसे flip कर देने से table अपने आप refresh हो जाती है।",
+    "startFrame": 0,
+    "durationFrames": 606
+  },
+  {
+    "title": "Confirmation Popup, Axios POST Delete & Category Multer",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Show easyToast.question confirmation before bulk delete.\n2. Use POST (not DELETE) for bulk delete so { id: selectedRecords } arrives in req.body.\n3. Clear selectedRecords & reset currentPage(1) on success.\n4. Build Category backend with Multer and pass event.target as FormData.",
+    "code": "// Switch bulk delete to POST so req.body.id works!\naxios.post(`${baseUrl}api/admin-panel/material/delete`, { id: selectedRecords })\n  .then((res) => {\n    if (res.data._status) {\n      setSelectedRecords([]);\n      setCurrentPage(1);\n      setApiStatus(!apiStatus);\n    }\n  });",
+    "output": "Bulk delete + Category FormData upload working cleanly",
+    "narration": "Axios में DELETE request के साथ body भेजने में दिक्कत आती है, इसलिए bulk delete route को POST रखिए! साथ ही हमने Multer के साथ Category module और FormData upload भी शुरू किया।",
+    "startFrame": 606,
+    "durationFrames": 467
+  },
+  {
+    "title": "Common Mistake: Clearing Selection on Error",
+    "badge": "Mistake & Recap",
+    "explanation": "Never clear selectedRecords if the API fails — keep checkboxes ticked so the user can retry without re-selecting every row!",
+    "code": "// Only call setSelectedRecords([]) inside if (res.data._status)!",
+    "output": "Selections preserved if network fails",
+    "narration": "अगर API fail हो जाए तो selectedRecords खाली मत कीजिए ताकि user दोबारा try कर सके!",
+    "startFrame": 1073,
+    "durationFrames": 285
+  }
+]

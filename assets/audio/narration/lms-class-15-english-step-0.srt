@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:13,800
+Admin tables should show the newest record first using _id descending, whereas public websites sort by order ascending with _id descending as a tie-breaker.
+

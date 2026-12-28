@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,091
+Product में एक main photo और कई gallery photos के लिए Multer में upload.fields() लगाते हैं, और order confirm होने पर $inc से stock घटाते हैं!
+

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.492
+Express सुरक्षा के लिए server के folders को बाहर से छुपाकर रखता है।
+
+00:00:08.492 --> 00:00:18.737
+इसलिए server.use('/uploads', express.static('uploads')) लगाने पर ही React उन uploaded photos को दिखा पाता है!
+
+05:13:12.100 --> 05:13:25.877
+Edit करते समय पुरानी image पहले से होती है, इसलिए name='image' हटाए बिना बस validation में check लगा दीजिए कि अगर selectedImage मौजूद है तो नई photo ज़रूरी नहीं है!
+
+09:04:48.100 --> 09:04:57.328
+अगर uploads folder में photo होने के बाद भी न दिखे, तो server.js में express.static check कीजिए!

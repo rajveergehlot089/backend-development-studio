@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:14.242
+Instead of mixing your JWT token into req.body, send it in the HTTP Authorization header as 'Bearer <token>' and extract it with split(' ')[1]!
+
+03:57:36.100 --> 03:57:45.435
+In update-profile, whitelist only editable fields and chain .select('-password') so password hashes are never returned.
+
+03:57:45.385 --> 03:57:49.956
+We also built change-password and introduced Nodemailer.
+
+07:50:24.100 --> 07:50:31.925
+Always whitelist allowed fields before calling findOneAndUpdate so users can never alter role_type!

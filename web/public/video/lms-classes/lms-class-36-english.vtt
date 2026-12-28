@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.260
+Imagine you are on Page 3 and search for 'Cotton'.
+
+00:00:06.260 --> 00:00:12.979
+If currentPage stays 3, Page 3 is empty even though 'Cotton' is on Page 1!
+
+00:00:12.979 --> 00:00:18.708
+Always reset setCurrentPage(1) when a search filter changes.
+
+05:12:00.100 --> 05:12:16.245
+For bulk actions, selectedRecords stores checked row IDs: singleCheckSelect toggles one ID, selectAllRecords selects or clears all visible rows, and bulk buttons stay disabled when selectedRecords is empty!
+
+09:42:00.100 --> 09:42:12.717
+Always add disabled={selectedRecords.length === 0} to bulk buttons so users can't trigger empty bulk requests!

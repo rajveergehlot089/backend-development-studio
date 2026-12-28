@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:15,939
+Bulk Delete और Change Status के लिए हमने selectedRecords array बनाया: एक row click करने पर वह ID add या remove होती है, और header checkbox से एक साथ सभी rows select या deselect हो जाती हैं!
+

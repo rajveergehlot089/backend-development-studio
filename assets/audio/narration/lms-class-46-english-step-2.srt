@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,282
+Always check error.name === 'TokenExpiredError' and return a dedicated is_expiry flag!
+

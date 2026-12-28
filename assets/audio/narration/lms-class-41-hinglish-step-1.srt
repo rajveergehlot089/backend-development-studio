@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:12,446
+बस find() के ठीक बाद .populate('parent_category_ID', 'name') जोड़ दीजिए और table में v.parent_category_ID?
+
+2
+00:00:12,396 --> 00:00:14,626
+name दिखा दीजिए!
+

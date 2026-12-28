@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:08,735
+Axios में DELETE request के साथ body भेजने में दिक्कत आती है, इसलिए bulk delete route को POST रखिए!
+
+2
+00:00:08,685 --> 00:00:15,502
+साथ ही हमने Multer के साथ Category module और FormData upload भी शुरू किया।
+

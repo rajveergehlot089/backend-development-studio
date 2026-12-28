@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:11,961
+Axios treats the 2nd argument of axios.delete differently, so using POST for bulk delete ensures req.body.id arrives cleanly.
+
+2
+00:00:11,911 --> 00:00:16,664
+We also set up the Category module with Multer FormData.
+

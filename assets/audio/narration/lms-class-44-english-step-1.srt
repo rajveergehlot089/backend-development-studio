@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,284
+Syncing selected IDs to a hidden input lets FormData submit them automatically, and we previewed JWT and bcrypt for Website Auth.
+

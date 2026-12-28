@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Flat Prices & Numeric Flags in Product Schema?",
+    "badge": "Topic & Analogy",
+    "explanation": "1. Keep actual_price and sale_price as flat Numbers (not nested inside price: { ... }) so MongoDB range filters ($gte, $lte) work cleanly.\n2. Use product_type: { type: Number, enum: [1, 2, 3] } (1=Featured, 2=New Arrival, 3=On Sale) for fast filtering, and Booleans for is_best_seller / is_top_rated.",
+    "code": "actual_price: { type: Number, required: true },\nsale_price: { type: Number, required: true },\nproduct_type: { type: Number, enum: [1, 2, 3] }, // 1=Featured, 2=New, 3=Sale\nis_best_seller: { type: Boolean, default: false },",
+    "output": "Fast price & type queries in MongoDB",
+    "narration": "Hello! Keeping actual_price and sale_price as flat Numbers in the Product schema makes storefront price-range filtering super clean and fast.",
+    "startFrame": 0,
+    "durationFrames": 366
+  },
+  {
+    "title": "Multi-Image upload.fields() & Inventory ($inc)",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Products have 1 main 'image' AND multiple gallery 'images' (Array, default []) — use Multer upload.fields(...) in Product routes.\n2. Decrement stock atomically using MongoDB $inc (negative value) only after payment succeeds!",
+    "code": "// Multer multi-field upload in productRoutes:\nupload.fields([\n  { name: \"image\", maxCount: 1 },\n  { name: \"images\", maxCount: 10 },\n])\n// Decrement stock on order confirmation:\n// await ProductModel.updateOne({ _id }, { $inc: { stock: -qty } });",
+    "output": "Handles single thumbnail + multi-image gallery cleanly",
+    "narration": "For products with both a main thumbnail and gallery photos, use Multer upload.fields(), and decrement stock with MongoDB $inc after payment confirmation.",
+    "startFrame": 366,
+    "durationFrames": 368
+  },
+  {
+    "title": "Common Mistake: Smoke Testing & Pagination",
+    "badge": "Mistake & Recap",
+    "explanation": "Always smoke-test edge cases before QA, and remember if you insert a 48th record with 25-per-page pagination, check Page 2!",
+    "code": "// Check Page 2 when totalRecords > limit!",
+    "output": "Verified new records on Page 2",
+    "narration": "Always smoke-test edge cases, and sort admin tables by _id: 'desc' so new records appear on Page 1!",
+    "startFrame": 734,
+    "durationFrames": 325
+  }
+]

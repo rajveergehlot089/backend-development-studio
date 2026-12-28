@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.378
+Today we begin connecting our Backend to the React Admin Panel!
+
+00:00:06.378 --> 00:00:13.591
+Instead of duplicating two separate pages for Add and Edit, we check useParams() for params?
+
+00:00:13.591 --> 00:00:20.076
+id: if an ID is in the URL, the same component switches to Update mode!
+
+05:34:48.100 --> 05:34:55.222
+When the user submits an empty form, formHandler collects empty input names into error state.
+
+05:34:55.172 --> 05:35:02.060
+As soon as the user types in that box, onKeyUp removes that field's error immediately!
+
+09:29:12.100 --> 09:29:20.159
+Remember: check the browser Console for React bugs and your VS Code Terminal for Node.js bugs!

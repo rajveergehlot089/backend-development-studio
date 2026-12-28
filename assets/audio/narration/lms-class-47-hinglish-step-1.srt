@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:09,985
+update-profile में सिर्फ allowed fields ही update करने देते हैं और .select('-password') से password छुपा लेते हैं!
+
+2
+00:00:09,935 --> 00:00:14,845
+फिर change-password और Nodemailer email setup समझा।
+

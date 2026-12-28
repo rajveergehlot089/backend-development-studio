@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Serving Images with express.static('/uploads')",
+    "badge": "Topic & Analogy",
+    "explanation": "By default, Express hides every folder on your server for security.\n\nAdding server.use('/uploads', express.static('uploads')) opens a public window so React can display <img src='http://localhost:8000/uploads/categories/pic.png' />!",
+    "code": "// server.js\nserver.use(\"/uploads\", express.static(\"uploads\"));",
+    "output": "http://localhost:8000/uploads/categories/pic.png loads 200 OK",
+    "narration": "Hello! Express hides server folders by default. Adding server.use('/uploads', express.static('uploads')) lets your React frontend load uploaded images via URL!",
+    "startFrame": 0,
+    "durationFrames": 474
+  },
+  {
+    "title": "Conditional Image Validation (Add vs Update)",
+    "badge": "Full Code Walkthrough",
+    "explanation": "On Add, the user MUST pick an image. On Edit, the old image is already saved in selectedImage — so only validate 'image' if (!materialId || !selectedImage), while keeping name='image' on the input!",
+    "code": "<input type=\"file\" name=\"image\" onChange={handleImageChange} />\n// In formHandler:\nif (f.name === \"image\" && materialId && selectedImage) return;",
+    "output": "Update works without re-uploading, and still accepts a new file if chosen",
+    "narration": "On Edit, keep name='image' on the file input so new uploads still work, and skip the required check whenever selectedImage already holds the existing image!",
+    "startFrame": 474,
+    "durationFrames": 382
+  },
+  {
+    "title": "Common Mistake: Missing express.static",
+    "badge": "Mistake & Recap",
+    "explanation": "If images show broken icons in React even though the file exists in uploads/, check that server.use('/uploads', express.static('uploads')) is in server.js!",
+    "code": "// server.use('/uploads', express.static('uploads'));",
+    "output": "Images render cleanly in Edit & Table views",
+    "narration": "If uploaded images 404 in React, verify express.static('uploads') is mounted in server.js!",
+    "startFrame": 856,
+    "durationFrames": 335
+  }
+]

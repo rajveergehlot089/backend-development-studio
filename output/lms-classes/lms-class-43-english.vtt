@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:12.185
+Keeping actual_price and sale_price as flat Numbers in the Product schema makes storefront price-range filtering super clean and fast.
+
+03:23:12.100 --> 03:23:24.313
+For products with both a main thumbnail and gallery photos, use Multer upload.fields(), and decrement stock with MongoDB $inc after payment confirmation.
+
+06:47:36.100 --> 06:47:45.657
+Always smoke-test edge cases, and sort admin tables by _id: 'desc' so new records appear on Page 1!

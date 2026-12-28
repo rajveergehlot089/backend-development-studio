@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:17,448
+Edit page पर details API से parentCategoryID आने के बाद parent-categories API को [parentCategoryID] के साथ दोबारा चलाने से inactive parent भी dropdown में सही select हो जाता है!
+

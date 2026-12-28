@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.595
+मान लीजिए आप Page 3 पर हैं और search box में 'Cotton' लिखते हैं।
+
+00:00:08.595 --> 00:00:15.077
+अगर currentPage को वापस 1 नहीं किया, तो Page 3 पर कुछ नहीं दिखेगा!
+
+00:00:15.077 --> 00:00:20.541
+इसलिए search करते समय हमेशा setCurrentPage(1) कर दीजिए।
+
+05:43:36.100 --> 05:43:51.939
+Bulk Delete और Change Status के लिए हमने selectedRecords array बनाया: एक row click करने पर वह ID add या remove होती है, और header checkbox से एक साथ सभी rows select या deselect हो जाती हैं!
+
+10:09:36.100 --> 10:09:44.748
+बिना कोई row चुने Delete All न दबे, इसके लिए disabled={selectedRecords.length === 0} ज़रूर लगाइए!

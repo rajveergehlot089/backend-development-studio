@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,748
+बिना कोई row चुने Delete All न दबे, इसके लिए disabled={selectedRecords.length === 0} ज़रूर लगाइए!
+

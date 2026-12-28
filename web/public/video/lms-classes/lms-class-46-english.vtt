@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:07.276
+In Login, verify passwords with bcrypt.compare().
+
+00:00:07.276 --> 00:00:17.328
+And in routes, always place tokenCheck AFTER Multer's upload.none() so req.body.token is parsed before verification!
+
+04:49:12.100 --> 04:49:24.560
+tokenCheck verifies the token with jwt.verify() and returns is_expiry: 1 on TokenExpiredError so the frontend can cleanly log the user out.
+
+08:18:00.100 --> 08:18:10.282
+Always check error.name === 'TokenExpiredError' and return a dedicated is_expiry flag!

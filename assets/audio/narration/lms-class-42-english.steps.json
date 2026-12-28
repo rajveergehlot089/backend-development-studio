@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Pre-Selecting Inactive Parents & ViewCategory Images",
+    "badge": "Topic & Analogy",
+    "explanation": "1. On Subcategory Edit, details API returns parent_category_ID after mount. Putting parentCategoryID in useEffect([parentCategoryID]) re-fetches parent-categories with { id: parentCategoryID } so even an inactive parent appears selected!\n2. In ViewCategory, store _image_URL in imagePath and render imagePath + v.image.",
+    "code": "useEffect(() => {\n  axios.post(parentCatUrl, { id: parentCategoryID })\n    .then((res) => setParentCategories(res.data._data));\n}, [parentCategoryID]);",
+    "output": "Correct parent option selected even if inactive",
+    "narration": "Hello! Adding parentCategoryID to the parent-categories useEffect dependency ensures that once details loads, even an inactive parent category is fetched and pre-selected!",
+    "startFrame": 0,
+    "durationFrames": 407
+  },
+  {
+    "title": "Planning Schemas from Figma & Frontend UI",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Backend developers design schemas by inspecting Figma designs & product pages: e.g. Blinkit's product card & detail page reveal parent_category_ID, subcategory_ID, materials, colors, actual_price, sale_price, image, and images!",
+    "code": "// ViewCategory image cell:\n{v.image ? <img src={imagePath + v.image} alt={v.name} /> : \"NA\"}",
+    "output": "Category thumbnails rendered + Product schema mapped from UI",
+    "narration": "We rendered thumbnails with imagePath + v.image in ViewCategory and mapped out all Product schema fields directly from real e-commerce UI requirements.",
+    "startFrame": 407,
+    "durationFrames": 361
+  },
+  {
+    "title": "Common Mistake: Missing 'NA' Fallback for Empty Images",
+    "badge": "Mistake & Recap",
+    "explanation": "Always check {v.image ? <img ... /> : 'NA'} so rows without an image don't trigger broken 404 image requests.",
+    "code": "// Conditional render prevents broken <img> icons!",
+    "output": "Clean table rows",
+    "narration": "Always render an 'NA' fallback when v.image is empty to avoid broken image icons!",
+    "startFrame": 768,
+    "durationFrames": 278
+  }
+]

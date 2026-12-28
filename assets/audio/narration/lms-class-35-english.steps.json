@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why VITE_API_URL in .env? (Speed-Dial Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Instead of hardcoding http://localhost:8000/ in 40 Axios calls, put VITE_API_URL=http://localhost:8000/ in .env!\n\nIn Vite React, variables MUST start with VITE_ so import.meta.env.VITE_API_URL can read them. When you deploy live, you change just 1 line in .env!",
+    "code": "// .env\nVITE_API_URL=http://localhost:8000/\n\n// Anywhere in React:\nconst url = `${import.meta.env.VITE_API_URL}api/admin-panel/material/view`;",
+    "output": "http://localhost:8000/api/admin-panel/material/view",
+    "narration": "Hello! Instead of hardcoding localhost:8000 in 40 Axios calls, put VITE_API_URL in your Vite .env file and read it via import.meta.env. When you deploy, you only update one line!",
+    "startFrame": 0,
+    "durationFrames": 559
+  },
+  {
+    "title": "Create, Details Prefill (defaultValue) & View Table",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Create: axios.post(createUrl, { name, order }) -> show easy-toast -> navigate('/material/view').\n2. Edit Prefill: fetch details/:id in useEffect and use defaultValue={materialDetails.name} so the user can edit freely!\n3. View Table: map materials, show Active/Inactive badge (v.status === 1), and Link to /material/edit/${v._id}.",
+    "code": "// Create\naxios.post(`${import.meta.env.VITE_API_URL}api/admin-panel/material/create`, {\n  name: event.target.material_name.value,\n  order: event.target.material_order.value,\n}).then((res) => {\n  if (res.data._status) navigate(\"/material/view\");\n});\n\n// Edit input prefill\n<input name=\"material_name\" defaultValue={materialDetails.name} />",
+    "output": "Full Create, Read, and Update connected end-to-end!",
+    "narration": "After a successful create, navigate('/material/view') redirects to the table. On the Edit form, using defaultValue instead of value prefills the old data while keeping the input editable!",
+    "startFrame": 559,
+    "durationFrames": 452
+  },
+  {
+    "title": "Common Mistake: Locked Input with value={...}",
+    "badge": "Mistake & Recap",
+    "explanation": "Using value={materialDetails.name} without an onChange handler makes the input read-only! Always use defaultValue when reading via event.target.",
+    "code": "// WRONG: <input value={materialDetails.name} /> (locked!)\n// RIGHT: <input defaultValue={materialDetails.name} />",
+    "output": "Input edits smoothly on keystrokes",
+    "narration": "Use defaultValue (not value without onChange) on Edit inputs so users can type freely!",
+    "startFrame": 1011,
+    "durationFrames": 271
+  }
+]

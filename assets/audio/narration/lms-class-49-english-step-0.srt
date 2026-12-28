@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:16,156
+Plain React shows an empty root div in View Source, whereas Next.js renders full HTML on the server for strong SEO, gives automatic folder-based routing, and includes per-page metadata!
+

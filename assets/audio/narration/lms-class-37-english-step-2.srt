@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:07,730
+Only clear selectedRecords inside the success branch so users can retry if a request fails!
+

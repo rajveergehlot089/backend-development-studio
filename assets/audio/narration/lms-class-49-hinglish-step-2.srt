@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:07,769
+एक ही file में 'use client' और metadata कभी मत लिखिए, हमेशा child component अलग रखिए!
+

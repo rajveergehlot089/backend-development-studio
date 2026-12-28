@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Hash Passwords (bcrypt) & Sign Tokens (JWT)?",
+    "badge": "Topic & Analogy",
+    "explanation": "1. Never store plain passwords like '123456' in MongoDB! bcrypt scrambles the password into an unreadable hash (one-way lock).\n2. After registering, JWT gives the user a signed digital pass (token) so they stay logged in!",
+    "code": "// Plain:  '123456'\n// bcrypt: '$2b$10$9xK...' (safe even if DB is leaked!)",
+    "output": "Password hashed + JWT digital pass issued",
+    "narration": "नमस्ते दोस्तों! Database में कभी भी plain password save नहीं करते — bcrypt उसे एक सुरक्षित hash में बदल देता है। और login याद रखने के लिए JWT एक signed digital pass (token) देता है!",
+    "startFrame": 0,
+    "durationFrames": 572
+  },
+  {
+    "title": "4-Step Register API + Role Isolation",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Check duplicate using { email, role_type: 'user', deleted_at: null } (lets the same email register separately as 'user' and 'admin').\n2. Hash password: await bcrypt.hash(req.body.password, 10).\n3. Save UserModel.\n4. Sign JWT: jwt.sign({ userInfo: user }, secretKey).",
+    "code": "const exists = await UserModel.findOne({\n  email: req.body.email, role_type: \"user\", deleted_at: null,\n});\nif (exists) return res.send({ _status: false, _message: \"Email exists\" });\n\nconst hashedPassword = await bcrypt.hash(req.body.password, 10);\nconst user = await new UserModel({ ...req.body, password: hashedPassword }).save();\nconst token = jwt.sign({ userInfo: user }, process.env.JWT_SECRET);",
+    "output": "{ _status: true, _data: { token, userInfo } }",
+    "narration": "Register API में 4 steps हैं: पहले email और role_type check, फिर bcrypt.hash, फिर database में save, और आखिर में jwt.sign से token return!",
+    "startFrame": 572,
+    "durationFrames": 446
+  },
+  {
+    "title": "Common Mistake: Forgetting await on bcrypt.hash",
+    "badge": "Mistake & Recap",
+    "explanation": "bcrypt.hash() is asynchronous! Without 'await', it returns a Promise object instead of the hashed string.",
+    "code": "// Always: const hash = await bcrypt.hash(password, 10);",
+    "output": "Valid bcrypt hash string stored",
+    "narration": "bcrypt.hash() के आगे await लगाना मत भूलिए!",
+    "startFrame": 1018,
+    "durationFrames": 204
+  }
+]

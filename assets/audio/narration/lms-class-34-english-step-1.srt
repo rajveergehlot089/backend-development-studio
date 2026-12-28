@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:07,222
+When the user submits an empty form, formHandler collects empty input names into error state.
+
+2
+00:00:07,172 --> 00:00:14,060
+As soon as the user types in that box, onKeyUp removes that field's error immediately!
+

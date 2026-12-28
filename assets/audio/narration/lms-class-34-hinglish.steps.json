@@ -1,0 +1,32 @@
+[
+  {
+    "title": "One Form for Both Add & Edit (Printed Form Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Think of a bank form: if it's blank, you're opening a NEW account (Add). If your account ID is written at the top (/edit/:id), you're UPDATING it!\n\nIn React, useParams() checks if params?.id exists — if yes, the heading switches to 'Update Material' and the button becomes 'Update'!",
+    "code": "// Route in src/main.js:\n// /material/add\n// /material/edit/:id  (same component!)\nconst params = useParams();\nconst [materialId, setMaterialId] = useState(\"\");\nuseEffect(() => { setMaterialId(params?.id || \"\"); }, [params]);",
+    "output": "Single component handles both Add and Update cleanly",
+    "narration": "नमस्ते दोस्तों! अब हम अपने Backend को React Admin Panel से जोड़ना शुरू कर रहे हैं! सबसे मज़ेदार trick: Add और Update के लिए दो अलग pages बनाने की जगह एक ही component में useParams() से check कर लेते हैं कि URL में :id है या नहीं — अगर id है तो Update, वरना Add!",
+    "startFrame": 0,
+    "durationFrames": 713
+  },
+  {
+    "title": "Client-Side Validation & Live Error Clearing (onKeyUp)",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. formHandler(e) checks every <input> inside event.target; if trim() === '', it pushes field.name into newErrors.\n2. [...new Set(newErrors)] removes duplicates.\n3. onKeyUp errorHandler removes that field from error state the instant the user starts typing!",
+    "code": "const formHandler = (event) => {\n  event.preventDefault();\n  const fields = event.target.querySelectorAll(\"input\");\n  const newErrors = [];\n  fields.forEach((f) => {\n    if (f.value.trim() === \"\") newErrors.push(f.name);\n  });\n  setError([...new Set(newErrors)]);\n  if (newErrors.length === 0) {\n    event.target.reset();\n    // Call update API if materialId else create API\n  }\n};",
+    "output": "Shows 'Name is required' until user types, then clears live!",
+    "narration": "जब user बिना कुछ लिखे Submit दबाता है, तो formHandler खाली inputs पकड़कर error दिखाता है। और जैसे ही user type करना शुरू करता है, onKeyUp वाला errorHandler तुरंत वह error हटा देता है!",
+    "startFrame": 713,
+    "durationFrames": 516
+  },
+  {
+    "title": "Common Mistake: Input 'name' Mismatch",
+    "badge": "Mistake & Recap",
+    "explanation": "Make sure every <input name='material_name'> matches what your formHandler and FormData expect, and remember browser console shows React errors while terminal shows Node errors!",
+    "code": "// React bugs -> Browser DevTools Console\n// Node.js bugs -> VS Code Terminal",
+    "output": "Clear debugging workflow across 3 terminals",
+    "narration": "याद रखिए: React की गलतियाँ browser console में और Node की गलतियाँ terminal में दिखती हैं!",
+    "startFrame": 1229,
+    "durationFrames": 282
+  }
+]

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:08,980
+Route groups like (website) and (admin) stay hidden from URLs while giving each section its own layout.
+
+2
+00:00:08,930 --> 00:00:16,313
+Keep metadata in Server page.js and render your 'use client' component inside it.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:11,016
+Parentheses वाले (website) और (admin) folders URL में नहीं दिखते, लेकिन इनसे दोनों के layouts अलग रखे जा सकते हैं!
+
+2
+00:00:10,966 --> 00:00:19,291
+और metadata हमेशा Server page.js में रखकर client component को अंदर render करते हैं।
+

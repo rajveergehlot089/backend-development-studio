@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why $ne & runValidators: true on Update?",
+    "badge": "Topic & Analogy",
+    "explanation": "1. Suppose you edit Category 'Wood' only to change its order from 1 to 2. Without _id: { $ne: req.params.id }, the duplicate check sees 'Wood' in DB and says 'Name already exists!'\n2. Mongoose skips schema validators on update unless you pass { new: true, runValidators: true }!",
+    "code": "// Exclude current record ID from duplicate check\nconst dup = await Model.findOne({ name: v, deleted_at: null, _id: { $ne: id } });\n\n// Run schema rules during update\nawait Model.findByIdAndUpdate(id, data, { new: true, runValidators: true });",
+    "output": "Self-updates succeed while duplicates with OTHER rows are blocked",
+    "narration": "नमस्ते दोस्तों! Update करते समय अगर आप सिर्फ order बदलें और नाम वही रहे, तो _id: { $ne: id } लगाए बिना API कहेगी कि नाम पहले से मौजूद है! और Mongoose में update पर validation चलाने के लिए runValidators: true ज़रूरी है।",
+    "startFrame": 0,
+    "durationFrames": 675
+  },
+  {
+    "title": "parent-categories Dropdown API & AddSubCategory",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Build a lightweight parent-categories endpoint (no pagination, .select('_id name')) returning active categories OR the currently linked req.body.id.\n2. Link Subcategory schema with parent_category_ID: { type: String, ref: 'categories' }.\n3. In AddSubCategory, validate both 'input, select'!",
+    "code": "parent_category_ID: {\n  type: String,\n  ref: \"categories\",\n  required: [true, \"Parent category is required\"],\n}",
+    "output": "Parent Category dropdown populated cleanly in AddSubCategory",
+    "narration": "Subcategory को Category से जोड़ने के लिए schema में ref: 'categories' लगाया और dropdown के लिए बिना pagination वाली parent-categories API बनाई!",
+    "startFrame": 675,
+    "durationFrames": 358
+  },
+  {
+    "title": "Common Mistake: Importing Wrong Model",
+    "badge": "Mistake & Recap",
+    "explanation": "When copying AddCategory into AddSubCategory (or backend files), double-check your imports so Subcategory doesn't accidentally query CategoryModel!",
+    "code": "// Verify: const SubcategoryModel = require('../models/subcategory');",
+    "output": "Writes to 'subcategories' collection cleanly",
+    "narration": "Code copy करते समय Model का import ज़रूर check करें ताकि data सही collection में जाए!",
+    "startFrame": 1033,
+    "durationFrames": 256
+  }
+]

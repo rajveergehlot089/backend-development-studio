@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:14.724
+Instead of hardcoding localhost:8000 in 40 Axios calls, put VITE_API_URL in your Vite .env file and read it via import.meta.env.
+
+00:00:14.724 --> 00:00:18.604
+When you deploy, you only update one line!
+
+05:10:24.100 --> 05:10:30.792
+After a successful create, navigate('/material/view') redirects to the table.
+
+05:10:30.742 --> 05:10:39.063
+On the Edit form, using defaultValue instead of value prefills the old data while keeping the input editable!
+
+09:21:36.100 --> 09:21:43.873
+Use defaultValue (not value without onChange) on Edit inputs so users can type freely!

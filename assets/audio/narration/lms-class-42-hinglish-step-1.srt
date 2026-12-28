@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,900
+ViewCategory में imagePath + v.image से photos दिखाईं और असली वेबसाइट UI देखकर Product module की सभी fields plan कीं!
+

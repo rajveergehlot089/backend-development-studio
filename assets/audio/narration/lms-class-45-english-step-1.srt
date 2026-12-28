@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,446
+The 4-step Register flow: check active duplicate by email + role_type, hash the password with bcrypt, save the user, and return a signed JWT token.
+

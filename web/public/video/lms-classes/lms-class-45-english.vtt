@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:15.089
+Never store plain-text passwords in MongoDB — bcrypt scrambles them into a one-way hash, and JWT issues a signed digital pass so the user stays authenticated.
+
+04:11:36.100 --> 04:11:49.446
+The 4-step Register flow: check active duplicate by email + role_type, hash the password with bcrypt, save the user, and return a signed JWT token.
+
+07:55:12.100 --> 07:55:20.394
+Always put 'await' before bcrypt.hash() so you store the hash string, not a Promise!

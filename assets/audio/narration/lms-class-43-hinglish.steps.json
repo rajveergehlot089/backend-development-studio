@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Flat Prices & Numeric Flags in Product Schema?",
+    "badge": "Topic & Analogy",
+    "explanation": "1. Keep actual_price and sale_price as flat Numbers (not nested inside price: { ... }) so MongoDB range filters ($gte, $lte) work cleanly.\n2. Use product_type: { type: Number, enum: [1, 2, 3] } (1=Featured, 2=New Arrival, 3=On Sale) for fast filtering, and Booleans for is_best_seller / is_top_rated.",
+    "code": "actual_price: { type: Number, required: true },\nsale_price: { type: Number, required: true },\nproduct_type: { type: Number, enum: [1, 2, 3] }, // 1=Featured, 2=New, 3=Sale\nis_best_seller: { type: Boolean, default: false },",
+    "output": "Fast price & type queries in MongoDB",
+    "narration": "नमस्ते दोस्तों! Product schema में actual_price और sale_price को सीधा Number रखने से website पर price filter लगाना बहुत आसान हो जाता है!",
+    "startFrame": 0,
+    "durationFrames": 407
+  },
+  {
+    "title": "Multi-Image upload.fields() & Inventory ($inc)",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Products have 1 main 'image' AND multiple gallery 'images' (Array, default []) — use Multer upload.fields(...) in Product routes.\n2. Decrement stock atomically using MongoDB $inc (negative value) only after payment succeeds!",
+    "code": "// Multer multi-field upload in productRoutes:\nupload.fields([\n  { name: \"image\", maxCount: 1 },\n  { name: \"images\", maxCount: 10 },\n])\n// Decrement stock on order confirmation:\n// await ProductModel.updateOne({ _id }, { $inc: { stock: -qty } });",
+    "output": "Handles single thumbnail + multi-image gallery cleanly",
+    "narration": "Product में एक main photo और कई gallery photos के लिए Multer में upload.fields() लगाते हैं, और order confirm होने पर $inc से stock घटाते हैं!",
+    "startFrame": 407,
+    "durationFrames": 393
+  },
+  {
+    "title": "Common Mistake: Smoke Testing & Pagination",
+    "badge": "Mistake & Recap",
+    "explanation": "Always smoke-test edge cases before QA, and remember if you insert a 48th record with 25-per-page pagination, check Page 2!",
+    "code": "// Check Page 2 when totalRecords > limit!",
+    "output": "Verified new records on Page 2",
+    "narration": "Testing करते समय नया record Page 1 पर न दिखे तो Page 2 ज़रूर check करें (और admin में _id: 'desc' sort रखें)!",
+    "startFrame": 800,
+    "durationFrames": 359
+  }
+]

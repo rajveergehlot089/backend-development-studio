@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,645
+Next.js में Link पर हमेशा href लगाइए और useParams को next/navigation से import कीजिए!
+

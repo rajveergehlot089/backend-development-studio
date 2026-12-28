@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:14,843
+Register API में 4 steps हैं: पहले email और role_type check, फिर bcrypt.hash, फिर database में save, और आखिर में jwt.sign से token return!
+

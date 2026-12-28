@@ -49,8 +49,23 @@ def ensure_dirs():
 
 
 def clean_for_tts(text: str) -> str:
-    text = text.replace("**", "")
-    text = text.replace("`", "")
+    text = text.replace("**", "").replace("`", "")
+    # Pronounce common tech acronyms & identifiers naturally
+    text = re.sub(r"\.json\b", " dot jay-son", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bJSON\b", "jay-son", text)
+    text = re.sub(r"\bjson\b", "jay-son", text)
+    text = re.sub(r"\bOOP\b", "O-O-P", text)
+    text = re.sub(r"\bAPI\b", "A-P-I", text)
+    text = re.sub(r"\breq\.body\b", "request dot body", text)
+    text = re.sub(r"\breq\.params\b", "request dot params", text)
+    text = re.sub(r"\breq\.query\b", "request dot query", text)
+    text = re.sub(r"\bres\.status\b", "response dot status", text)
+    text = re.sub(r"\bres\.json\b", "response dot jay-son", text)
+    # Pronounce math operators so TTS doesn't silently drop them
+    text = re.sub(r"\(\s*([A-Za-z0-9_]+)\s*-\s*([A-Za-z0-9_]+)\s*\)\s*\*\s*([A-Za-z0-9_]+)", r"\1 minus \2, times \3", text)
+    text = re.sub(r"([A-Za-z0-9_]+)\s*-\s*1\b", r"\1 minus 1", text)
+    text = re.sub(r"\s\*\s", " times ", text)
+    text = re.sub(r"\s=\s", " equals ", text)
     return text
 
 
@@ -106,17 +121,31 @@ async def synthesize_scene(scene: dict):
     srt_path = NARRATION_DIR / f"{scene_id}.srt"
     text = clean_for_tts(scene["narration"])
 
-    communicate = edge_tts.Communicate(text, VOICE, rate=RATE)
-    submaker = edge_tts.SubMaker()
-    with open(mp3_path, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
-                submaker.feed(chunk)
-
-    srt_content = submaker.get_srt()
-    srt_path.write_text(srt_content, encoding="utf-8")
+    last_err = None
+    for attempt in range(1, 6):
+        try:
+            communicate = edge_tts.Communicate(text, VOICE, rate=RATE)
+            submaker = edge_tts.SubMaker()
+            tmp_mp3 = mp3_path.with_suffix(".mp3.tmp")
+            with open(tmp_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
+                        submaker.feed(chunk)
+            if tmp_mp3.stat().st_size == 0:
+                raise RuntimeError(f"Empty audio synthesized for {scene_id}")
+            tmp_mp3.replace(mp3_path)
+            srt_content = submaker.get_srt()
+            srt_path.write_text(srt_content, encoding="utf-8")
+            await asyncio.sleep(0.25)
+            return
+        except Exception as err:
+            last_err = err
+            wait_s = min(15, 2 * attempt)
+            print(f"  [retry {attempt}/5] {scene_id} failed ({err}); waiting {wait_s}s...")
+            await asyncio.sleep(wait_s)
+    raise last_err
 
 
 async def synthesize_all(scenes: list):

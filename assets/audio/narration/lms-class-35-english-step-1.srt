@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:06,792
+After a successful create, navigate('/material/view') redirects to the table.
+
+2
+00:00:06,742 --> 00:00:15,063
+On the Edit form, using defaultValue instead of value prefills the old data while keeping the input editable!
+

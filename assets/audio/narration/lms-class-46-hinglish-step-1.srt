@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:13,361
+tokenCheck में jwt.verify() से token जांचते हैं और TokenExpiredError आने पर is_expiry: 1 भेजते हैं ताकि frontend तुरंत logout कर सके!
+

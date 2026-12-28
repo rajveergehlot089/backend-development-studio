@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:07,276
+In Login, verify passwords with bcrypt.compare().
+
+3
+00:00:07,276 --> 00:00:17,328
+And in routes, always place tokenCheck AFTER Multer's upload.none() so req.body.token is parsed before verification!
+

@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:07,862
+A reset link with only an email parameter would let anyone hijack accounts.
+
+3
+00:00:07,862 --> 00:00:15,688
+Instead, we generate a secret crypto token with a 15-minute expiry and email it via Nodemailer.
+

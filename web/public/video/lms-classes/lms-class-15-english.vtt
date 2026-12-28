@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:13.800
+Admin tables should show the newest record first using _id descending, whereas public websites sort by order ascending with _id descending as a tie-breaker.
+
+03:50:00.100 --> 03:50:10.581
+With skip = (page - 1) * limit, Page 1 skips 0 items, Page 2 skips 15 items, and so on!
+
+06:45:36.100 --> 06:45:42.363
+Always write (page - 1) * limit so Page 1 never gets skipped!

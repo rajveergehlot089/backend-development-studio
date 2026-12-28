@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,578
+skip = (page - 1) * limit formula से Page 1 पर 0 records skip होते हैं और Page 2 पर 15 records skip होते हैं!
+

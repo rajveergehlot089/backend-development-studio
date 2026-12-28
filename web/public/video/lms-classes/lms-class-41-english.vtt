@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:06.404
+Without .populate(), you only get a raw ID string.
+
+00:00:06.404 --> 00:00:16.169
+Calling .populate('parent_category_ID', 'name') resolves the parent category's name in a single backend query!
+
+04:29:36.100 --> 04:29:47.831
+Chain .populate('parent_category_ID', 'name') onto your find() query and display v.parent_category_ID?
+
+04:29:47.781 --> 04:29:49.813
+name in React!
+
+08:20:00.100 --> 08:20:08.277
+Always store valid MongoDB ObjectIds in ref fields so .populate() never throws a CastError!

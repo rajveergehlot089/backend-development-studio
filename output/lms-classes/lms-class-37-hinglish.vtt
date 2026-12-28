@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:11.018
+जब आप 3 rows delete करते हैं, तो MongoDB से तो data हट जाता है, लेकिन React को पता नहीं चलता!
+
+00:00:11.018 --> 00:00:20.154
+इसलिए useEffect में apiStatus state डालकर उसे flip कर देने से table अपने आप refresh हो जाती है।
+
+05:36:48.100 --> 05:36:56.735
+Axios में DELETE request के साथ body भेजने में दिक्कत आती है, इसलिए bulk delete route को POST रखिए!
+
+05:36:56.685 --> 05:37:03.502
+साथ ही हमने Multer के साथ Category module और FormData upload भी शुरू किया।
+
+09:56:24.100 --> 09:56:32.284
+अगर API fail हो जाए तो selectedRecords खाली मत कीजिए ताकि user दोबारा try कर सके!

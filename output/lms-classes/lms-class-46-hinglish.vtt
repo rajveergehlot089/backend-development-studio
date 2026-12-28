@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:08.298
+Login में bcrypt.compare से password match करते हैं।
+
+00:00:08.298 --> 00:00:18.286
+और याद रखिए: routes में tokenCheck को हमेशा upload.none() के बाद लगाइए ताकि Multer पहले req.body तैयार कर दे!
+
+05:06:00.100 --> 05:06:13.361
+tokenCheck में jwt.verify() से token जांचते हैं और TokenExpiredError आने पर is_expiry: 1 भेजते हैं ताकि frontend तुरंत logout कर सके!
+
+08:48:48.100 --> 08:48:57.869
+Token expiry check करने के लिए हमेशा error.name === 'TokenExpiredError' और is_expiry: 1 का इस्तेमाल करें!

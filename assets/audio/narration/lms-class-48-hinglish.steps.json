@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Secret Token + Expiry? (One-Time Key Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "If a reset link only had ?email=user@mail.com, ANYONE could change anyone's password!\n\nInstead, forgot-password creates a secret crypto token, saves its hash + 15-minute expiry in MongoDB, and emails that one-time link via Nodemailer.",
+    "code": "// Nodemailer Gmail SMTP\nconst transporter = nodemailer.createTransport({\n  service: \"gmail\", port: 587, secure: false,\n  auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },\n});",
+    "output": "Sends secure 15-minute reset link via Gmail SMTP",
+    "narration": "नमस्ते दोस्तों! अगर reset link में सिर्फ email हो तो कोई भी किसी का account hack कर सकता है! इसलिए हम crypto से एक secret token और 15 मिनट की expiry बनाकर Gmail SMTP से भेजते हैं।",
+    "startFrame": 0,
+    "durationFrames": 559
+  },
+  {
+    "title": "Single-Use reset-password with $set & $unset",
+    "badge": "Full Code Walkthrough",
+    "explanation": "When the user submits their new password, verify hashToken(token) AND resetPasswordExpire > Date.now(). Then update the password with $set and delete the token fields with $unset so the link can never be reused!",
+    "code": "await UserModel.updateOne(\n  { _id: user._id },\n  {\n    $set: { password: hashedPassword, updated_at: Date.now() },\n    $unset: { resetPasswordToken: 1, resetPasswordExpire: 1 },\n  }\n);",
+    "output": "Password updated and reset token permanently invalidated",
+    "narration": "Password update होते ही $unset से resetPasswordToken और expiry हटा देते हैं ताकि वही link दोबारा काम न करे!",
+    "startFrame": 559,
+    "durationFrames": 310
+  },
+  {
+    "title": "Common Mistake: Leaving Reset Token Active",
+    "badge": "Mistake & Recap",
+    "explanation": "Always $unset the token after a successful reset, and note that changing your Gmail password revokes existing Gmail App Passwords!",
+    "code": "// Always include $unset: { resetPasswordToken: 1, resetPasswordExpire: 1 }",
+    "output": "One-time reset link enforced",
+    "narration": "Reset के बाद $unset लगाना न भूलें ताकि पुराना link बेकार हो जाए!",
+    "startFrame": 869,
+    "durationFrames": 228
+  }
+]

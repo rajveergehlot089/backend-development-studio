@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Next.js Over Plain React? (SSR + SEO)",
+    "badge": "Topic & Analogy",
+    "explanation": "Plain React renders an empty <div id='root'> in View Page Source — bad for Google SEO!\n\nNext.js renders full HTML on the server (SSR), gives automatic file-folder URLs (no react-router-dom), and keeps server API calls hidden from the browser Network tab!",
+    "code": "# Check Node >= 20.9, then create Next.js app:\nnpx create-next-app@latest\nnpm run dev  # runs on http://localhost:3000",
+    "output": "Full SEO-ready HTML rendered on port 3000",
+    "narration": "नमस्ते दोस्तों! Plain React में View Page Source खाली दिखता है, लेकिन Next.js server पर पूरा HTML तैयार करके भेजता है जिससे Google SEO बहुत अच्छा होता है और routing भी folders से अपने आप बन जाती है!",
+    "startFrame": 0,
+    "durationFrames": 586
+  },
+  {
+    "title": "Route Groups (website)/(admin) & Metadata Split",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Folders in parentheses like (website) and (admin) don't appear in URLs — they let Website pages have Header/Footer while Admin pages use a separate layout!\n2. Put 'export const metadata' in Server page.js, and put hooks/state in a child 'use client' component!",
+    "code": "// src/app/(website)/page.js\nimport Homepage from \"@/components/Homepage\";\nexport const metadata = { title: \"Home | Store\" };\nexport default function Page() {\n  return <Homepage />; // 'use client' lives inside Homepage.jsx\n}",
+    "output": "Clean SEO metadata + interactive React hooks together",
+    "narration": "Parentheses वाले (website) और (admin) folders URL में नहीं दिखते, लेकिन इनसे दोनों के layouts अलग रखे जा सकते हैं! और metadata हमेशा Server page.js में रखकर client component को अंदर render करते हैं।",
+    "startFrame": 586,
+    "durationFrames": 580
+  },
+  {
+    "title": "Common Mistake: 'use client' + metadata Together",
+    "badge": "Mistake & Recap",
+    "explanation": "Putting 'use client' at the top of a page.js that exports metadata throws a Next.js build error! Also use className (not class) because builds fail on console warnings.",
+    "code": "// Keep 'use client' inside child components, NOT in metadata page.js!",
+    "output": "Production build passes cleanly",
+    "narration": "एक ही file में 'use client' और metadata कभी मत लिखिए, हमेशा child component अलग रखिए!",
+    "startFrame": 1166,
+    "durationFrames": 269
+  }
+]

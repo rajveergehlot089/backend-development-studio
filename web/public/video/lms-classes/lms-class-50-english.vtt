@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:11.820
+In Next.js, [slug] matches one segment, [...slug] catches nested segments as an array, and [[...slug]] is optional.
+
+00:00:11.820 --> 00:00:19.737
+Use <Link href='...'> from 'next/link' and useParams() from 'next/navigation'.
+
+05:29:12.100 --> 05:29:28.714
+Inside src/app/, not-found.js renders custom 404s, sitemap.js lists your URLs for search engines, and robots.js disallows crawling private pages like /admin-panel and /checkout.
+
+10:07:12.100 --> 10:07:19.131
+Always use href on Next.js Link and import useParams from 'next/navigation'!

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,782
+On Edit, keep name='image' on the file input so new uploads still work, and skip the required check whenever selectedImage already holds the existing image!
+

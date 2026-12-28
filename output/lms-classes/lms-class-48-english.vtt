@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:07.862
+A reset link with only an email parameter would let anyone hijack accounts.
+
+00:00:07.862 --> 00:00:15.688
+Instead, we generate a secret crypto token with a 15-minute expiry and email it via Nodemailer.
+
+04:21:36.100 --> 04:21:46.711
+Once the password is updated with $set, $unset deletes resetPasswordToken and resetPasswordExpire so the link works only once!
+
+07:19:36.100 --> 07:19:42.493
+Always $unset the reset token after use so old links cannot be replayed!

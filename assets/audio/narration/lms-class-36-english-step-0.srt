@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:06,260
+Imagine you are on Page 3 and search for 'Cotton'.
+
+3
+00:00:06,260 --> 00:00:12,979
+If currentPage stays 3, Page 3 is empty even though 'Cotton' is on Page 1!
+
+4
+00:00:12,979 --> 00:00:18,708
+Always reset setCurrentPage(1) when a search filter changes.
+

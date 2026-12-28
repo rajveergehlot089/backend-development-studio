@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,581
+With skip = (page - 1) * limit, Page 1 skips 0 items, Page 2 skips 15 items, and so on!
+

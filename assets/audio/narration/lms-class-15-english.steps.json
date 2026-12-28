@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Sorting Order: Admin Panel vs Website",
+    "badge": "Topic & Analogy",
+    "explanation": "• Admin Panel wants newly added items at the TOP -> .sort({ _id: 'desc' }).\n• Public Website wants items in display priority -> .sort({ order: 'asc', _id: 'desc' }) (order first, newest _id breaks ties!).",
+    "code": "// Admin:   .sort({ _id: 'desc' })\n// Website: .sort({ order: 'asc', _id: 'desc' })",
+    "output": "Deterministic sorting for both portals",
+    "narration": "Hello! Admin tables should show the newest record first using _id descending, whereas public websites sort by order ascending with _id descending as a tie-breaker.",
+    "startFrame": 0,
+    "durationFrames": 414
+  },
+  {
+    "title": "Chaining .sort(), .limit() & .skip()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Default limit = 15 and page = 1. Calculate skip = (page - 1) * limit so Page 1 skips 0, Page 2 skips 15, and Page 3 skips 30!",
+    "code": "const limit = Number(req.body?.limit) || 15;\nconst page = Number(req.body?.page) || 1;\nconst skip = (page - 1) * limit;\n\nconst data = await Model.find({ deleted_at: null })\n  .select(\"name order status\")\n  .sort({ order: \"asc\", _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+    "output": "Page 1 returns items 1..15 cleanly",
+    "narration": "With skip = (page - 1) * limit, Page 1 skips 0 items, Page 2 skips 15 items, and so on!",
+    "startFrame": 414,
+    "durationFrames": 316
+  },
+  {
+    "title": "Common Mistake: page * limit",
+    "badge": "Mistake & Recap",
+    "explanation": "Writing page * limit skips Page 1 completely! Always subtract 1 from page first.",
+    "code": "// RIGHT: const skip = (page - 1) * limit;",
+    "output": "Page 1 starts at index 0",
+    "narration": "Always write (page - 1) * limit so Page 1 never gets skipped!",
+    "startFrame": 730,
+    "durationFrames": 226
+  }
+]

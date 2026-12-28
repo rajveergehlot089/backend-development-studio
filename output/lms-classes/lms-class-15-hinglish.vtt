@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:11.237
+Admin Panel में नया record हमेशा सबसे ऊपर दिखना चाहिए, इसलिए _id descending लगाते हैं।
+
+00:00:11.237 --> 00:00:21.791
+वहीं Website पर display order के हिसाब से दिखाने के लिए order ascending और tie-breaker के लिए _id descending लगाते हैं!
+
+06:04:24.100 --> 06:04:34.578
+skip = (page - 1) * limit formula से Page 1 पर 0 records skip होते हैं और Page 2 पर 15 records skip होते हैं!
+
+09:00:48.100 --> 09:00:51.645
+हमेशा (page - 1) * limit लिखिए!

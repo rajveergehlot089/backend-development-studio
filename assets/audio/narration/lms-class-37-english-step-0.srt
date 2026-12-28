@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:07,914
+When you delete rows in MongoDB, React doesn't automatically re-fetch the table.
+
+3
+00:00:07,914 --> 00:00:16,625
+Adding an apiStatus boolean to useEffect dependencies and toggling it after mutations refreshes the UI instantly!
+

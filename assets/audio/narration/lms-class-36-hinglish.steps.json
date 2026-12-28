@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Live Search + Pagination Edge Cases",
+    "badge": "Topic & Analogy",
+    "explanation": "Suppose you are on Page 3 of Materials, and you type \"Cotton\" in the search box.\n\nIf currentPage stays 3, the API skips 30 items and finds NOTHING even though \"Cotton\" exists on Page 1!\n\nFix: Always reset setCurrentPage(1) when filtering, and setTotalPages(0) if _status is false.",
+    "code": "// Live onKeyUp search\nonKeyUp={(e) => {\n  setCurrentPage(1);\n  setFilterData({ name: e.target.value });\n}}",
+    "output": "Search always starts cleanly from Page 1!",
+    "narration": "नमस्ते दोस्तों! मान लीजिए आप Page 3 पर हैं और search box में 'Cotton' लिखते हैं। अगर currentPage को वापस 1 नहीं किया, तो Page 3 पर कुछ नहीं दिखेगा! इसलिए search करते समय हमेशा setCurrentPage(1) कर दीजिए।",
+    "startFrame": 0,
+    "durationFrames": 618
+  },
+  {
+    "title": "Single & Select-All Checkboxes for Bulk Actions",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Track checked IDs in selectedRecords state ([]).\n2. singleCheckSelect(id) adds the ID if missing, or filters it out if already selected.\n3. Header Select-All checks materials.length === selectedRecords.length to select or clear every row, and disables bulk buttons when selectedRecords.length === 0!",
+    "code": "const [selectedRecords, setSelectedRecords] = useState([]);\n\nconst singleCheckSelect = (id) => {\n  setSelectedRecords((prev) =>\n    prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]\n  );\n};\n\nconst selectAllRecords = () => {\n  if (materials.length === selectedRecords.length) setSelectedRecords([]);\n  else setSelectedRecords(materials.map((v) => v._id));\n};",
+    "output": "Delete All & Change Status enable only when >= 1 row is checked",
+    "narration": "Bulk Delete और Change Status के लिए हमने selectedRecords array बनाया: एक row click करने पर वह ID add या remove होती है, और header checkbox से एक साथ सभी rows select या deselect हो जाती हैं!",
+    "startFrame": 618,
+    "durationFrames": 479
+  },
+  {
+    "title": "Common Mistake: Bulk Buttons Enabled When Empty",
+    "badge": "Mistake & Recap",
+    "explanation": "Always add disabled={selectedRecords.length === 0} on Delete All and Change Status buttons so users don't accidentally fire empty bulk API calls.",
+    "code": "<button disabled={selectedRecords.length === 0}>Delete All</button>",
+    "output": "Safe bulk action buttons",
+    "narration": "बिना कोई row चुने Delete All न दबे, इसके लिए disabled={selectedRecords.length === 0} ज़रूर लगाइए!",
+    "startFrame": 1097,
+    "durationFrames": 299
+  }
+]

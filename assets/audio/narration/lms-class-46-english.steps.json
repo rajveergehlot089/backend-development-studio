@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Login Verification & JWT Middleware Order",
+    "badge": "Topic & Analogy",
+    "explanation": "1. In Login, you can't 'decrypt' bcrypt — use await bcrypt.compare(plain, dbHash)!\n2. Put tokenCheck middleware AFTER Multer (upload.none()) so req.body.token is already parsed when tokenCheck runs!",
+    "code": "// Route order matters!\nrouter.post(\"/view-profile\", upload.none(), tokenCheck, controller.viewProfile);",
+    "output": "Multer parses body -> tokenCheck verifies JWT -> controller runs!",
+    "narration": "Hello! In Login, verify passwords with bcrypt.compare(). And in routes, always place tokenCheck AFTER Multer's upload.none() so req.body.token is parsed before verification!",
+    "startFrame": 0,
+    "durationFrames": 521
+  },
+  {
+    "title": "Handling TokenExpiredError & view-profile",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. jwt.sign({ userInfo }, secret, { expiresIn: '1h' }) sets automatic expiry.\n2. In tokenCheck, catch error.name === 'TokenExpiredError' and send is_expiry: 1 so React knows to clear localStorage and log out.\n3. In view-profile, read the user ID safely from req.decoded.userInfo._id!",
+    "code": "try {\n  const decoded = jwt.verify(req.body.token, process.env.JWT_SECRET);\n  req.decoded = decoded;\n  next();\n} catch (error) {\n  const expired = error.name === \"TokenExpiredError\";\n  return res.send({\n    _status: false,\n    is_expiry: expired ? 1 : 0,\n    _message: expired ? \"Token expired\" : \"Invalid token\",\n  });\n}",
+    "output": "Secure protected profile endpoint with clean expiry handling",
+    "narration": "tokenCheck verifies the token with jwt.verify() and returns is_expiry: 1 on TokenExpiredError so the frontend can cleanly log the user out.",
+    "startFrame": 521,
+    "durationFrames": 376
+  },
+  {
+    "title": "Common Mistake: Checking Expiry by Message Text",
+    "badge": "Mistake & Recap",
+    "explanation": "Always check error.name === 'TokenExpiredError' (and return is_expiry: 1) instead of matching message strings!",
+    "code": "// Right: if (error.name === 'TokenExpiredError') is_expiry = 1;",
+    "output": "Reliable token expiry flag",
+    "narration": "Always check error.name === 'TokenExpiredError' and return a dedicated is_expiry flag!",
+    "startFrame": 897,
+    "durationFrames": 343
+  }
+]

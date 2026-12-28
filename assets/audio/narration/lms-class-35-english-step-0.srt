@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:14,724
+Instead of hardcoding localhost:8000 in 40 Axios calls, put VITE_API_URL in your Vite .env file and read it via import.meta.env.
+
+3
+00:00:14,724 --> 00:00:18,604
+When you deploy, you only update one line!
+

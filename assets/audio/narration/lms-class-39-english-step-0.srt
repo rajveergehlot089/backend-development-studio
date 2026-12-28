@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:05,583
+Express hides server folders by default.
+
+3
+00:00:05,583 --> 00:00:15,805
+Adding server.use('/uploads', express.static('uploads')) lets your React frontend load uploaded images via URL!
+

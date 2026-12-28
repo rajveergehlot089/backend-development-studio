@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:13.552
+Adding parentCategoryID to the parent-categories useEffect dependency ensures that once details loads, even an inactive parent category is fetched and pre-selected!
+
+03:46:00.100 --> 03:46:12.053
+We rendered thumbnails with imagePath + v.image in ViewCategory and mapped out all Product schema fields directly from real e-commerce UI requirements.
+
+07:06:24.100 --> 07:06:32.107
+Always render an 'NA' fallback when v.image is empty to avoid broken image icons!

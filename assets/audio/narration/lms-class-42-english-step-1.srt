@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,053
+We rendered thumbnails with imagePath + v.image in ViewCategory and mapped out all Product schema fields directly from real e-commerce UI requirements.
+

@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:11,831
+Chain .populate('parent_category_ID', 'name') onto your find() query and display v.parent_category_ID?
+
+2
+00:00:11,781 --> 00:00:13,813
+name in React!
+

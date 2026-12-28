@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:07,873
+Use defaultValue (not value without onChange) on Edit inputs so users can type freely!
+

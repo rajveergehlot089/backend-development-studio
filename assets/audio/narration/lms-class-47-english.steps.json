@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Send JWT in Authorization Header? (VIP Wristband)",
+    "badge": "Topic & Analogy",
+    "explanation": "Putting the token inside req.body mixes authentication with form data.\n\nInstead, HTTP has a dedicated Authorization header: 'Bearer <token>' — just like wearing a VIP wristband! In checkToken middleware, split req.headers.authorization on space to grab the token cleanly.",
+    "code": "// Postman -> Authorization -> Bearer Token\nconst authHeader = req.headers.authorization || \"\";\nconst token = authHeader.split(\" \")[1];",
+    "output": "Cleanly separates auth token from req.body data",
+    "narration": "Hello! Instead of mixing your JWT token into req.body, send it in the HTTP Authorization header as 'Bearer <token>' and extract it with split(' ')[1]!",
+    "startFrame": 0,
+    "durationFrames": 428
+  },
+  {
+    "title": "Safe update-profile & change-password Validations",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. update-profile: whitelist allowField (name, email, mobile_number, gender, address), exclude self with _id: { $ne: userId }, and return .select('-password').\n2. change-password: verify currentPassword, reject if newPassword === currentPassword, match confirmPassword, hash & save!",
+    "code": "const updated = await UserModel.findOneAndUpdate(\n  { _id: req.decoded.userInfo._id },\n  { $set: dataSave },\n  { returnDocument: \"after\", runValidators: true }\n).select(\"-password\");",
+    "output": "Profile updated safely without exposing password hash",
+    "narration": "In update-profile, whitelist only editable fields and chain .select('-password') so password hashes are never returned. We also built change-password and introduced Nodemailer.",
+    "startFrame": 428,
+    "durationFrames": 419
+  },
+  {
+    "title": "Common Mistake: Passing Raw req.body to Update",
+    "badge": "Mistake & Recap",
+    "explanation": "Never pass req.body directly into findOneAndUpdate — a user could send { role_type: 'admin' }! Always whitelist fields first.",
+    "code": "// Always copy only allowField keys into dataSave!",
+    "output": "Protected against privilege escalation",
+    "narration": "Always whitelist allowed fields before calling findOneAndUpdate so users can never alter role_type!",
+    "startFrame": 847,
+    "durationFrames": 273
+  }
+]

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,560
+tokenCheck verifies the token with jwt.verify() and returns is_expiry: 1 on TokenExpiredError so the frontend can cleanly log the user out.
+

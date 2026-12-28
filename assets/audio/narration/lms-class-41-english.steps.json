@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why .populate() Beats N+1 Loops (Directory Lookup)",
+    "badge": "Topic & Analogy",
+    "explanation": "Without .populate(), Subcategory only has parent_category_ID: '675a...'.\n\nCalling a separate API for each of 15 rows in React is slow! .populate('parent_category_ID', 'name') tells Mongoose to look up all matching names in ONE clean query and return { _id, name }!",
+    "code": "// Before .populate(): parent_category_ID: '675a12...'\n// After .populate('parent_category_ID', 'name'):\n// parent_category_ID: { _id: '675a12...', name: 'Furniture' }",
+    "output": "Readable parent category name ready for React table!",
+    "narration": "Hello! Without .populate(), you only get a raw ID string. Calling .populate('parent_category_ID', 'name') resolves the parent category's name in a single backend query!",
+    "startFrame": 0,
+    "durationFrames": 485
+  },
+  {
+    "title": "Using .populate() in Subcategory View Controller",
+    "badge": "Full Code Walkthrough",
+    "explanation": "Chain .populate('parent_category_ID', 'name') right onto SubcategoryModel.find(condition) before .sort(), .limit(), and .skip()!",
+    "code": "const data = await SubcategoryModel.find(condition)\n  .populate(\"parent_category_ID\", \"name\")\n  .sort({ _id: \"desc\" })\n  .limit(limit)\n  .skip(skip);",
+    "output": "Returns subcategories with populated parent category names",
+    "narration": "Chain .populate('parent_category_ID', 'name') onto your find() query and display v.parent_category_ID?.name in React!",
+    "startFrame": 485,
+    "durationFrames": 415
+  },
+  {
+    "title": "Common Mistake: Invalid ObjectId in Ref Field",
+    "badge": "Mistake & Recap",
+    "explanation": "If you inserted dummy test text like 'test123' into parent_category_ID, .populate() will fail with a CastError — always store real ObjectIds!",
+    "code": "// Always store valid 24-char MongoDB ObjectIds in ref fields!",
+    "output": "Populate runs without CastError",
+    "narration": "Always store valid MongoDB ObjectIds in ref fields so .populate() never throws a CastError!",
+    "startFrame": 900,
+    "durationFrames": 283
+  }
+]

@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,107
+Always render an 'NA' fallback when v.image is empty to avoid broken image icons!
+

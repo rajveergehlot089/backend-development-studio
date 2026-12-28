@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:13,552
+Adding parentCategoryID to the parent-categories useEffect dependency ensures that once details loads, even an inactive parent category is fetched and pre-selected!
+

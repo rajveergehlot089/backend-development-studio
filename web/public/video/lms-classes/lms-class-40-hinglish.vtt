@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:15.438
+Update करते समय अगर आप सिर्फ order बदलें और नाम वही रहे, तो _id: { $ne: id } लगाए बिना API कहेगी कि नाम पहले से मौजूद है!
+
+00:00:15.438 --> 00:00:22.461
+और Mongoose में update पर validation चलाने के लिए runValidators: true ज़रूरी है।
+
+06:15:12.100 --> 06:15:23.905
+Subcategory को Category से जोड़ने के लिए schema में ref: 'categories' लगाया और dropdown के लिए बिना pagination वाली parent-categories API बनाई!
+
+09:34:00.100 --> 09:34:07.343
+Code copy करते समय Model का import ज़रूर check करें ताकि data सही collection में जाए!

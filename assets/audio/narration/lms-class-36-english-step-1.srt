@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:16,245
+For bulk actions, selectedRecords stores checked row IDs: singleCheckSelect toggles one ID, selectAllRecords selects or clears all visible rows, and bulk buttons stay disabled when selectedRecords is empty!
+
