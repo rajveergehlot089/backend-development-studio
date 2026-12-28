@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Schema Validators (Form Rules Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Before saving a form, Mongoose can automatically check:\n• required: true (cannot be blank)\n• minLength / maxLength (between 4 and 15 letters)\n• enum: ['admin', 'user'] (only allowed choices)\n• default: ... (automatic fallback value!)",
+    "code": "const categorySchema = new mongoose.Schema({\n  name: { type: String, required: true, minLength: 4, maxLength: 15 },\n  role: { type: String, enum: [\"admin\", \"user\", \"super admin\"], default: \"user\" },\n  order: { type: Number, default: 1 },\n  status: { type: Boolean, default: true },\n  deleted_at: { type: Date, default: null },\n});",
+    "output": "Rejects invalid data automatically before saving!",
+    "narration": "Hello! Mongoose lets you enforce rules right inside the Schema — required, minLength, maxLength, enum, and default — alongside the 5 standard fields: order, status, created_at, updated_at, and deleted_at.",
+    "startFrame": 0,
+    "durationFrames": 598
+  },
+  {
+    "title": "Faster View APIs with .select()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "In a view API, don't send created_at, updated_at, and __v if the table only needs name, order, and status! Chain .select('name order status') to keep responses light and fast.",
+    "code": "const rows = await CategoryModel.find({ deleted_at: null })\n  .select(\"name order status\");",
+    "output": "[{ _id: '...', name: 'Mens', order: 1, status: true }]",
+    "narration": "Chaining .select('name order status') omits unused fields and keeps your API payloads fast.",
+    "startFrame": 598,
+    "durationFrames": 240
+  },
+  {
+    "title": "Common Mistake: Sending Heavy Unused Fields",
+    "badge": "Mistake & Recap",
+    "explanation": "Always use .select(...) on list/dropdown APIs so passwords or internal timestamps are never exposed unnecessarily.",
+    "code": "// Always pick only needed fields with .select('name order status')",
+    "output": "Clean, lightweight JSON",
+    "narration": "Always use .select() to return only the fields your UI actually needs!",
+    "startFrame": 838,
+    "durationFrames": 222
+  }
+]

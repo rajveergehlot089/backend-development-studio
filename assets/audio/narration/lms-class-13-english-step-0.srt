@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:12,211
+A Schema is the blueprint describing field types, and a Model is the factory built from that blueprint that creates and saves documents in MongoDB.
+

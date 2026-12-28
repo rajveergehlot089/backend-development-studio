@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:19,906
+Mongoose lets you enforce rules right inside the Schema — required, minLength, maxLength, enum, and default — alongside the 5 standard fields: order, status, created_at, updated_at, and deleted_at.
+

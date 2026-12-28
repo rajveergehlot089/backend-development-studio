@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:08.852
+EJS works like a template with placeholders such as <%= user %>.
+
+00:00:08.852 --> 00:00:15.831
+Express fills in live server values and sends ready-to-render HTML straight to the browser.
+
+04:24:00.100 --> 04:24:12.886
+After setting view engine to 'ejs', res.render() serves dynamic HTML on /welcome while res.json() serves API data on /api/info.
+
+07:58:00.100 --> 07:58:08.342
+Always place your .ejs templates inside the 'views/' folder so Express finds them automatically!

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why exports.destroy & Soft Delete?",
+    "badge": "Topic & Analogy",
+    "explanation": "1. In JavaScript, 'delete' is a reserved keyword, so we name our controller function 'destroy'.\n2. Permanent deleteOne() erases data forever! Soft Delete uses updateOne({ $set: { deleted_at: Date.now() } }) so deleted items stay in the database like a Recycle Bin.",
+    "code": "// Hard delete: db.collection('materials').deleteOne({ _id })\n// Soft delete: db.collection('materials').updateOne({ _id }, { $set: { deleted_at: Date.now() } })",
+    "output": "Soft-deleted items remain recoverable!",
+    "narration": "नमस्ते दोस्तों! JavaScript में 'delete' एक reserved word है, इसलिए controller function का नाम destroy रखते हैं। और permanent delete की जगह Soft Delete में हम deleted_at timestamp set करते हैं ताकि data Recycle Bin की तरह सुरक्षित रहे!",
+    "startFrame": 0,
+    "durationFrames": 638
+  },
+  {
+    "title": "All 5 CRUD Operations with Native Driver",
+    "badge": "Full Code Walkthrough",
+    "explanation": "• create: insertOne(req.body)\n• view: find().toArray()\n• details: findOne({ _id })\n• update: updateOne({ _id }, { $set: req.body })\n• destroy: deleteOne(...) and check result.deletedCount > 0!",
+    "code": "exports.destroy = async (req, res) => {\n  const db = await dbConnection();\n  const result = await db.collection(\"materials\").deleteOne({ name: req.body.name });\n  return res.send({\n    _status: result.deletedCount > 0,\n    _message: result.deletedCount > 0 ? \"Deleted\" : \"Not found\",\n    _data: result,\n  });\n};",
+    "output": "{ _status: true, _message: 'Deleted', _data: { deletedCount: 1 } }",
+    "narration": "यहाँ destroy में deleteOne के बाद result.deletedCount > 0 check करके साफ response भेजा गया है।",
+    "startFrame": 638,
+    "durationFrames": 274
+  },
+  {
+    "title": "Common Mistake: Checking .length on findOne()",
+    "badge": "Mistake & Recap",
+    "explanation": "find() returns an array (has .length), while findOne() returns a single object or null (no .length)! Check 'if (result)' instead.",
+    "code": "// WRONG: if (singleItem.length > 0)\n// RIGHT: if (singleItem)",
+    "output": "Safe single-record null check",
+    "narration": "findOne() हमेशा एक object या null लौटाता है, इसलिए उस पर .length मत लगाइए!",
+    "startFrame": 912,
+    "durationFrames": 269
+  }
+]

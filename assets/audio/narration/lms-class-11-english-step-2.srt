@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,342
+Always place your .ejs templates inside the 'views/' folder so Express finds them automatically!
+

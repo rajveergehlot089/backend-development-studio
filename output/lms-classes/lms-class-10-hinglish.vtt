@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:10.283
+JavaScript में 'delete' एक reserved word है, इसलिए controller function का नाम destroy रखते हैं।
+
+00:00:10.283 --> 00:00:21.198
+और permanent delete की जगह Soft Delete में हम deleted_at timestamp set करते हैं ताकि data Recycle Bin की तरह सुरक्षित रहे!
+
+05:54:24.100 --> 05:54:33.109
+यहाँ destroy में deleteOne के बाद result.deletedCount > 0 check करके साफ response भेजा गया है।
+
+08:26:24.100 --> 08:26:31.743
+findOne() हमेशा एक object या null लौटाता है, इसलिए उस पर .length मत लगाइए!

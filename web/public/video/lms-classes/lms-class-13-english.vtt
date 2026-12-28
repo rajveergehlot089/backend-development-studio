@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:12.211
+A Schema is the blueprint describing field types, and a Model is the factory built from that blueprint that creates and saves documents in MongoDB.
+
+03:23:36.100 --> 03:23:48.157
+Inside the controller, creating new DefaultModel(req.body) and awaiting data.save() inserts the validated document into MongoDB.
+
+06:45:36.100 --> 06:45:46.308
+new Model(req.body) only creates an object in memory — always call .save() to persist it to MongoDB!

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:19.906
+Mongoose lets you enforce rules right inside the Schema — required, minLength, maxLength, enum, and default — alongside the 5 standard fields: order, status, created_at, updated_at, and deleted_at.
+
+05:32:00.100 --> 05:32:08.042
+Chaining .select('name order status') omits unused fields and keeps your API payloads fast.
+
+07:45:12.100 --> 07:45:18.258
+Always use .select() to return only the fields your UI actually needs!

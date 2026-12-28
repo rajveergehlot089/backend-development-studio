@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:10.103
+बड़े projects में Mongoose हमें strict Schema, validation, और एक central connection देता है।
+
+00:00:10.103 --> 00:00:18.376
+और src/ को admin, app, और website में बाँटने से पूरा project बिल्कुल साफ-सुथरा रहता है!
+
+05:07:12.100 --> 05:07:23.261
+यहाँ mongoose.connect() से local या Atlas cloud database connect करते हैं, और .then() में 'MongoDB Connected' print होता है!
+
+08:15:12.100 --> 08:15:21.856
+अगर Atlas connect न हो, तो Network Access में 0.0.0.0/0 IP allow करना मत भूलिए!

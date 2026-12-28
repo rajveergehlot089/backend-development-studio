@@ -2158,5 +2158,185 @@
         "narrationEnglish": "Always check error.name === 'TokenExpiredError' and return a dedicated is_expiry flag!"
       }
     ]
+  },
+  {
+    "id": "lms-class-47",
+    "number": 47,
+    "title": "Class 24-Dec-2026 | Auth Header, Profile Update & Change Password",
+    "moduleRef": "Class 24-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 47 यानी 24 December 2026 में हम Authorization Bearer header, safe update-profile, change-password, और Nodemailer का intro सीखेंगे।",
+    "codeSnippet": "const token = (req.headers.authorization || \"\").split(\" \")[1];\nconst updated = await UserModel.findOneAndUpdate(\n  { _id: req.decoded.userInfo._id },\n  { $set: dataSave },\n  { returnDocument: \"after\", runValidators: true }\n).select(\"-password\");",
+    "expectedOutput": "Reads Bearer token from headers and safely updates whitelisted profile fields",
+    "keyTakeaways": [
+      "Send JWT in HTTP Authorization: Bearer <token> header instead of req.body.",
+      "Whitelist editable fields in update-profile so role_type and password can never be overwritten.",
+      "Use .select('-password') so hashed passwords are never returned to the frontend."
+    ],
+    "commonMistake": "Allowing req.body directly into updateOne without whitelisting, letting users overwrite role_type.",
+    "task": "Enable Gmail 2-Step Verification and generate a Gmail App Password for forgot-password testing.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Send JWT in Authorization Header? (VIP Wristband)",
+        "explanation": "Putting the token inside req.body mixes authentication with form data.\n\nInstead, HTTP has a dedicated Authorization header: 'Bearer <token>' — just like wearing a VIP wristband! In checkToken middleware, split req.headers.authorization on space to grab the token cleanly.",
+        "code": "// Postman -> Authorization -> Bearer Token\nconst authHeader = req.headers.authorization || \"\";\nconst token = authHeader.split(\" \")[1];",
+        "output": "Cleanly separates auth token from req.body data",
+        "narration": "नमस्ते दोस्तों! Token को बार-बार req.body में भेजने की जगह HTTP के Authorization header में 'Bearer token' की तरह भेजना सबसे साफ तरीका है — बिल्कुल किसी VIP wristband की तरह!",
+        "narrationEnglish": "Hello! Instead of mixing your JWT token into req.body, send it in the HTTP Authorization header as 'Bearer <token>' and extract it with split(' ')[1]!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Safe update-profile & change-password Validations",
+        "explanation": "1. update-profile: whitelist allowField (name, email, mobile_number, gender, address), exclude self with _id: { $ne: userId }, and return .select('-password').\n2. change-password: verify currentPassword, reject if newPassword === currentPassword, match confirmPassword, hash & save!",
+        "code": "const updated = await UserModel.findOneAndUpdate(\n  { _id: req.decoded.userInfo._id },\n  { $set: dataSave },\n  { returnDocument: \"after\", runValidators: true }\n).select(\"-password\");",
+        "output": "Profile updated safely without exposing password hash",
+        "narration": "update-profile में सिर्फ allowed fields ही update करने देते हैं और .select('-password') से password छुपा लेते हैं! फिर change-password और Nodemailer email setup समझा।",
+        "narrationEnglish": "In update-profile, whitelist only editable fields and chain .select('-password') so password hashes are never returned. We also built change-password and introduced Nodemailer."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Passing Raw req.body to Update",
+        "explanation": "Never pass req.body directly into findOneAndUpdate — a user could send { role_type: 'admin' }! Always whitelist fields first.",
+        "code": "// Always copy only allowField keys into dataSave!",
+        "output": "Protected against privilege escalation",
+        "narration": "कभी भी सीधा req.body update में मत डालिए, हमेशा allowed fields की list बनाइए!",
+        "narrationEnglish": "Always whitelist allowed fields before calling findOneAndUpdate so users can never alter role_type!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-48",
+    "number": 48,
+    "title": "Class 25-Dec-2026 | Forgot & Reset Password with Nodemailer",
+    "moduleRef": "Class 25-Dec-2026",
+    "narration": "स्वागत है Class 48 यानी 25 December 2026 में! आज हम Nodemailer, Gmail App Password, crypto reset tokens, और $unset से single-use reset-password सीखेंगे।",
+    "codeSnippet": "await UserModel.updateOne(\n  { _id: user._id },\n  {\n    $set: { password: hashedPassword, updated_at: Date.now() },\n    $unset: { resetPasswordToken: 1, resetPasswordExpire: 1 },\n  }\n);",
+    "expectedOutput": "Emails a 15-min reset link and clears the token after one use",
+    "keyTakeaways": [
+      "Configure Nodemailer with Gmail SMTP (port 587) and an App Password stored in .env.",
+      "Store hashed resetPasswordToken + 15-minute resetPasswordExpire timestamp in MongoDB.",
+      "Use $unset on resetPasswordToken & resetPasswordExpire after reset so links cannot be reused."
+    ],
+    "commonMistake": "Resetting a password using only ?email= in the URL without a secret token — anyone could hijack accounts!",
+    "task": "Test forgot-password and reset-password with RESET_PASSWORD_URL in .env.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Secret Token + Expiry? (One-Time Key Analogy)",
+        "explanation": "If a reset link only had ?email=user@mail.com, ANYONE could change anyone's password!\n\nInstead, forgot-password creates a secret crypto token, saves its hash + 15-minute expiry in MongoDB, and emails that one-time link via Nodemailer.",
+        "code": "// Nodemailer Gmail SMTP\nconst transporter = nodemailer.createTransport({\n  service: \"gmail\", port: 587, secure: false,\n  auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },\n});",
+        "output": "Sends secure 15-minute reset link via Gmail SMTP",
+        "narration": "नमस्ते दोस्तों! अगर reset link में सिर्फ email हो तो कोई भी किसी का account hack कर सकता है! इसलिए हम crypto से एक secret token और 15 मिनट की expiry बनाकर Gmail SMTP से भेजते हैं।",
+        "narrationEnglish": "Hello! A reset link with only an email parameter would let anyone hijack accounts. Instead, we generate a secret crypto token with a 15-minute expiry and email it via Nodemailer."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Single-Use reset-password with $set & $unset",
+        "explanation": "When the user submits their new password, verify hashToken(token) AND resetPasswordExpire > Date.now(). Then update the password with $set and delete the token fields with $unset so the link can never be reused!",
+        "code": "await UserModel.updateOne(\n  { _id: user._id },\n  {\n    $set: { password: hashedPassword, updated_at: Date.now() },\n    $unset: { resetPasswordToken: 1, resetPasswordExpire: 1 },\n  }\n);",
+        "output": "Password updated and reset token permanently invalidated",
+        "narration": "Password update होते ही $unset से resetPasswordToken और expiry हटा देते हैं ताकि वही link दोबारा काम न करे!",
+        "narrationEnglish": "Once the password is updated with $set, $unset deletes resetPasswordToken and resetPasswordExpire so the link works only once!"
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: Leaving Reset Token Active",
+        "explanation": "Always $unset the token after a successful reset, and note that changing your Gmail password revokes existing Gmail App Passwords!",
+        "code": "// Always include $unset: { resetPasswordToken: 1, resetPasswordExpire: 1 }",
+        "output": "One-time reset link enforced",
+        "narration": "Reset के बाद $unset लगाना न भूलें ताकि पुराना link बेकार हो जाए!",
+        "narrationEnglish": "Always $unset the reset token after use so old links cannot be replayed!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-49",
+    "number": 49,
+    "title": "Class 26-Dec-2026 | Next.js Intro, App Router & Route Groups",
+    "moduleRef": "Class 26-Dec-2026",
+    "narration": "नमस्ते दोस्तों! Class 49 यानी 26 December 2026 से हम Next.js शुरू कर रहे हैं — जहाँ file-based routing, SSR, और SEO metadata built-in मिलता है!",
+    "codeSnippet": "// src/app/(website)/page.js (Server Component)\nimport Homepage from \"@/components/Homepage\";\nexport const metadata = { title: \"Home | My Store\", description: \"Shop online\" };\nexport default function Page() { return <Homepage />; }",
+    "expectedOutput": "Renders SEO metadata on server and interactive UI via client components",
+    "keyTakeaways": [
+      "Next.js gives file-system routing, per-page metadata, and Server-Side Rendering (SSR).",
+      "Use Route Groups (website) and (admin) to apply different layouts without changing URLs.",
+      "Keep page.js as a Server Component for metadata, rendering 'use client' child components."
+    ],
+    "commonMistake": "Adding 'use client' directly in page.js alongside export const metadata — Next.js forbids both in one file!",
+    "task": "Set up a Next.js App Router project with (website), (admin), and CommonLayout ({ children }).",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Why Next.js Over Plain React? (SSR + SEO)",
+        "explanation": "Plain React renders an empty <div id='root'> in View Page Source — bad for Google SEO!\n\nNext.js renders full HTML on the server (SSR), gives automatic file-folder URLs (no react-router-dom), and keeps server API calls hidden from the browser Network tab!",
+        "code": "# Check Node >= 20.9, then create Next.js app:\nnpx create-next-app@latest\nnpm run dev  # runs on http://localhost:3000",
+        "output": "Full SEO-ready HTML rendered on port 3000",
+        "narration": "नमस्ते दोस्तों! Plain React में View Page Source खाली दिखता है, लेकिन Next.js server पर पूरा HTML तैयार करके भेजता है जिससे Google SEO बहुत अच्छा होता है और routing भी folders से अपने आप बन जाती है!",
+        "narrationEnglish": "Hello! Plain React shows an empty root div in View Source, whereas Next.js renders full HTML on the server for strong SEO, gives automatic folder-based routing, and includes per-page metadata!"
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Route Groups (website)/(admin) & Metadata Split",
+        "explanation": "1. Folders in parentheses like (website) and (admin) don't appear in URLs — they let Website pages have Header/Footer while Admin pages use a separate layout!\n2. Put 'export const metadata' in Server page.js, and put hooks/state in a child 'use client' component!",
+        "code": "// src/app/(website)/page.js\nimport Homepage from \"@/components/Homepage\";\nexport const metadata = { title: \"Home | Store\" };\nexport default function Page() {\n  return <Homepage />; // 'use client' lives inside Homepage.jsx\n}",
+        "output": "Clean SEO metadata + interactive React hooks together",
+        "narration": "Parentheses वाले (website) और (admin) folders URL में नहीं दिखते, लेकिन इनसे दोनों के layouts अलग रखे जा सकते हैं! और metadata हमेशा Server page.js में रखकर client component को अंदर render करते हैं।",
+        "narrationEnglish": "Route groups like (website) and (admin) stay hidden from URLs while giving each section its own layout. Keep metadata in Server page.js and render your 'use client' component inside it."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: 'use client' + metadata Together",
+        "explanation": "Putting 'use client' at the top of a page.js that exports metadata throws a Next.js build error! Also use className (not class) because builds fail on console warnings.",
+        "code": "// Keep 'use client' inside child components, NOT in metadata page.js!",
+        "output": "Production build passes cleanly",
+        "narration": "एक ही file में 'use client' और metadata कभी मत लिखिए, हमेशा child component अलग रखिए!",
+        "narrationEnglish": "Never mix 'use client' and export const metadata in the same file — keep client hooks inside child components!"
+      }
+    ]
+  },
+  {
+    "id": "lms-class-50",
+    "number": 50,
+    "title": "Class 28-Dec-2026 | Next.js Link, 404, Dynamic Routes & SEO",
+    "moduleRef": "Class 28-Dec-2026",
+    "narration": "स्वागत है Class 50 यानी 28 December 2026 में! आज हम next/link, custom not-found.js, dynamic [slug] / [...slug], और sitemap.js / robots.js सीखेंगे।",
+    "codeSnippet": "export default function robots() {\n  return {\n    rules: { userAgent: \"*\", allow: \"/\", disallow: [\"/admin-panel\", \"/checkout\"] },\n    sitemap: \"https://example.com/sitemap.xml\",\n  };\n}",
+    "expectedOutput": "Dynamic SEO sitemap & robots.txt blocking private admin/checkout routes",
+    "keyTakeaways": [
+      "Use <Link href='/blogs'> from 'next/link' (not 'to') and custom src/app/not-found.js.",
+      "Read dynamic URL segments in client components with useParams() from 'next/navigation'.",
+      "Add dynamic sitemap.js and robots.js in src/app/ to guide search engine crawlers."
+    ],
+    "commonMistake": "Using React Router's <Link to='...'> or forgetting to disallow /admin-panel in robots.js.",
+    "task": "Convert the Tailwind Blog HTML template into Next.js with Route Groups, next/link, not-found.js, sitemap.js, and robots.js.",
+    "steps": [
+      {
+        "badge": "Topic & Analogy",
+        "title": "Dynamic Routing: [slug] vs [...slug] vs [[...slug]]",
+        "explanation": "• [slug]/page.js -> matches 1 segment (/blogs/post-1)\n• [...slug]/page.js -> catch-all array (/blogs/2026/tech/post-1)\n• [[...slug]]/page.js -> optional catch-all (matches /blogs AND /blogs/tech)\n\nIn a 'use client' component, read them with useParams() from 'next/navigation'!",
+        "code": "\"use client\";\nimport { useParams } from \"next/navigation\";\nimport Link from \"next/link\";\n\nconst params = useParams(); // params.slug\n<Link href=\"/blogs\">All Blogs</Link>",
+        "output": "Seamless client navigation + dynamic URL params",
+        "narration": "नमस्ते दोस्तों! Next.js में [slug] एक segment के लिए, [...slug] कई segments के array के लिए, और [[...slug]] optional path के लिए होता है। और navigation के लिए next/link में to की जगह href लिखते हैं!",
+        "narrationEnglish": "Hello! In Next.js, [slug] matches one segment, [...slug] catches nested segments as an array, and [[...slug]] is optional. Use <Link href='...'> from 'next/link' and useParams() from 'next/navigation'."
+      },
+      {
+        "badge": "Full Code Walkthrough",
+        "title": "Custom 404 (not-found.js), sitemap.js & robots.js",
+        "explanation": "1. Create src/app/not-found.js for a styled 404 page.\n2. sitemap.js returns URLs with priority (1.0 homepage, 0.8 static, 0.5 dynamic).\n3. robots.js blocks Google from indexing /admin-panel, /view-profile, and /checkout!",
+        "code": "export default function robots() {\n  return {\n    rules: {\n      userAgent: \"*\",\n      allow: \"/\",\n      disallow: [\"/admin-panel\", \"/view-profile\", \"/change-password\", \"/checkout\"],\n    },\n    sitemap: \"https://example.com/sitemap.xml\",\n  };\n}",
+        "output": "Automatic /sitemap.xml and /robots.txt generated by Next.js",
+        "narration": "src/app/ में not-found.js से 404 page, sitemap.js से Google के लिए सभी URLs, और robots.js से admin-panel व checkout जैसे private pages को crawl होने से रोकते हैं!",
+        "narrationEnglish": "Inside src/app/, not-found.js renders custom 404s, sitemap.js lists your URLs for search engines, and robots.js disallows crawling private pages like /admin-panel and /checkout."
+      },
+      {
+        "badge": "Mistake & Recap",
+        "title": "Common Mistake: React Router 'to' Prop in Next.js",
+        "explanation": "In Next.js <Link>, the prop is href='/blogs' (NOT to='/blogs'), and useParams comes from 'next/navigation' (NOT 'react-router-dom')!",
+        "code": "// RIGHT: import Link from 'next/link'; <Link href=\"/blogs\">Blogs</Link>",
+        "output": "Zero build errors on navigation",
+        "narration": "Next.js में Link पर हमेशा href लगाइए और useParams को next/navigation से import कीजिए!",
+        "narrationEnglish": "Always use href on Next.js Link and import useParams from 'next/navigation'!"
+      }
+    ]
   }
 ]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Schema vs Model (Blueprint vs Factory Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "• Schema = Blueprint (says every product needs a String 'name' and Number 'price').\n• Model = Factory built from that blueprint that actually creates and saves documents in MongoDB!",
+    "code": "const defaultSchema = new mongoose.Schema({ name: String, price: Number });\nconst DefaultModel = mongoose.model(\"defaults\", defaultSchema);",
+    "output": "Model bound to 'defaults' collection in MongoDB",
+    "narration": "Hello! A Schema is the blueprint describing field types, and a Model is the factory built from that blueprint that creates and saves documents in MongoDB.",
+    "startFrame": 0,
+    "durationFrames": 366
+  },
+  {
+    "title": "6 Standard Routes + Inserting with .save()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Define 6 modular routes using express.Router(): /create, /view, /details/:id, /update/:id, /change-status, /delete.\n2. In create(), pass req.body into new DefaultModel(req.body) and call await data.save()!",
+    "code": "exports.create = async (req, res) => {\n  const data = new DefaultModel(req.body);\n  const result = await data.save();\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "{ _status: true, _data: { name: 'Toy', price: 499, _id: '...', __v: 0 } }",
+    "narration": "Inside the controller, creating new DefaultModel(req.body) and awaiting data.save() inserts the validated document into MongoDB.",
+    "startFrame": 366,
+    "durationFrames": 364
+  },
+  {
+    "title": "Common Mistake: Forgetting .save()",
+    "badge": "Mistake & Recap",
+    "explanation": "new Model(req.body) only creates a JS object in memory — it does NOT write to MongoDB until you call await data.save()!",
+    "code": "// WRONG: const data = new DefaultModel(req.body); (never saved!)\n// RIGHT: const result = await data.save();",
+    "output": "Document persisted to MongoDB",
+    "narration": "new Model(req.body) only creates an object in memory — always call .save() to persist it to MongoDB!",
+    "startFrame": 730,
+    "durationFrames": 344
+  }
+]

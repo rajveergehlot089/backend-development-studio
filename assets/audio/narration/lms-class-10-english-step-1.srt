@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:10,412
+In destroy, we check result.deletedCount > 0 after deleteOne() to report whether a matching document was actually removed.
+

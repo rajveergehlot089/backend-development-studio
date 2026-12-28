@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:09,109
+यहाँ destroy में deleteOne के बाद result.deletedCount > 0 check करके साफ response भेजा गया है।
+

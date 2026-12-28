@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,886
+After setting view engine to 'ejs', res.render() serves dynamic HTML on /welcome while res.json() serves API data on /api/info.
+

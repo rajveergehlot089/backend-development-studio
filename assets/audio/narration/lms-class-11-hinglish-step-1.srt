@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,408
+app.set('view engine', 'ejs') लगाने के बाद res.render() HTML भेजता है और res.json() API data भेजता है!
+

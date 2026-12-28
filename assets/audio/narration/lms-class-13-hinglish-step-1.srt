@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,158
+Controller में new DefaultModel(req.body) बनाकर await data.save() चलाते ही document MongoDB में save हो जाता है!
+

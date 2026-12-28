@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:16,833
+In larger projects, Mongoose gives us strict schemas, built-in validation, and a single centralized connection, while organizing src/ into admin, app, and website folders keeps everything scalable.
+

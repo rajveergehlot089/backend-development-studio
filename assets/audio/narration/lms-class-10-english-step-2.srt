@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:08,863
+findOne() returns an object or null, never an array — check 'if (result)' instead of '.length'!
+

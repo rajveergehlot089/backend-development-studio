@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:02,137
+नमस्ते दोस्तों!
+
+2
+00:00:02,087 --> 00:00:11,211
+Mongoose में हम Schema के अंदर ही rules लगा सकते हैं — जैसे required, minLength, maxLength, enum, और default!
+
+3
+00:00:11,211 --> 00:00:23,608
+साथ ही हर schema में order, status, created_at, updated_at, और deleted_at यह 5 standard fields रखते हैं।
+

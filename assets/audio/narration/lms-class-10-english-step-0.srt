@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:09,320
+Because 'delete' is a reserved keyword in JavaScript, we name the controller function 'destroy'.
+
+3
+00:00:09,320 --> 00:00:17,745
+And unlike permanent deleteOne(), Soft Delete sets a deleted_at timestamp so records remain recoverable.
+

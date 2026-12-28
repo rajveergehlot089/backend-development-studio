@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:12,157
+Inside the controller, creating new DefaultModel(req.body) and awaiting data.save() inserts the validated document into MongoDB.
+

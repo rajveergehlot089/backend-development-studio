@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Why Upgrade to Mongoose + Full MVC Folders?",
+    "badge": "Topic & Analogy",
+    "explanation": "In big e-commerce apps, raw MongoDB queries become repetitive and lack validation.\n\nMongoose connects ONCE in server.js/config and gives us strict Schemas, automatic validation, and clean Models — while splitting src/ into admin/, app/, and website/ keeps every team's code organized!",
+    "code": "// src/\n//   config/      -> database.js\n//   models/      -> material.js, category.js\n//   controllers/ -> admin/, app/, website/\n//   routes/      -> admin/, app/, website/\n//   middleware/  -> admin/, app/, website/",
+    "output": "Production-ready MVC folder structure",
+    "narration": "Hello! In larger projects, Mongoose gives us strict schemas, built-in validation, and a single centralized connection, while organizing src/ into admin, app, and website folders keeps everything scalable.",
+    "startFrame": 0,
+    "durationFrames": 505
+  },
+  {
+    "title": "Connecting with mongoose.connect() & MongoDB Atlas",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Install mongoose: npm i mongoose.\n2. Call mongoose.connect(url).then(...).catch(...).\n3. On MongoDB Atlas (cloud M0 cluster), allow IP 0.0.0.0/0 in Network Access so your laptop can connect!",
+    "code": "const mongoose = require(\"mongoose\");\n\nmongoose\n  .connect(\"mongodb://localhost:27017/mongoose_db\")\n  .then(() => console.log(\"MongoDB Connected\"))\n  .catch((err) => console.log(\"Connection failed:\", err));",
+    "output": "MongoDB Connected",
+    "narration": "Here mongoose.connect() connects to your local or Atlas cloud database and logs 'MongoDB Connected' once ready.",
+    "startFrame": 505,
+    "durationFrames": 282
+  },
+  {
+    "title": "Common Mistake: Atlas IP Whitelist",
+    "badge": "Mistake & Recap",
+    "explanation": "If MongoDB Atlas times out, open Network Access in Atlas and add 0.0.0.0/0 (Allow Access from Anywhere) for development!",
+    "code": "// MongoDB Atlas -> Network Access -> Add IP: 0.0.0.0/0",
+    "output": "Atlas connection succeeds",
+    "narration": "If Atlas connections time out, remember to whitelist 0.0.0.0/0 in MongoDB Atlas Network Access!",
+    "startFrame": 787,
+    "durationFrames": 374
+  }
+]

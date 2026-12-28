@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:16.833
+In larger projects, Mongoose gives us strict schemas, built-in validation, and a single centralized connection, while organizing src/ into admin, app, and website folders keeps everything scalable.
+
+04:40:48.100 --> 04:40:57.422
+Here mongoose.connect() connects to your local or Atlas cloud database and logs 'MongoDB Connected' once ready.
+
+07:17:12.100 --> 07:17:23.284
+If Atlas connections time out, remember to whitelist 0.0.0.0/0 in MongoDB Atlas Network Access!

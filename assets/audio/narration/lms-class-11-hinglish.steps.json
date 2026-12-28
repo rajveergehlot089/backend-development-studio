@@ -1,0 +1,32 @@
+[
+  {
+    "title": "What Is EJS? (Mail-Merge Letter Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "Think of EJS like a certificate template with blanks like <%= user %>.\n\nWhen someone visits /welcome, Express fills in the blanks with server data ({ title, user }) and sends a complete HTML page to the browser!",
+    "code": "<!-- views/index.ejs -->\n<h1><%= title %></h1>\n<p>Welcome, <%= user %>!</p>",
+    "output": "<h1>WsCube Backend</h1><p>Welcome, Rajveer!</p>",
+    "narration": "नमस्ते दोस्तों! EJS बिल्कुल एक certificate template जैसा है जिसमें <%= user %> जैसी खाली जगह होती है — server उसमें असली नाम भरकर पूरा HTML page browser को भेज देता है!",
+    "startFrame": 0,
+    "durationFrames": 546
+  },
+  {
+    "title": "Serving Both HTML Views & JSON APIs",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Install ejs: npm i ejs.\n2. Configure app.set('view engine', 'ejs').\n3. Call res.render('index', data) for HTML pages, and res.json(...) for /api/* endpoints!",
+    "code": "app.set(\"view engine\", \"ejs\");\napp.get(\"/welcome\", (req, res) => {\n  res.render(\"index\", { title: \"WsCube Backend\", user: \"Rajveer\" });\n});\napp.get(\"/api/info\", (req, res) => {\n  res.json({ status: true, engine: \"EJS\" });\n});",
+    "output": "HTML on /welcome | JSON on /api/info",
+    "narration": "app.set('view engine', 'ejs') लगाने के बाद res.render() HTML भेजता है और res.json() API data भेजता है!",
+    "startFrame": 546,
+    "durationFrames": 372
+  },
+  {
+    "title": "Common Mistake: Wrong Folder Name",
+    "badge": "Mistake & Recap",
+    "explanation": "Express automatically looks inside a folder named 'views/' — naming it 'templates/' or 'pages/' without configuring views path causes 'Failed to lookup view'!",
+    "code": "// Always put .ejs files inside: ./views/index.ejs",
+    "output": "Template found without lookup error",
+    "narration": "हमेशा .ejs files को views/ folder के अंदर ही रखिए!",
+    "startFrame": 918,
+    "durationFrames": 203
+  }
+]

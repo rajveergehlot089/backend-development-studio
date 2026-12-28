@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:01,636
+Hello!
+
+2
+00:00:01,586 --> 00:00:08,852
+EJS works like a template with placeholders such as <%= user %>.
+
+3
+00:00:08,852 --> 00:00:15,831
+Express fills in live server values and sends ready-to-render HTML straight to the browser.
+

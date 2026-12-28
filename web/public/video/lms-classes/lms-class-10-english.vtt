@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.636
+Hello!
+
+00:00:01.586 --> 00:00:09.320
+Because 'delete' is a reserved keyword in JavaScript, we name the controller function 'destroy'.
+
+00:00:09.320 --> 00:00:17.745
+And unlike permanent deleteOne(), Soft Delete sets a deleted_at timestamp so records remain recoverable.
+
+04:56:00.100 --> 04:56:10.412
+In destroy, we check result.deletedCount > 0 after deleteOne() to report whether a matching document was actually removed.
+
+07:48:48.100 --> 07:48:56.863
+findOne() returns an object or null, never an array — check 'if (result)' instead of '.length'!

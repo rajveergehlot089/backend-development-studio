@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:11,261
+यहाँ mongoose.connect() से local या Atlas cloud database connect करते हैं, और .then() में 'MongoDB Connected' print होता है!
+

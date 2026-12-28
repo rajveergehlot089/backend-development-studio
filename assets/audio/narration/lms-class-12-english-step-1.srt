@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:09,422
+Here mongoose.connect() connects to your local or Atlas cloud database and logs 'MongoDB Connected' once ready.
+

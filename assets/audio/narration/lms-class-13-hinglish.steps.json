@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Schema vs Model (Blueprint vs Factory Analogy)",
+    "badge": "Topic & Analogy",
+    "explanation": "• Schema = Blueprint (says every product needs a String 'name' and Number 'price').\n• Model = Factory built from that blueprint that actually creates and saves documents in MongoDB!",
+    "code": "const defaultSchema = new mongoose.Schema({ name: String, price: Number });\nconst DefaultModel = mongoose.model(\"defaults\", defaultSchema);",
+    "output": "Model bound to 'defaults' collection in MongoDB",
+    "narration": "नमस्ते दोस्तों! Schema एक नक्शे (blueprint) जैसा होता है जो बताता है कि क्या fields होंगी, और Model वह factory है जो उस नक्शे से MongoDB में असली documents बनाती और save करती है!",
+    "startFrame": 0,
+    "durationFrames": 504
+  },
+  {
+    "title": "6 Standard Routes + Inserting with .save()",
+    "badge": "Full Code Walkthrough",
+    "explanation": "1. Define 6 modular routes using express.Router(): /create, /view, /details/:id, /update/:id, /change-status, /delete.\n2. In create(), pass req.body into new DefaultModel(req.body) and call await data.save()!",
+    "code": "exports.create = async (req, res) => {\n  const data = new DefaultModel(req.body);\n  const result = await data.save();\n  return res.send({ _status: true, _data: result });\n};",
+    "output": "{ _status: true, _data: { name: 'Toy', price: 499, _id: '...', __v: 0 } }",
+    "narration": "Controller में new DefaultModel(req.body) बनाकर await data.save() चलाते ही document MongoDB में save हो जाता है!",
+    "startFrame": 504,
+    "durationFrames": 335
+  },
+  {
+    "title": "Common Mistake: Forgetting .save()",
+    "badge": "Mistake & Recap",
+    "explanation": "new Model(req.body) only creates a JS object in memory — it does NOT write to MongoDB until you call await data.save()!",
+    "code": "// WRONG: const data = new DefaultModel(req.body); (never saved!)\n// RIGHT: const result = await data.save();",
+    "output": "Document persisted to MongoDB",
+    "narration": "सिर्फ new Model() लिखने से data save नहीं होता — .save() call करना ज़रूरी है!",
+    "startFrame": 839,
+    "durationFrames": 260
+  }
+]

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.137
+नमस्ते दोस्तों!
+
+00:00:02.087 --> 00:00:11.211
+Mongoose में हम Schema के अंदर ही rules लगा सकते हैं — जैसे required, minLength, maxLength, enum, और default!
+
+00:00:11.211 --> 00:00:23.608
+साथ ही हर schema में order, status, created_at, updated_at, और deleted_at यह 5 standard fields रखते हैं।
+
+06:34:24.100 --> 06:34:33.676
+View API में .select('name order status') लगाने से फालतू fields नहीं जातीं और API तेज़ चलती है!
+
+09:16:00.100 --> 09:16:04.676
+हमेशा .select() से सिर्फ ज़रूरी fields ही भेजें!
